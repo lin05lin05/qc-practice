@@ -239,3 +239,24 @@ details summary { cursor: pointer; margin-top: 6px; }
   .assign-form .form-row { grid-template-columns: 1fr; }
   .data-table { font-size: 0.82rem; }
 }
+.pass-line { background: var(--ok-soft); border: 1px solid #bfe5d0; border-radius: 8px; padding: 9px 14px; margin: 10px 0 0; font-size: 0.92rem; }
+
+/* 指派頁（簡化版） */
+.step-title { font-weight: 600; margin: 4px 0 10px; }
+.step-title:not(:first-child) { margin-top: 22px; }
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.pick-grid.students { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.pick { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 4px; cursor: pointer; background: #fff; }
+.pick label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.pick.on { border-color: var(--primary); background: var(--primary-soft); }
+label.pick { flex-direction: row; align-items: center; gap: 6px; }
+.pick .link-btn { text-align: left; padding: 0; color: var(--primary); }
+.q-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 12px; margin-top: 10px; padding: 10px 12px; background: #fafbfc; border-radius: 8px; }
+.quick-select { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.quick-select .btn { margin: 0; }
+.assign-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.assign-foot input { margin-left: 8px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.assign-foot .btn { margin: 0; }
+.assignment-head { gap: 12px; }
+.assignment-head .muted { margin-left: auto; }
+.unit-card .bar { flex: none; }

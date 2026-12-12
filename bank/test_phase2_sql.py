@@ -127,16 +127,15 @@ hard = "print('|   85     4|')\nprint('|  299   478|')\nprint('|85    4    |')\n
 r, n = submit(s1, "PY101", hard)
 check(f"寫死輸出：範例會過但隱藏測資擋下（{r['passed_count']}/{r['total_count']}）", not r["io_passed"] and r["passed_count"] == 1)
 check("回傳結果不洩漏隱藏測資的輸出內容", all(set(x) == {"test_case_id", "is_sample", "passed"} for x in r["results"]))
-as_user(str(s1))
-expect_error("未通過不能標記完成", "select mark_complete(%s)", qid101, contains="要先提交")
 
 r, n = submit(s1, "PY101", qbank["PY101"]["solution"]["code"])
 check(f"正確程式全部通過（{r['passed_count']}/{r['total_count']}）", r["io_passed"] and r["passed_count"] == n)
 as_user(str(s1))
-check("通過後狀態為 io_passed", q("select status from question_progress where question_id=%s", qid101)[0][0] == "io_passed")
-conn.execute("select mark_complete(%s)", (qid101,))
-check("標記完成", q("select status from question_progress where question_id=%s", qid101)[0][0] == "completed")
-check("學生讀得到自己的提交紀錄", q("select count(*) from submissions")[0][0] == 2)
+check("全部測資通過後直接變成已完成", r.get("status") == "completed" and q("select status from question_progress where question_id=%s", qid101)[0][0] == "completed")
+r, n = submit(s1, "PY101", "print('oops')")
+as_user(str(s1))
+check("已完成後再提交失敗，仍維持已完成", not r["io_passed"] and q("select status from question_progress where question_id=%s", qid101)[0][0] == "completed")
+check("學生讀得到自己的提交紀錄", q("select count(*) from submissions")[0][0] == 3)
 
 # 其他題型：tokens 比對、互動式、各題參考解答都能通過
 for code in ["PY102", "PY104"]:
@@ -152,9 +151,9 @@ check("沒指派的題目不會存草稿", q("select count(*) from question_prog
 
 as_user(str(t1))
 prog = {row[1]: row for row in q("select * from assignment_progress(%s)", a1)}
-check("老師看指派進度：s001 完成 1 題、通過 2 題", prog["s001"][3:7] == (10, 1, 2, 0))
+check("老師看指派進度：s001 完成 3 題", prog["s001"][3:7] == (10, 3, 0, 0))
 check("老師看指派進度：s002 進行中 1 題", prog["s002"][3:7] == (10, 0, 0, 1))
-check("老師看得到學生提交的程式碼", q("select count(*) from submissions where student_id=%s", s1)[0][0] == 4)
+check("老師看得到學生提交的程式碼", q("select count(*) from submissions where student_id=%s", s1)[0][0] == 5)
 as_user(str(t2))
 expect_error("其他老師看不到別人的指派進度", "select * from assignment_progress(%s)", a1, contains="沒有權限")
 

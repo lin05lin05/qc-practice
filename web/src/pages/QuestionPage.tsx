@@ -58,8 +58,6 @@ export default function QuestionPage() {
   const [submitting, setSubmitting] = useState(false)
   const [submitResult, setSubmitResult] = useState<(SubmitResult & { flags: HardcodeCheck[] }) | null>(null)
   const [submitError, setSubmitError] = useState<string | null>(null)
-  const [confirmed, setConfirmed] = useState(false)
-  const [completing, setCompleting] = useState(false)
   const lastSavedDraft = useRef<string | null>(null)
 
   useEffect(() => {
@@ -171,7 +169,6 @@ export default function QuestionPage() {
     setSubmitting(true)
     setSubmitError(null)
     setSubmitResult(null)
-    setConfirmed(false)
     setTab('tests')
     setShownCases(cases)
     setCaseResults([])
@@ -203,24 +200,15 @@ export default function QuestionPage() {
         p_question_id: question.id, p_code: src, p_outputs: outputs, p_hardcode_flags: flags.map((f) => f.flag),
       })
       if (e2) throw e2
-      const r = res as SubmitResult
+      const r = res as SubmitResult & { status?: ProgressStatus }
       setSubmitResult({ ...r, flags })
-      setProgressStatus(r.io_passed ? 'io_passed' : 'in_progress')
+      setProgressStatus(r.status ?? (r.io_passed ? 'completed' : 'in_progress'))
       lastSavedDraft.current = src
     } catch (e) {
       setSubmitError(errText(e as { message?: string }))
     } finally {
       setSubmitting(false)
     }
-  }
-
-  const markComplete = async () => {
-    if (!question) return
-    setCompleting(true)
-    const { error } = await supabase.rpc('mark_complete', { p_question_id: question.id })
-    setCompleting(false)
-    if (error) return setSubmitError(errText(error))
-    setProgressStatus('completed')
   }
 
   const passedFlags = shownCases.map((c, i) => casePassed(c, caseResults[i]))
@@ -399,13 +387,12 @@ export default function QuestionPage() {
               {submitResult && (
                 <div className={`submit-box ${submitResult.io_passed ? 'ok' : 'bad'}`}>
                   <strong>
-                    {submitResult.io_passed ? '✅ 提交通過：全部測資一致' : '❌ 提交未通過'}
+                    {submitResult.io_passed ? '✅ 已完成：全部測資通過' : '❌ 未通過'}
                     （{submitResult.passed_count} / {submitResult.total_count}）
                   </strong>
-                  {hiddenStats && hiddenStats.total > 0 && (
-                    <div className="small">隱藏測資：通過 {hiddenStats.passed} / {hiddenStats.total}
-                      {hiddenStats.passed < hiddenStats.total && '（範例過了但隱藏測資沒過，常見原因：寫死輸出、漏掉邊界情況）'}
-                    </div>
+                  {submitResult.io_passed && <div className="small">老師會再查看你的程式碼。</div>}
+                  {hiddenStats && hiddenStats.total > 0 && hiddenStats.passed < hiddenStats.total && (
+                    <div className="small">隱藏測資通過 {hiddenStats.passed} / {hiddenStats.total}，請檢查是否寫死輸出或漏掉邊界情況。</div>
                   )}
                   {submitResult.flags.map((f) => <div key={f.flag} className="small warn-text">⚠ {f.message}</div>)}
                 </div>
@@ -413,8 +400,7 @@ export default function QuestionPage() {
 
               {!caseResults.length && !submitting && (
                 <p className="muted">
-                  先按「執行範例測資」檢查，
-                  {isStaff ? '或按「全部測資（含隱藏）」用所有測資檢查。' : '寫好後按「提交」，系統會再跑幾組你看不到的隱藏測資並記錄結果。'}
+                  {isStaff ? '按「執行範例測資」或「全部測資（含隱藏）」檢查程式。' : '先按「執行範例測資」檢查，寫好後按「提交」（會再跑幾組隱藏測資）。'}
                 </p>
               )}
               {shownCases.map((c, i) => {
@@ -448,40 +434,11 @@ export default function QuestionPage() {
                 )
               })}
 
-              {/* 只跑範例時的提醒 */}
               {allPassed && !submitResult && (
-                <div className="pass-box">
-                  <strong>🎉 {shownCases.some((c) => !c.is_sample) ? '全部測資通過！' : '範例測資全部通過！'}</strong>
-                  <p>
-                    <strong>提醒：I/O 一致代表通過測資，仍需確認程式碼邏輯是否嚴謹</strong>
-                    （例如是否有寫死輸出、或漏掉邊界情況）。
-                    {!isStaff && '確認後按「提交」，系統會再用隱藏測資檢查一次。'}
-                  </p>
-                </div>
-              )}
-
-              {/* 學生：提交通過後確認並標記完成 */}
-              {!isStaff && status === 'io_passed' && (
-                <div className="pass-box">
-                  <strong>最後一步：確認程式邏輯</strong>
-                  <p>
-                    <strong>I/O 一致代表通過測資，仍需確認程式碼邏輯是否嚴謹</strong>
-                    （例如是否有寫死輸出、或漏掉邊界情況）。老師之後也會查看你的程式碼。
-                  </p>
-                  <label className="confirm-line">
-                    <input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />
-                    我已確認程式是依照輸入計算結果，沒有寫死輸出，也考慮過邊界情況
-                  </label>
-                  <button className="btn primary" onClick={markComplete} disabled={!confirmed || completing}>
-                    {completing ? '處理中…' : '標記完成'}
-                  </button>
-                </div>
-              )}
-              {!isStaff && status === 'completed' && (
-                <div className="pass-box done">
-                  <strong>✅ 這題已完成</strong>
-                  <p>如果之後修改程式並重新提交，狀態會依新的結果更新。</p>
-                </div>
+                <p className="pass-line">
+                  🎉 {shownCases.some((c) => !c.is_sample) ? '全部測資通過' : '範例測資通過'}
+                  {!isStaff && '，可以按「提交」了'}。
+                </p>
               )}
             </div>
           )}

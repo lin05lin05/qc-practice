@@ -117,29 +117,31 @@ with sync_playwright() as p:
     page.screenshot(path=f"{SHOTS}/p2_01_users.png", full_page=True)
 
     page.goto(SITE + "#/assign")
-    page.wait_for_selector("text=新增指派")
-    page.select_option(".assign-form select", label="PY1 第1類：基本程式設計")
-    page.check("label.check:has-text('三年一班') input")
-    page.fill("input[placeholder^='指派名稱']", "第一週作業")
+    page.wait_for_selector("text=選擇單元")
+    page.check(".pick:has-text('PY1') input")
+    page.click("button.btn.small:text-is('三年一班')")
+    check("群組按鈕一鍵選取 3 位學生", "已選 3 位" in page.inner_text(".assign-form"))
     page.click("text=確認指派")
-    page.wait_for_selector("text=指派完成")
-    # 再指派單題 PY201 給 s003
-    page.click("label.radio:has-text('指定題目') input")
-    page.select_option(".assign-form select", label="PY2 第2類：選擇結構")
-    page.check("label.check:has-text('PY201') input")
-    page.click("text=或個別選擇學生")
-    page.check("label.check:has-text('黃小美') input")
-    page.fill("input[placeholder^='指派名稱']", "")
+    page.wait_for_selector("text=已指派給 3 位學生")
+    # 再指派 PY2 單元中的 PY201 一題給黃小美
+    page.check(".pick:has-text('PY2') input")
+    page.click("text=全部 10 題 ▾")
+    for code in ["PY202","PY203","PY204","PY205","PY206","PY207","PY208","PY209","PY210"]:
+        page.uncheck(f".q-picker label:has-text('{code}') input")
+    check("挑題後顯示已選 1/10 題", page.locator("text=已選 1/10 題").count() == 1)
+    page.check("label.pick:has-text('黃小美') input")
     page.click("text=確認指派")
-    page.wait_for_function("document.body.innerText.includes('已指派（2）')", timeout=10000)
+    page.wait_for_selector("text=已指派給 1 位學生")
+    page.wait_for_function("document.querySelectorAll('.assignment-card').length === 2", timeout=10000)
+    page.screenshot(path=f"{SHOTS}/p2_assign_form.png", full_page=True)
     check("老師建立兩個指派（單元給群組、單題給個人）", True)
     logout()
 
     # ── 學生 s001 ──
     login("s001", "stud01")
     page.wait_for_selector("text=我的任務")
-    check("學生登入後首頁是「我的任務」", page.locator("text=第一週作業").count() == 1)
-    check("任務顯示 0 / 10 題已完成", "0 / 10 題已完成" in page.inner_text(".summary"))
+    check("學生登入後首頁是「我的任務」，依單元分類", page.locator(".unit-card >> text=第1類：基本程式設計").count() == 1)
+    check("任務顯示已完成 0 / 10 題", "已完成 0 / 10 題" in page.inner_text(".tasks-head"))
     check("學生看不到指派給別人的 PY201", page.locator("text=PY201").count() == 0)
     check("學生選單沒有指派、帳號管理", page.locator("nav >> text=指派").count() == 0)
     page.screenshot(path=f"{SHOTS}/p2_02_tasks.png", full_page=True)
@@ -153,7 +155,7 @@ with sync_playwright() as p:
     page.click("text=⬆ 提交")
     page.wait_for_selector(".submit-box", timeout=30000)
     box = page.inner_text(".submit-box")
-    check("寫死輸出被隱藏測資擋下", "提交未通過" in box and "隱藏測資：通過 0 / 2" in box)
+    check("寫死輸出被隱藏測資擋下", "未通過" in box and "隱藏測資通過 0 / 2" in box)
     check("寫死輸出提醒出現", "沒有讀取輸入" in box or "直接寫了範例輸出" in box)
     page.screenshot(path=f"{SHOTS}/p2_03_hardcode.png")
 
@@ -164,13 +166,9 @@ with sync_playwright() as p:
         page.wait_for_selector(".submit-box.ok", timeout=30000)
     except Exception:
         print("DEBUG:", page.inner_text(".tests")[:800]); print(backend.calls[-5:]); raise
-    check("正確程式提交通過（含隱藏測資）", "全部測資一致" in page.inner_text(".submit-box"))
-    check("狀態變成「通過測資・待確認」", page.locator(".q-meta >> text=通過測資・待確認").count() == 1)
-    check("確認前「標記完成」不能按", page.is_disabled("text=標記完成"))
-    page.check(".confirm-line input")
-    page.click("text=標記完成")
-    page.wait_for_selector("text=這題已完成")
-    check("勾選確認後標記完成", page.locator(".q-meta >> text=已完成").count() == 1)
+    check("正確程式提交通過（含隱藏測資）", "已完成：全部測資通過" in page.inner_text(".submit-box"))
+    check("提交通過直接變成「已完成」", page.locator(".q-meta >> text=已完成").count() == 1)
+    check("學生畫面沒有確認勾選區塊", page.locator(".confirm-line").count() == 0 and page.locator("text=標記完成").count() == 0)
     page.screenshot(path=f"{SHOTS}/p2_04_completed.png")
 
     # 第二題只存草稿
@@ -181,7 +179,7 @@ with sync_playwright() as p:
     time.sleep(4)  # 等草稿同步到資料庫
     page.goto(SITE + "#/")
     page.wait_for_selector("text=我的任務")
-    page.wait_for_function("document.body.innerText.includes('1 / 10 題已完成')", timeout=10000)
+    page.wait_for_function("document.body.innerText.includes('已完成 1 / 10 題')", timeout=10000)
     tasks_text = page.inner_text("body")
     check("任務頁：1 / 10 題已完成，PY102 顯示進行中", "進行中" in tasks_text)
 
@@ -197,13 +195,14 @@ with sync_playwright() as p:
     # ── 學生 s003：只有 PY201 + 第一週作業 ──
     login("s003", "stud03")
     page.wait_for_selector("text=我的任務")
-    check("s003 看到兩個任務（單元 10 題 + PY201）", "0 / 11 題已完成" in page.inner_text(".summary"))
+    check("s003 看到兩個單元（第 1 類 10 題 + 第 2 類 PY201）", "已完成 0 / 11 題" in page.inner_text(".tasks-head") and page.locator(".unit-card").count() == 2)
+    page.screenshot(path=f"{SHOTS}/p2_02_tasks.png", full_page=True)
     logout()
 
     # ── 老師看進度 ──
     login("teacher01", "teach123")
     page.goto(SITE + "#/assign")
-    page.click("text=▸ 第一週作業")
+    page.click("text=▸ PY1 第1類：基本程式設計")
     page.wait_for_selector(".progress-table table", timeout=10000)
     prog = page.inner_text(".progress-table")
     check("老師看到進度：全部完成 0 / 3 人", "全部完成：0 / 3 人" in prog)
