@@ -28,11 +28,14 @@ export default function ItsHomePage() {
     if (isStudent && profile) {
       jobs.push(supabase.from('its_attempts').select('*').eq('student_id', profile.id).order('created_at', { ascending: false }))
       jobs.push(supabase.from('its_question_state').select('*').eq('student_id', profile.id))
+      jobs.push(supabase.from('its_assignments').select('section_id'))
     }
     Promise.all(jobs).then((r) => {
       const err = r.find((x) => x.error)?.error
       if (err) setError(errText(err))
-      setSections(((r[0].data as ItsSection[]) ?? []).filter((s) => s.is_published || !isStudent))
+      // 學生只看得到老師指派的小節
+      const assigned = new Set(((r[5]?.data as { section_id: string | null }[]) ?? []).map((a) => a.section_id))
+      setSections(((r[0].data as ItsSection[]) ?? []).filter((s) => !isStudent || (s.is_published && assigned.has(s.id))))
       setQs((r[1].data as { id: string; section_id: string; exam_only: boolean }[]) ?? [])
       setExams((r[2].data as ItsExam[]) ?? [])
       if (isStudent) {
@@ -78,7 +81,7 @@ export default function ItsHomePage() {
         <Mascot size={92} mood={info.wrongTotal ? 'think' : 'happy'} />
         <div>
           <h2>ITS 觀念挑戰題</h2>
-          <p className="muted">每個小節 6～9 題，全部選完一次送出，馬上看到解答和解析。答錯的題目會收進「錯題本」，可以再考一次；想測實力可以挑戰「模擬試題」。</p>
+          <p className="muted">老師指派的小節會列在下面，每個小節 6～9 題，全部選完一次送出，馬上看到解答和解析。答錯的題目會收進「錯題本」，可以再考一次；想測實力可以挑戰「模擬試題」。</p>
           {!isStudent && <p className="warn-text small">老師／管理員是預覽模式：可以作答看解析，但不會留下紀錄。</p>}
         </div>
         {isStudent && (
@@ -99,7 +102,7 @@ export default function ItsHomePage() {
         </div>
       )}
 
-      {!sections.length && <div className="card empty-state"><Mascot size={72} /><p className="muted">還沒有 ITS 題目，請管理員到「匯入題庫」載入。</p></div>}
+      {!sections.length && <div className="card empty-state"><Mascot size={72} /><p className="muted">{isStudent ? '老師還沒有指派 ITS 單元練習，等老師指派後就會出現在這裡。' : '還沒有 ITS 題目，請管理員到「匯入題庫」載入。'}</p></div>}
 
       {domains.map((d) => {
         const list = sections.filter((s) => s.domain_no === d)

@@ -67,6 +67,9 @@ export default function ItsQuizPage({ retry = false, exam = false }: { retry?: b
           const { data } = await qq
           list = (data as ItsQuestion[]) ?? []
         }
+      } else if (isStudent && !(await supabase.from('its_assignments').select('id').eq('section_id', sec!.id)).data?.length) {
+        // 學生只能做老師指派的小節
+        list = []
       } else {
         const { data, error: e2 } = await supabase.from('its_questions').select('*').eq('section_id', sec!.id).eq('is_published', true).eq('exam_only', false).order('sort_order')
         if (e2) return setError(errText(e2))
@@ -77,7 +80,7 @@ export default function ItsQuizPage({ retry = false, exam = false }: { retry?: b
       setQuestions(sortQuestions(list, sections))
     })()
     return () => { alive = false }
-  }, [code, retry, exam, retrySection, profile, round])
+  }, [code, retry, exam, retrySection, profile, round, isStudent])
 
   const answeredCount = useMemo(() => Object.values(chosen).filter((v) => v.length).length, [chosen])
 
@@ -149,7 +152,7 @@ export default function ItsQuizPage({ retry = false, exam = false }: { retry?: b
         <Link className="back" to={backTo}>← {backLabel}</Link>
         <div className="card empty-state">
           <Mascot size={90} mood="happy" />
-          <p>{retry ? '錯題本是空的，全部都答對了！🎉' : '這個小節還沒有題目。'}</p>
+          <p>{retry ? '錯題本是空的，全部都答對了！🎉' : isStudent ? '這個小節沒有指派給你（或還沒有題目）。' : '這個小節還沒有題目。'}</p>
         </div>
       </div>
     )

@@ -827,3 +827,7 @@ nav.side.open { transform: none; }
 /* ═══════════ 學生首頁 ═══════════ */
 .home-group { margin-top: 12px; }
 .home-group-head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 4px; }
+.danger-zone { border-color: #e9a091; background: #fff6f3; }
+.danger-btn { background: #fde0d9; color: var(--bad); }
+.cred-panel .inline-form { margin: 6px 0; }
+input::placeholder, textarea::placeholder { color: #c4b5a3; opacity: 1; }

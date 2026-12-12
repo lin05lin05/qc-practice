@@ -35,6 +35,9 @@
 | TQC 解題提示：提示一（需要哪些程式）→ 提示二（挖空的程式骨架），依參考解答自動產生，老師看得到學生用過幾個提示 | ✅ |
 | 班級：一次建立整班帳號（班級代號＋座號），全班統一密碼，一鍵輸出網址與帳密（複製訊息／Excel／帳號卡） | ✅ |
 | TQC 不再有批改：老師只看進度與程式碼 | ✅ |
+| 學生只看得到老師指派的 ITS 小節與模擬試題（資料庫也會擋） | ✅ |
+| 已建立的學生可隨時複製帳密訊息；全選後一次複製 | ✅ |
+| 管理員一鍵清除所有學生（或老師＋學生）帳號，作答、進度、回報、班級等紀錄一起刪除 | ✅ |
 | 示範資料：`supabase/demo/demo_seed.sql`，測試步驟見 `supabase/demo/測試步驟.md` | ✅ |
 | ITS 錯題本與錯題再考（單一小節或全部錯題）；答對後自動移出錯題本 | ✅ |
 | ITS 成績（老師）：學生 × 小節最佳成績、作答紀錄與詳解、學生錯題本、全班最常錯題目、匯出 Excel | ✅ |
@@ -61,6 +64,7 @@
    - `supabase/migrations/009_its.sql`（ITS 觀念選擇題）
    - `supabase/migrations/010_its_assign_exam.sql`（ITS 指派、模擬試題）
    - `supabase/migrations/011_hints_classes.sql`（解題提示、班級統一密碼）
+   - `supabase/migrations/012_its_visibility_cleanup.sql`（學生只看得到被指派的 ITS、一鍵清除帳號）
 
 ### 2. 本機試跑（可略過）
 ```bash

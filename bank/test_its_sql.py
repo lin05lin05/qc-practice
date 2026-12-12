@@ -56,9 +56,23 @@ expect_error("老師不能記錄作答", "select its_submit(null, 'normal', '{}'
 as_user(t2)
 s2 = q("select admin_create_user('stu2', 'pass1234', '小華', 'student')")[0][0]
 
-# 學生
+# 學生：還沒指派前看不到任何 ITS 題目
 as_user(s1)
-check("學生看得到題目", q("select count(*) from its_questions")[0][0] == len(bank["questions"]))
+check("沒有指派時學生看不到 ITS 題目與模擬試題", q("select count(*) from its_questions")[0][0] == 0 and q("select count(*) from its_exams")[0][0] == 0)
+sec_any = q("select id from its_sections where code = '1-1'")[0][0]
+expect_error("沒有指派的小節不能送出", "select its_submit(%s, 'normal', '{\"00000000-0000-0000-0000-000000000001\": [0]}'::jsonb)", sec_any, contains="沒有指派")
+# 老師把所有小節與模擬試題 M1 指派給小明
+as_user(t1)
+for (sid,) in q("select id from its_sections"):
+    aid = q("insert into its_assignments (teacher_id, section_id) values (%s, %s) returning id", t1, sid)[0][0]
+    conn.execute("insert into its_assignment_recipients (assignment_id, student_id) values (%s, %s)", (aid, s1))
+aid = q("insert into its_assignments (teacher_id, exam_id) values (%s, (select id from its_exams where code = 'M1')) returning id", t1)[0][0]
+conn.execute("insert into its_assignment_recipients (assignment_id, student_id) values (%s, %s)", (aid, s1))
+as_user(s1)
+m1_x = sum(1 for c in next(e for e in bank["exams"] if e["code"] == "M1")["question_codes"] if "-X" in c)
+n_practice = sum(1 for x in bank["questions"] if not x.get("exam_only"))
+check(f"指派後學生看得到練習題 {n_practice} 題＋M1 的考卷專用題 {m1_x} 題", q("select count(*) from its_questions")[0][0] == n_practice + m1_x)
+check("學生只看得到被指派的模擬試題 M1", [r[0] for r in q("select code from its_exams")] == ["M1"])
 check("學生讀不到答案表", q("select count(*) from its_answers")[0][0] == 0)
 expect_error("學生不能自己寫作答紀錄", "insert into its_attempts (student_id, question_ids, answers, correct_ids, score, total) values (%s, '{}', '{}', '{}', 9, 9)", s1, contains="permission")
 expect_error("學生不能改錯題狀態", "insert into its_question_state (student_id, question_id, last_correct) select %s, id, true from its_questions limit 1", s1, contains="permission")
@@ -79,9 +93,10 @@ check("錯題本有 2 題", q("select count(*) from its_question_state where stu
 # 多選題：選項順序不同也算對、少選算錯
 mq = next(x for x in bank["questions"] if x["qtype"] == "multi" and x["section_code"] != "1-1" and not x.get("exam_only"))
 mid = str(q("select id from its_questions where code = %s", mq["code"])[0][0])
-r = q("select its_submit(null, 'normal', %s::jsonb)", json.dumps({mid: list(reversed(mq["answer"]))}))[0][0]
+msec = q("select id from its_sections where code = %s", mq["section_code"])[0][0]
+r = q("select its_submit(%s, 'normal', %s::jsonb)", msec, json.dumps({mid: list(reversed(mq["answer"]))}))[0][0]
 check("多選題順序不同也算答對", r["score"] == 1)
-r = q("select its_submit(null, 'normal', %s::jsonb)", json.dumps({mid: mq["answer"][:1]}))[0][0]
+r = q("select its_submit(%s, 'normal', %s::jsonb)", msec, json.dumps({mid: mq["answer"][:1]}))[0][0]
 check("多選題少選算錯", r["score"] == 0)
 
 # 錯題再考：答對後移出錯題本
@@ -114,7 +129,7 @@ as_user(admin)
 conn.execute("update its_questions set is_published = false where id = %s", (mid,))
 as_user(s1)
 check("下架的題目學生看不到", q("select count(*) from its_questions where id = %s", mid)[0][0] == 0)
-expect_error("下架的題目不能送出", "select its_submit(null, 'normal', %s::jsonb)", json.dumps({mid: mq["answer"]}), contains="找不到")
+expect_error("下架的題目不能送出", "select its_submit(%s, 'normal', %s::jsonb)", msec, json.dumps({mid: mq["answer"]}), contains="找不到")
 
 # ── 模擬試題 ──
 as_user(s1)
@@ -124,7 +139,8 @@ bq = {x["code"]: x for x in bank["questions"]}
 mids = {c: str(q("select id from its_questions where code = %s", c)[0][0]) for c in mcodes}
 xq = next(c for c in mcodes if "-X" in c)
 check("考卷專用題學生看得到（作答需要）", q("select count(*) from its_questions where code = %s", xq)[0][0] == 1)
-expect_error("考卷專用題不能用一般練習送出", "select its_submit(null, 'normal', %s::jsonb)", json.dumps({mids[xq]: bq[xq]["answer"]}), contains="找不到")
+xsec = q("select id from its_sections where code = %s", bq[xq]["section_code"])[0][0]
+expect_error("考卷專用題不能用一般練習送出", "select its_submit(%s, 'normal', %s::jsonb)", xsec, json.dumps({mids[xq]: bq[xq]["answer"]}), contains="找不到")
 expect_error("模擬試題只送一部分會被拒絕", "select its_submit(null, 'exam', %s::jsonb, %s)", json.dumps({mids[mcodes[0]]: [0]}), m1, contains="整份")
 payload = {mids[c]: bq[c]["answer"] for c in mcodes}
 payload[mids[mcodes[0]]] = []
@@ -143,14 +159,16 @@ conn.execute("insert into its_assignment_recipients (assignment_id, group_id) va
 sec22 = q("select id from its_sections where code = '2-2'")[0][0]
 a2 = q("insert into its_assignments (teacher_id, section_id) values (%s, %s) returning id", t1, sec22)[0][0]
 conn.execute("insert into its_assignment_recipients (assignment_id, student_id) values (%s, %s)", (a2, s1))
-check("老師建立 ITS 指派（群組＋個別學生）", q("select count(*) from its_assignment_recipients")[0][0] == 2)
+check("老師建立 ITS 指派（群組＋個別學生）", q("select count(*) from its_assignment_recipients")[0][0] == 18)
 expect_error("老師不能指派給別班學生", "insert into its_assignment_recipients (assignment_id, student_id) values (%s, %s)", a2, s2, contains="row-level")
 expect_error("老師不能用別人的名義建立指派", "insert into its_assignments (teacher_id, section_id) values (%s, %s)", t2, sec22, contains="row-level")
 as_user(s1)
-check("學生看得到指派給自己的 2 項", q("select count(*) from its_assignments")[0][0] == 2)
+check("學生看得到指派給自己的項目（15 小節＋M1＋新增 2 項）", q("select count(*) from its_assignments")[0][0] == 18)
 expect_error("學生不能建立指派", "insert into its_assignments (teacher_id, section_id) values (%s, %s)", s1, sec22, contains="row-level")
 as_user(s2)
 check("別的學生看不到", q("select count(*) from its_assignments")[0][0] == 0)
+check("沒被指派的學生看不到 ITS 題目", q("select count(*) from its_questions")[0][0] == 0)
+expect_error("沒被指派的學生不能做模擬試題", "select its_submit(null, 'exam', '{\"00000000-0000-0000-0000-000000000001\": [0]}'::jsonb, %s)", m1, contains="沒有指派")
 as_user(t2)
 check("別的老師看不到", q("select count(*) from its_assignments")[0][0] == 0)
 check("別的老師刪除無效", len(q("delete from its_assignments where id = %s returning id", a1)) == 0)
@@ -165,7 +183,24 @@ check("學生回報可附 ITS 題目", q("select count(*) from reports where its
 as_user(t1)
 q("select admin_delete_user(%s)", s1)
 conn.execute("reset role")
-check("刪除學生後作答紀錄與錯題狀態一起刪除", q("select count(*) from its_attempts")[0][0] == 0 and q("select count(*) from its_question_state")[0][0] == 0)
+check("刪除學生後作答紀錄、錯題狀態、問題回報一起刪除", q("select count(*) from its_attempts")[0][0] == 0 and q("select count(*) from its_question_state")[0][0] == 0 and q("select count(*) from reports")[0][0] == 0)
+
+# 管理員一鍵清除
+as_user(admin)
+t3 = q("select admin_create_user('tea3', 'pass1234', '張老師', 'teacher')")[0][0]
+as_user(t3)
+q("select admin_create_user('stu9', 'pass1234', '小九', 'student')")
+expect_error("老師不能一鍵清除", "select admin_delete_all_accounts('all', '確認清除')", contains="只有管理員")
+as_user(admin)
+expect_error("沒有輸入「確認清除」不會執行", "select admin_delete_all_accounts('all', '好')", contains="確認清除")
+r = q("select admin_delete_all_accounts('students', '確認清除')")[0][0]
+check(f"只清學生：{r}", r["students"] >= 1 and q("select count(*) from profiles where role = 'student'")[0][0] == 0 and q("select count(*) from profiles where role = 'teacher'")[0][0] == 3)
+r = q("select admin_delete_all_accounts('all', '確認清除')")[0][0]
+conn.execute("reset role")
+check(f"清除老師與學生：{r}，只剩管理員、班級與指派也清空",
+      [x[0] for x in q("select role from profiles")] == ["admin"] and q("select count(*) from groups")[0][0] == 0
+      and q("select count(*) from its_assignments")[0][0] == 0 and q("select count(*) from auth.users")[0][0] == 1)
+check("題庫保留", q("select count(*) from its_questions")[0][0] == len(bank["questions"]))
 
 print(f"\n{sum(ok_all)}/{len(ok_all)} 通過")
 sys.exit(0 if all(ok_all) else 1)

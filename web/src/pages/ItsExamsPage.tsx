@@ -45,7 +45,7 @@ export default function ItsExamsPage() {
           {!isStudent && <p className="warn-text small">老師／管理員是預覽模式，不會留下紀錄。</p>}
         </div>
       </div>
-      {!exams.length && <div className="card muted">還沒有模擬試題，請管理員到「匯入題庫」重新載入 ITS 題庫。</div>}
+      {!exams.length && <div className="card muted">{isStudent ? '老師還沒有指派模擬試題，等老師指派後就會出現在這裡。' : '還沒有模擬試題，請管理員到「匯入題庫」重新載入 ITS 題庫。'}</div>}
       <div className="its-grid">
         {exams.map((x) => {
           const mine = attempts.filter((a) => a.exam_id === x.id)

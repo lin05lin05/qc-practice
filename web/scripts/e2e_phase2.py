@@ -117,6 +117,18 @@ with sync_playwright() as p:
     check("一鍵輸出：清單列出全班 3 位與統一密碼", page.locator(".cred-panel tbody tr").count() == 3 and page.locator(".cred-panel code.pw:text-is('stud01')").count() == 3)
     clip = page.evaluate("navigator.clipboard.readText()")
     check("一鍵輸出：已複製含網址、帳號、密碼的訊息", "網址：" in clip and "s002　林小華" in clip and "stud01" in clip)
+    # 已建立的學生：每列都可以複製訊息、全選後一次複製
+    page.evaluate("navigator.clipboard.writeText('')")
+    page.locator("section.card:has-text('學生帳號（3）') tr:has-text('林小華') >> text=複製訊息").click()
+    clip = page.evaluate("navigator.clipboard.readText()")
+    check("已建立的學生也能複製訊息（含網址、帳號、班級密碼）", "林小華" in clip and "帳號：s002" in clip and "密碼：stud01" in clip and "網址：" in clip)
+    page.locator("section.card:has-text('學生帳號（3）') >> text=☑ 全選").click()
+    page.locator("section.card:has-text('學生帳號（3）') >> text=複製已選 3 位的帳密訊息").click()
+    clip = page.evaluate("navigator.clipboard.readText()")
+    check("全選後一次複製 3 位的訊息", clip.count("帳號：s00") == 3)
+    page.locator("section.card:has-text('學生帳號（3）') >> text=取消全選").click()
+    page.locator(".cred-panel >> text=☑ 全選").click()
+    check("帳密清單也有全選與複製所選", page.locator(".cred-panel >> text=複製已選 3 位的訊息").count() == 1)
     page.screenshot(path=f"{SHOTS}/p2_01_users.png", full_page=True)
 
     page.goto(SITE + "#/assign")
@@ -278,6 +290,8 @@ with sync_playwright() as p:
     page.select_option(".inline-form select >> nth=2", label="PY2 第2類：選擇結構")
     page.wait_for_function("document.querySelectorAll('.stats-table tbody tr').length === 1", timeout=10000)
     check("篩選單元後只剩 PY201", page.locator(".stats-table tbody tr").count() == 1)
+    hdr = page.inner_text(".stats-table thead")
+    check("各題統計沒有卡住人數與完成率", "卡住" not in hdr and "完成率" not in hdr and page.locator("button:text-is('卡住人數')").count() == 0)
     page.select_option(".inline-form select >> nth=2", label="全部單元")
     page.screenshot(path=f"{SHOTS}/p4_01_stats.png", full_page=True)
     with page.expect_download(timeout=30000) as dl:
@@ -329,6 +343,8 @@ with sync_playwright() as p:
     logout()
     login("s002", pw)
     check("學生用新密碼登入成功", True)
+    logout()
+    login("s001", "stud01")
     page.goto(SITE + "#/q/PY101")
     page.wait_for_selector(".cm-content", timeout=15000)
     page.click(".report-fab")
@@ -379,7 +395,7 @@ with sync_playwright() as p:
     check("選單「問題回報」有待處理數字 1", page.locator("nav .nav-badge").text_content().strip() == "1")
     page.goto(SITE + "#/admin/reports")
     page.wait_for_selector("text=範例輸出好像少了一行", timeout=10000)
-    check("回報列在管理員頁（回報者帳號已刪除仍保留）", page.locator(".report-card").count() == 1)
+    check("回報列在管理員頁", page.locator(".report-card").count() == 1)
     page.screenshot(path=f"{SHOTS}/p6_admin_reports.png", full_page=True)
     page.click(".report-card .report-item-head")
     page.fill(".report-card textarea", "已修正，謝謝！")
@@ -402,6 +418,19 @@ with sync_playwright() as p:
     page.goto(SITE + "#/q/PY101")
     page.wait_for_selector("h2:has-text('（已修正）')", timeout=10000)
     check("修改後題目頁顯示新標題", True)
+
+    # ── 管理員一鍵清除所有帳號（紀錄一起刪除）──
+    page.goto(SITE + "#/users")
+    page.wait_for_selector("text=一鍵清除帳號", timeout=10000)
+    prompt_answer["v"] = "確認清除"
+    page.click("text=清除所有老師與學生帳號")
+    page.wait_for_selector("text=與相關紀錄", timeout=20000)
+    prompt_answer["v"] = None
+    backend.conn.execute("reset role")
+    left = backend.conn.execute("select role, count(*) from profiles group by role").fetchall()
+    recs = backend.conn.execute("select (select count(*) from submissions) + (select count(*) from question_progress) + (select count(*) from reports) + (select count(*) from groups)").fetchone()[0]
+    check(f"一鍵清除後只剩管理員 {left}，作答／進度／回報／班級紀錄全部刪除", left == [("admin", 1)] and recs == 0)
+    page.screenshot(path=f"{SHOTS}/p7_cleared.png", full_page=True)
 
     check("過程中沒有 JavaScript 錯誤", not errors)
     if errors:

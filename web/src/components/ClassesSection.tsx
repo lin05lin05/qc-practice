@@ -170,7 +170,7 @@ export default function ClassesSection({ classes, members, students, teacherId, 
               <button type="button" className="btn small" onClick={() => setPassword(genPassword())} title="重新產生">🎲</button></span>
           </label>
           <label className="field wide">學生姓名（選填，一行一位；不填就用「班級 + 座號」當名字）
-            <textarea rows={3} value={names} onChange={(e) => setNames(e.target.value)} placeholder={'陳小明\n林小華'} />
+            <textarea rows={3} value={names} onChange={(e) => setNames(e.target.value)} placeholder={'（例如）\n陳小明\n林小華'} />
           </label>
           <p className="muted small wide">會建立 <b>{nCount}</b> 個帳號：<code>{previewUser}</code>、<code>{previewUser.replace(/01$/, '02')}</code>…，密碼都是 <code>{password}</code>。</p>
           <button className="btn primary" disabled={!!busy}>{busy ?? '建立班級與帳號'}</button>

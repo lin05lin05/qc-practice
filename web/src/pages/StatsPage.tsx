@@ -20,7 +20,6 @@ export default function StatsPage() {
   const [groupId, setGroupId] = useState('')
   const [unitId, setUnitId] = useState('')
   const [studentId, setStudentId] = useState('')
-  const [sortBy, setSortBy] = useState<'code' | 'stuck' | 'rate'>('code')
   const [exporting, setExporting] = useState(false)
 
   useEffect(() => {
@@ -89,10 +88,7 @@ export default function StatsPage() {
   const totalDone = questionStats.reduce((a, x) => a + x.completed, 0)
   const stuckTop = [...questionStats].filter((x) => x.stuck > 0)
     .sort((a, b) => b.stuck - a.stuck || a.completionRate - b.completionRate).slice(0, 5)
-  const sorted = [...questionStats].sort((a, b) =>
-    sortBy === 'stuck' ? b.stuck - a.stuck || a.completionRate - b.completionRate
-      : sortBy === 'rate' ? a.completionRate - b.completionRate || b.stuck - a.stuck
-        : questions.indexOf(a.question) - questions.indexOf(b.question))
+  const sorted = [...questionStats].sort((a, b) => questions.indexOf(a.question) - questions.indexOf(b.question))
 
   const scopeLabel = [
     studentId ? students[0]?.display_name : groupId ? myGroups.find((g) => g.id === groupId)?.name : '全部學生',
@@ -205,30 +201,17 @@ export default function StatsPage() {
           )}
 
           <section className="card">
-            <div className="tasks-head">
-              <h3 style={{ margin: 0 }}>各題統計</h3>
-              <div className="seg">
-                <button className={sortBy === 'code' ? 'on' : ''} onClick={() => setSortBy('code')}>依題號</button>
-                <button className={sortBy === 'stuck' ? 'on' : ''} onClick={() => setSortBy('stuck')}>卡住人數</button>
-                <button className={sortBy === 'rate' ? 'on' : ''} onClick={() => setSortBy('rate')}>完成率低→高</button>
-              </div>
-            </div>
+            <h3 style={{ marginTop: 0 }}>各題統計</h3>
             <table className="data-table stats-table">
               <thead>
-                <tr><th>題目</th><th>完成率</th><th className="num">已完成</th><th className="num">卡住</th><th className="num">未開始</th><th className="num">需修改</th><th className="num">平均提交</th><th className="num">一次就過</th></tr>
+                <tr><th>題目</th><th className="num">已完成</th><th className="num">未開始</th><th className="num">平均提交</th><th className="num">一次就過</th></tr>
               </thead>
               <tbody>
                 {sorted.map((x) => (
                   <tr key={x.question.id}>
                     <td><code>{x.question.code}</code> {x.question.title}</td>
-                    <td>
-                      <span className="bar"><span className="bar-fill" style={{ width: `${x.completionRate * 100}%` }} /></span>
-                      {pct(x.completionRate)}
-                    </td>
                     <td className="num">{x.completed}/{x.assigned}</td>
-                    <td className={`num ${x.stuck ? 'bad-text' : 'muted'}`}>{x.stuck}</td>
                     <td className="num muted">{x.notStarted}</td>
-                    <td className="num">{x.needsRevision || ''}</td>
                     <td className="num">{x.avgAttempts === null ? '—' : x.avgAttempts.toFixed(1)}</td>
                     <td className="num">{pct(x.firstTryRate)}</td>
                   </tr>
