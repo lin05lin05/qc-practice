@@ -6,7 +6,7 @@
 - 資料庫／登入：Supabase（免費方案即可）
 - 執行程式：Pyodide（瀏覽器內的真正 Python），在背景 Worker 執行，無窮迴圈 5 秒自動中止
 
-## 目前進度：Phase 1
+## 目前進度：Phase 2
 
 | 功能 | 狀態 |
 |---|---|
@@ -16,7 +16,10 @@
 | 分開式／互動式輸入、虛擬檔案（第 9 類用） | ✅ |
 | 管理員匯入題庫（預覽後匯入） | ✅ |
 | 題庫：第 1～6 類 60 題（226 筆測資，含隱藏測資） | ✅ |
-| 建立老師／學生帳號、指派、提交、進度 | Phase 2 |
+| 管理員建老師；老師建學生（單筆／批次）、重設密碼、刪除、群組 | ✅ |
+| 指派單元或題目給群組／學生（可設截止時間），查看每位學生完成進度 | ✅ |
+| 學生「我的任務」、草稿自動存到資料庫、提交（伺服器比對隱藏測資）、確認後標記完成 | ✅ |
+| 寫死輸出提醒（沒讀輸入、直接印範例輸出） | ✅ |
 | 老師審閱、重新驗證、評語 | Phase 3 |
 | 第 7～9 類題庫、統計、匯出 | 陸續加入 / Phase 4 |
 
@@ -29,8 +32,11 @@
 2. **Authentication → Sign In / Providers → Email**：
    - 關閉 **Confirm email**（帳號不需要收信驗證）
    - 關閉 **Allow new users to sign up**（只能由管理員／老師建立帳號）
-3. **SQL Editor**：把 `supabase/migrations/001_schema.sql` 整段貼上執行。
-4. 建立管理員：照 `supabase/migrations/002_bootstrap_admin.sql` 檔案開頭的兩個步驟做。
+3. **SQL Editor**：依序把下列檔案整段貼上執行（每個檔案一次）：
+   - `supabase/migrations/001_schema.sql`（資料表與權限）
+   - 建立管理員：照 `002_bootstrap_admin.sql` 檔案開頭的兩個步驟做
+   - `supabase/migrations/003_grants.sql`（讓網站能存取資料表）
+   - `supabase/migrations/004_phase2.sql`（帳號管理、提交、任務、進度）
 
 ### 2. 本機試跑（可略過）
 ```bash
@@ -55,6 +61,18 @@ npm run dev
 
 ---
 
+## 角色與功能
+
+| 角色 | 可以做的事 |
+|---|---|
+| 管理員 | 匯入題庫、建立老師帳號、看所有學生／群組／指派 |
+| 老師 | 建立學生（可批次）、群組管理、指派題目、看完成進度、看參考解答 |
+| 學生 | 看自己的任務、寫程式、執行範例、提交、確認後標記完成 |
+
+**完成狀態**：未開始 → 進行中（有存草稿或提交未過）→ 通過測資・待確認（提交後全部測資含隱藏都一致）→ 已完成（學生勾選「已確認邏輯嚴謹」後按標記完成）。重新提交會依新結果更新狀態。
+
+**帳號**：學生用「帳號＋密碼」登入，不需要 email（系統內部轉成 `帳號@tqc.local`）。
+
 ## 資料夾結構
 
 ```
@@ -63,12 +81,14 @@ web/                   前端網站
   src/runner/          Pyodide 執行器（runner.py、Worker、比對邏輯）
   src/pages/           登入、題庫、題目頁、匯入頁
   public/bank/         內建題庫 JSON
-  scripts/             test-runner.mjs（執行器測試）、e2e_mock.py（瀏覽器端對端測試）
+  scripts/             測試：test-runner.mjs（執行器）、e2e_mock.py（Phase 1 瀏覽器測試）、
+                       e2e_phase2.py + pg_mock_backend.py（Phase 2 完整流程，接本機 Postgres）
 bank/                  題庫原始資料與驗證工具
   units_1_3.py         第 1～3 類：題目、轉錄的測資、修正後的參考解答
   units_4_6.py         第 4～6 類
   verify_bank.py       用參考解答重跑，確認與截圖輸出一致後產生 JSON
   tqc_runner.py        與 web/src/runner/runner.py 相同的執行核心
+  test_phase2_sql.py   Phase 2 資料庫函式與權限測試
 ```
 
 ## 比對規則

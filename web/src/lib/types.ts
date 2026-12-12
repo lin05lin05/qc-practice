@@ -65,3 +65,82 @@ export interface BankFile {
     test_cases?: Omit<TestCase, 'id' | 'question_id'>[]
   }[]
 }
+
+// ───────── Phase 2 ─────────
+export type ProgressStatus = 'not_started' | 'in_progress' | 'io_passed' | 'completed'
+
+export const STATUS_LABEL: Record<ProgressStatus, string> = {
+  not_started: '未開始',
+  in_progress: '進行中',
+  io_passed: '通過測資・待確認',
+  completed: '已完成',
+}
+
+export interface StudentProfile extends Profile {
+  created_by: string | null
+  created_at: string
+}
+
+export interface Group {
+  id: string
+  name: string
+  teacher_id: string
+  created_at: string
+}
+
+export interface GroupMember {
+  group_id: string
+  student_id: string
+}
+
+export interface Assignment {
+  id: string
+  teacher_id: string
+  unit_id: string | null
+  question_id: string | null
+  title: string | null
+  due_at: string | null
+  created_at: string
+}
+
+export interface AssignmentRecipient {
+  id: string
+  assignment_id: string
+  student_id: string | null
+  group_id: string | null
+}
+
+export interface TaskRow {
+  assignment_id: string
+  assignment_title: string | null
+  due_at: string | null
+  assigned_at: string
+  unit_code: string
+  unit_title: string
+  is_unit_assignment: boolean
+  question_id: string
+  question_code: string
+  question_title: string
+  question_sort: number
+  status: ProgressStatus
+  completed_at: string | null
+}
+
+export interface ProgressRow {
+  student_id: string
+  username: string
+  display_name: string
+  total: number
+  completed: number
+  io_passed: number
+  in_progress: number
+  last_activity: string | null
+}
+
+export interface SubmitResult {
+  submission_id: string
+  passed_count: number
+  total_count: number
+  io_passed: boolean
+  results: { test_case_id: string; is_sample: boolean; passed: boolean }[]
+}

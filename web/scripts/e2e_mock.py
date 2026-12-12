@@ -120,7 +120,7 @@ with sync_playwright() as p:
     # 自訂輸入
     page.click("text=自訂輸入 / 輸出")
     page.fill(".custom-io textarea", "1\n22\n333\n4444")
-    page.click("text=▶ 用自訂輸入執行")
+    page.click("text=▶ 自訂輸入執行")
     page.wait_for_function("document.querySelector('pre.io.out').innerText.includes('4444')", timeout=20000)
     check("自訂輸入執行", "|    1    22|" in page.inner_text("pre.io.out"))
 
@@ -130,7 +130,7 @@ with sync_playwright() as p:
     page.wait_for_selector("text=執行超過 5 秒被中止", timeout=20000, state="attached")
     check("無窮迴圈 5 秒後中止", True)
     set_code("print('ok')\n")
-    page.click("text=▶ 用自訂輸入執行")
+    page.click("text=▶ 自訂輸入執行")
     page.wait_for_function("document.querySelector('pre.io.out') && document.querySelector('pre.io.out').innerText.trim()==='ok'", timeout=60000)
     check("逾時後 Worker 重建、可再次執行", True)
 

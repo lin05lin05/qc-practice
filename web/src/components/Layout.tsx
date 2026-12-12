@@ -20,8 +20,10 @@ export default function Layout() {
         </div>
         <nav>
           <NavLink to="/" end>
-            {isStaff ? '題庫' : '我的題目'}
+            {isStaff ? '題庫' : '我的任務'}
           </NavLink>
+          {isStaff && <NavLink to="/assign">指派</NavLink>}
+          {isStaff && <NavLink to="/users">{profile.role === 'admin' ? '帳號與群組' : '學生與群組'}</NavLink>}
           {profile.role === 'admin' && <NavLink to="/admin/import">匯入題庫</NavLink>}
           <button className="link-btn" onClick={signOut}>
             登出

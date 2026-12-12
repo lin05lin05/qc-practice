@@ -8,15 +8,20 @@ import LoginPage from './pages/LoginPage'
 import BankPage from './pages/BankPage'
 import QuestionPage from './pages/QuestionPage'
 import AdminImportPage from './pages/AdminImportPage'
+import TasksPage from './pages/TasksPage'
+import UsersPage from './pages/UsersPage'
+import AssignPage from './pages/AssignPage'
 
 function RequireAuth({ roles, children }: { roles?: Role[]; children: ReactNode }) {
-  const { session, profile, loading } = useAuth()
+  const { session, profile, profileError, loading, signOut } = useAuth()
   if (loading) return <div className="center-msg">載入中…</div>
   if (!session) return <Navigate to="/login" replace />
   if (!profile)
     return (
       <div className="center-msg">
-        這個帳號還沒有建立個人資料（profiles），請聯絡管理員。
+        <p>讀不到這個帳號的個人資料（profiles），請聯絡管理員。</p>
+        {profileError && <p className="error">錯誤訊息：{profileError}</p>}
+        <button className="btn" onClick={signOut}>登出</button>
       </div>
     )
   if (roles && !roles.includes(profile.role)) return <Navigate to="/" replace />
@@ -27,6 +32,12 @@ function RequireAuth({ roles, children }: { roles?: Role[]; children: ReactNode 
 function QuestionRoute() {
   const { code } = useParams()
   return <QuestionPage key={code} />
+}
+
+// 首頁依角色不同：學生看自己的任務，老師／管理員看題庫
+function Home() {
+  const { profile } = useAuth()
+  return profile?.role === 'student' ? <TasksPage /> : <BankPage />
 }
 
 export default function App() {
@@ -50,7 +61,23 @@ export default function App() {
               </RequireAuth>
             }
           >
-            <Route path="/" element={<BankPage />} />
+            <Route path="/" element={<Home />} />
+            <Route
+              path="/assign"
+              element={
+                <RequireAuth roles={['teacher', 'admin']}>
+                  <AssignPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/users"
+              element={
+                <RequireAuth roles={['teacher', 'admin']}>
+                  <UsersPage />
+                </RequireAuth>
+              }
+            />
             <Route path="/q/:code" element={<QuestionRoute />} />
             <Route
               path="/admin/import"

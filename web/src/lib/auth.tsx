@@ -6,6 +6,7 @@ import type { Profile } from './types'
 interface AuthState {
   session: Session | null
   profile: Profile | null
+  profileError: string | null
   loading: boolean
   signIn: (username: string, password: string) => Promise<string | null>
   signOut: () => Promise<void>
@@ -17,6 +18,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
   const [loading, setLoading] = useState(true)
+  const [profileError, setProfileError] = useState<string | null>(null)
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -38,7 +40,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .select('id, username, display_name, role')
       .eq('id', session.user.id)
       .single()
-      .then(({ data }) => {
+      .then(({ data, error }) => {
+        setProfileError(error ? `${error.code ?? ''} ${error.message}`.trim() : null)
         setProfile((data as Profile) ?? null)
         setLoading(false)
       })
@@ -59,7 +62,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ session, profile, loading, signIn, signOut }}>
+    <AuthContext.Provider value={{ session, profile, profileError, loading, signIn, signOut }}>
       {children}
     </AuthContext.Provider>
   )

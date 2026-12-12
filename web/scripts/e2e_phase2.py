@@ -1,0 +1,234 @@
+"""Phase 2 端對端測試：真的前端 + 本機 Postgres（RLS 與 RPC 都是真的）。
+流程：管理員匯入題庫、建老師 → 老師建群組與學生、指派 → 學生做題、提交、標記完成 → 老師看進度
+用法：python3 e2e_phase2.py "<dsn>" <bank.json> [截圖資料夾]
+"""
+import json
+import sys
+import time
+
+from playwright.sync_api import sync_playwright
+
+from pg_mock_backend import MockBackend
+
+DSN, BANK, SHOTS = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else "/tmp")
+SITE = "http://localhost:4173/"
+backend = MockBackend(DSN)
+bank = json.load(open(BANK, encoding="utf-8"))
+sol = {q["code"]: q["solution"]["code"] for q in bank["questions"]}
+
+# 第一個管理員（模擬 002_bootstrap）
+c = backend.conn
+c.execute("reset role")
+c.execute("""insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at)
+             values ('00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-0000000000aa', 'authenticated',
+                     'authenticated', 'admin@tqc.local', extensions.crypt('adminpw', extensions.gen_salt('bf')), now())""")
+c.execute("insert into profiles (id, username, display_name, role) values ('00000000-0000-0000-0000-0000000000aa', 'admin', '管理員', 'admin')")
+
+results = []
+def check(name, ok):
+    results.append(bool(ok))
+    print(("✓ " if ok else "✗ ") + name)
+
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+    page = browser.new_page(viewport={"width": 1400, "height": 900})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    prompt_answer = {"v": None}
+    def on_dialog(d):
+        if d.type == "prompt":
+            d.accept(prompt_answer["v"] if prompt_answer["v"] is not None else d.default_value)
+        else:
+            d.accept()
+    page.on("dialog", on_dialog)
+    page.route("http://mock.supabase.test/**", backend.handle)
+
+    def login(user, pw):
+        page.goto(SITE + "#/login")
+        page.evaluate("localStorage.clear()")
+        page.reload()
+        page.fill("input[autocomplete=username]", user)
+        page.fill("input[type=password]", pw)
+        page.click("button.btn.primary")
+        page.wait_for_selector("text=登出", timeout=15000)
+
+    def logout():
+        page.click("text=登出")
+        page.wait_for_selector("text=程式練習平台", timeout=10000)
+
+    def set_code(src):
+        page.click(".cm-content")
+        page.keyboard.press("Control+A")
+        page.keyboard.press("Delete")
+        page.keyboard.insert_text(src)
+
+    # ── 管理員 ──
+    login("admin", "adminpw")
+    page.goto(SITE + "#/admin/import")
+    page.click("text=載入 第 1～3 類（30 題）")
+    page.wait_for_selector("text=匯入前預覽")
+    page.click("text=確認匯入")
+    page.wait_for_selector("text=匯入完成")
+    check("管理員匯入題庫", True)
+
+    page.goto(SITE + "#/users")
+    page.wait_for_selector("text=老師帳號")
+    page.click("text=＋ 新增老師")
+    page.fill("input[placeholder^='帳號']", "teacher01")
+    page.fill("input[placeholder='姓名']", "王老師")
+    page.fill("input[placeholder^='密碼']", "teach123")
+    page.click("button:text-is('建立')")
+    page.wait_for_selector("text=已建立老師帳號 teacher01")
+    check("管理員建立老師帳號", page.locator("td:has-text('王老師')").count() == 1)
+    logout()
+
+    # ── 老師 ──
+    login("teacher01", "teach123")
+    check("老師的選單有「指派」「學生與群組」，沒有「匯入題庫」",
+          page.locator("nav >> text=指派").count() == 1 and page.locator("nav >> text=匯入題庫").count() == 0)
+    page.goto(SITE + "#/users")
+    page.fill("input[placeholder^='新群組名稱']", "三年一班")
+    page.click("text=建立群組")
+    page.wait_for_selector("text=已建立群組「三年一班」")
+    check("老師建立群組", True)
+
+    page.click("text=＋ 新增學生")
+    page.fill("input[placeholder^='帳號']", "s001")
+    page.fill("input[placeholder='姓名']", "陳小明")
+    page.fill("input[placeholder^='密碼']", "stud01")
+    page.select_option("form.inline-form select", label="三年一班")
+    page.click("button:text-is('建立')")
+    page.wait_for_selector("text=已建立學生帳號 s001")
+    check("老師單筆建立學生並加入群組", True)
+
+    page.click("text=＋ 批次新增學生")
+    page.fill(".bulk textarea", "s002,林小華,stud02\ns003，黃小美，stud03\nbad-line\ns001,重複,stud01")
+    page.select_option(".bulk select", label="加入：三年一班")
+    page.click("text=開始建立")
+    page.wait_for_function("document.querySelectorAll('.bulk-log li').length === 4", timeout=20000)
+    log = page.inner_text(".bulk-log")
+    check("批次建立：成功 2 筆、格式錯誤與重複帳號各回報 1 筆",
+          log.count("✓") == 2 and "格式不對" in log and "已經有人使用" in log)
+    page.wait_for_function("document.body.innerText.includes('學生帳號（3）')", timeout=10000)
+    check("學生清單顯示 3 位", True)
+    page.click("text=▸ 三年一班")
+    check("群組成員 3 人", page.locator(".chip").count() == 3)
+    page.screenshot(path=f"{SHOTS}/p2_01_users.png", full_page=True)
+
+    page.goto(SITE + "#/assign")
+    page.wait_for_selector("text=新增指派")
+    page.select_option(".assign-form select", label="PY1 第1類：基本程式設計")
+    page.check("label.check:has-text('三年一班') input")
+    page.fill("input[placeholder^='指派名稱']", "第一週作業")
+    page.click("text=確認指派")
+    page.wait_for_selector("text=指派完成")
+    # 再指派單題 PY201 給 s003
+    page.click("label.radio:has-text('指定題目') input")
+    page.select_option(".assign-form select", label="PY2 第2類：選擇結構")
+    page.check("label.check:has-text('PY201') input")
+    page.click("text=或個別選擇學生")
+    page.check("label.check:has-text('黃小美') input")
+    page.fill("input[placeholder^='指派名稱']", "")
+    page.click("text=確認指派")
+    page.wait_for_function("document.body.innerText.includes('已指派（2）')", timeout=10000)
+    check("老師建立兩個指派（單元給群組、單題給個人）", True)
+    logout()
+
+    # ── 學生 s001 ──
+    login("s001", "stud01")
+    page.wait_for_selector("text=我的任務")
+    check("學生登入後首頁是「我的任務」", page.locator("text=第一週作業").count() == 1)
+    check("任務顯示 0 / 10 題已完成", "0 / 10 題已完成" in page.inner_text(".summary"))
+    check("學生看不到指派給別人的 PY201", page.locator("text=PY201").count() == 0)
+    check("學生選單沒有指派、帳號管理", page.locator("nav >> text=指派").count() == 0)
+    page.screenshot(path=f"{SHOTS}/p2_02_tasks.png", full_page=True)
+
+    page.click("text=整數格式化輸出")
+    page.wait_for_selector("text=Python 已就緒", timeout=60000)
+    check("學生看不到參考解答", page.locator("text=參考解答").count() == 0)
+
+    # 寫死輸出 → 範例過、隱藏不過
+    set_code("print('|   85     4|')\nprint('|  299   478|')\nprint('|85    4    |')\nprint('|299   478  |')\n")
+    page.click("text=⬆ 提交")
+    page.wait_for_selector(".submit-box", timeout=30000)
+    box = page.inner_text(".submit-box")
+    check("寫死輸出被隱藏測資擋下", "提交未通過" in box and "隱藏測資：通過 0 / 2" in box)
+    check("寫死輸出提醒出現", "沒有讀取輸入" in box or "直接寫了範例輸出" in box)
+    page.screenshot(path=f"{SHOTS}/p2_03_hardcode.png")
+
+    # 正確程式 → 通過 → 勾選確認 → 標記完成
+    set_code(sol["PY101"])
+    page.click("text=⬆ 提交")
+    try:
+        page.wait_for_selector(".submit-box.ok", timeout=30000)
+    except Exception:
+        print("DEBUG:", page.inner_text(".tests")[:800]); print(backend.calls[-5:]); raise
+    check("正確程式提交通過（含隱藏測資）", "全部測資一致" in page.inner_text(".submit-box"))
+    check("狀態變成「通過測資・待確認」", page.locator(".q-meta >> text=通過測資・待確認").count() == 1)
+    check("確認前「標記完成」不能按", page.is_disabled("text=標記完成"))
+    page.check(".confirm-line input")
+    page.click("text=標記完成")
+    page.wait_for_selector("text=這題已完成")
+    check("勾選確認後標記完成", page.locator(".q-meta >> text=已完成").count() == 1)
+    page.screenshot(path=f"{SHOTS}/p2_04_completed.png")
+
+    # 第二題只存草稿
+    page.goto(SITE + "#/q/PY102")
+    page.wait_for_selector(".cm-content")
+    time.sleep(0.5)
+    set_code("a = float(input())\n")
+    time.sleep(4)  # 等草稿同步到資料庫
+    page.goto(SITE + "#/")
+    page.wait_for_selector("text=我的任務")
+    page.wait_for_function("document.body.innerText.includes('1 / 10 題已完成')", timeout=10000)
+    tasks_text = page.inner_text("body")
+    check("任務頁：1 / 10 題已完成，PY102 顯示進行中", "進行中" in tasks_text)
+
+    # 換一個瀏覽器環境（清掉 localStorage）草稿還在 → 來自資料庫
+    page.evaluate("localStorage.clear()")
+    login("s001", "stud01")
+    page.goto(SITE + "#/q/PY102")
+    page.wait_for_selector(".cm-content")
+    time.sleep(1)
+    check("清掉瀏覽器資料後草稿仍從資料庫載回", "float(input())" in page.inner_text(".cm-content"))
+    logout()
+
+    # ── 學生 s003：只有 PY201 + 第一週作業 ──
+    login("s003", "stud03")
+    page.wait_for_selector("text=我的任務")
+    check("s003 看到兩個任務（單元 10 題 + PY201）", "0 / 11 題已完成" in page.inner_text(".summary"))
+    logout()
+
+    # ── 老師看進度 ──
+    login("teacher01", "teach123")
+    page.goto(SITE + "#/assign")
+    page.click("text=▸ 第一週作業")
+    page.wait_for_selector(".progress-table table", timeout=10000)
+    prog = page.inner_text(".progress-table")
+    check("老師看到進度：全部完成 0 / 3 人", "全部完成：0 / 3 人" in prog)
+    check("老師看到陳小明完成 1 / 10", "1 / 10" in prog)
+    page.screenshot(path=f"{SHOTS}/p2_05_progress.png", full_page=True)
+
+    # 重設密碼 / 刪除（prompt 用預設值會是空字串 → 先改用 handler）
+    page.goto(SITE + "#/users")
+    page.wait_for_selector("text=學生帳號")
+    prompt_answer["v"] = "newpass9"
+    page.locator("tr:has-text('林小華') >> text=重設密碼").click()
+    page.wait_for_selector("text=已重設 s002 的密碼")
+    check("老師重設學生密碼", True)
+    page.locator("tr:has-text('林小華') >> text=刪除").click()
+    page.wait_for_selector("text=已刪除 s002")
+    check("老師刪除學生", page.locator("td:has-text('林小華')").count() == 0)
+    logout()
+
+    login("s003", "stud03")
+    check("學生帳號可正常再次登入", True)
+
+    check("過程中沒有 JavaScript 錯誤", not errors)
+    if errors:
+        print(errors[:3])
+    browser.close()
+
+print(f"\n{sum(results)}/{len(results)} 通過")
+sys.exit(0 if all(results) else 1)
