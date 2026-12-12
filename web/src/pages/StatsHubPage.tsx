@@ -1,15 +1,13 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import StatsPage from './StatsPage'
-import ReviewListPage from './ReviewListPage'
 import ItsResultsPage from './ItsResultsPage'
 
 const TABS = [
   { key: '', label: 'TQC 進度統計' },
-  { key: 'review', label: 'TQC 批改' },
   { key: 'its', label: 'ITS 成績' },
 ] as const
 
-// 學習紀錄：TQC 統計、批改、ITS 成績整合在同一頁（分頁籤）
+// 學習紀錄：TQC 統計、ITS 成績整合在同一頁（分頁籤）
 export default function StatsHubPage() {
   const [params] = useSearchParams()
   const tab = params.get('tab') ?? ''
@@ -22,7 +20,7 @@ export default function StatsHubPage() {
           ))}
         </div>
       </div>
-      {tab === 'review' ? <ReviewListPage /> : tab === 'its' ? <ItsResultsPage /> : <StatsPage key="stats" />}
+      {tab === 'its' ? <ItsResultsPage /> : <StatsPage key="stats" />}
     </>
   )
 }

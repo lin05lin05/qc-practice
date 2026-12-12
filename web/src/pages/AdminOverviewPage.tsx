@@ -55,7 +55,7 @@ export default function AdminOverviewPage() {
 
   const teachers = useMemo(() => (data ? data.people.filter((p) => p.role === 'teacher') : []), [data])
 
-  // 計算某位老師（或某個群組）的摘要
+  // 計算某位老師（或某個班級）的摘要
   const summarize = useMemo(() => {
     if (!data) return null
     return (tid: string, onlyGroup?: string): Summary => {
@@ -117,7 +117,7 @@ export default function AdminOverviewPage() {
               <div className="empty-state"><Mascot size={72} mood="think" /><p className="muted">還沒有老師帳號，到「帳號管理」新增。</p></div>
             ) : (
               <table className="data-table">
-                <thead><tr><th>老師</th><th className="num">群組</th><th className="num">學生</th><th className="num">指派</th><th>完成率</th><th className="num">待批改</th><th className="num">卡住</th><th>學生最後提交</th></tr></thead>
+                <thead><tr><th>老師</th><th className="num">班級</th><th className="num">學生</th><th className="num">指派</th><th>完成率</th><th className="num">待批改</th><th className="num">卡住</th><th>學生最後提交</th></tr></thead>
                 <tbody>
                   {rows.map(({ t, s }) => (
                     <tr key={t.id} className="clickable" onClick={() => setTeacherId(t.id)} title="點一下看這位老師的班級">
@@ -160,7 +160,7 @@ function TeacherSummary({ data, s, summarize, teacherId, name, onBack }: {
       <button className="link-btn back" onClick={onBack}>← 回全部老師</button>
       <h3 className="teacher-title">{name} 的班級</h3>
       <div className="stat-cards six">
-        <Stat n={s.groups.length} label="個群組" />
+        <Stat n={s.groups.length} label="個班級" />
         <Stat n={s.students.length} label="位學生" />
         <Stat n={s.assignmentCount} label="個指派" />
         <Stat n={pct(s.assigned ? s.done / s.assigned : 0)} label={`完成率（${s.done} / ${s.assigned}）`} ok />
@@ -170,10 +170,10 @@ function TeacherSummary({ data, s, summarize, teacherId, name, onBack }: {
 
       <div className="review-grid">
         <section className="card">
-          <h3 style={{ marginTop: 0 }}>各群組</h3>
-          {!s.groups.length ? <p className="muted">還沒有建立群組。</p> : (
+          <h3 style={{ marginTop: 0 }}>各班級</h3>
+          {!s.groups.length ? <p className="muted">還沒有建立班級。</p> : (
             <table className="data-table">
-              <thead><tr><th>群組</th><th className="num">學生</th><th>完成率</th><th className="num">待批改</th></tr></thead>
+              <thead><tr><th>班級</th><th className="num">學生</th><th>完成率</th><th className="num">待批改</th></tr></thead>
               <tbody>
                 {s.groups.map((g) => {
                   const gs = summarize(teacherId, g.id)

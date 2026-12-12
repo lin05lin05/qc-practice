@@ -98,6 +98,7 @@ export default function AdminImportPage() {
             載入 {b.label}
           </button>
         ))}
+        <HintsOnly />
         <h3>或上傳 JSON 檔</h3>
         <input
           type="file"
@@ -191,6 +192,37 @@ function ItsImport() {
           <button className="btn primary" onClick={doImport} disabled={busy}>{busy ? '匯入中…' : '確認匯入 ITS 題目'}</button>
         </div>
       )}
+    </div>
+  )
+}
+
+// 只補上解題提示：不動題目內容與測資（之前已匯入、或管理員改過題目時使用）
+function HintsOnly() {
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
+  const run = async () => {
+    setBusy(true)
+    setMsg(null)
+    let n = 0
+    try {
+      for (const b of BUILTIN) {
+        const res = await fetch(`./bank/${b.file}`)
+        const data = await res.json()
+        const { data: c, error } = await supabase.rpc('import_hints', { payload: data })
+        if (error) throw error
+        n += c as number
+      }
+      setMsg({ ok: true, text: `已為 ${n} 題補上提示一、提示二（題目與測資沒有變動）` })
+    } catch (e) {
+      setMsg({ ok: false, text: `更新失敗：${(e as { message?: string }).message}（請確認已執行 011_hints_classes.sql）` })
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <div className="hints-only">
+      <button className="btn" onClick={run} disabled={busy}>{busy ? '更新中…' : '💡 只補上解題提示（不改題目）'}</button>
+      {msg && <p className={msg.ok ? 'success' : 'error'}>{msg.text}</p>}
     </div>
   )
 }

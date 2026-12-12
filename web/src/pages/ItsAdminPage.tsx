@@ -143,7 +143,7 @@ export default function ItsAdminPage() {
           <Link className="btn small" to="/admin/import">⬆ 匯入 ITS 題庫</Link>
         </span>
       </div>
-      <p className="muted small">共 {sections.length} 個小節、{questions.length} 題（其中 {questions.filter((q) => q.exam_only).length} 題為模擬試題專用，不會出現在小節練習）。題目文字中用 `反引號` 包起來的字會顯示成程式碼；選項若是執行結果，用 ```三個反引號``` 包起來會以等寬字顯示。</p>
+      <p className="muted small">共 {sections.length} 個小節、{questions.length} 題（其中 {questions.filter((q) => q.exam_only).length} 題為模擬試題專用，不會出現在小節練習）。小技巧：題目或選項裡想顯示成程式碼的字，前後加上一個反引號 ` 就好，例如 `print(x)`。如果選項是「程式的執行結果」（可能有好幾行），整段前後各加三個反引號 ```，學生看到的會是對齊整齊的程式字體，例如 ```3 5``` 會顯示成等寬的 3 5。</p>
       {msg && <p className={msg.ok ? 'success' : 'error'}>{msg.text}</p>}
       {!sections.length && <div className="card">還沒有 ITS 題目，請先到「匯入題庫」載入內建的 ITS 觀念題。</div>}
 

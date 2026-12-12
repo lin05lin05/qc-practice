@@ -87,9 +87,6 @@ export default function StatsPage() {
   const oneStudent = studentId ? students[0] : null
   const totalAssigned = questionStats.reduce((a, x) => a + x.assigned, 0)
   const totalDone = questionStats.reduce((a, x) => a + x.completed, 0)
-  const pending = data.progress.filter((p) =>
-    (p.status === 'completed' || p.status === 'io_passed') && p.review === 'unreviewed' &&
-    students.some((s) => s.id === p.student_id) && questions.some((q) => q.id === p.question_id)).length
   const stuckTop = [...questionStats].filter((x) => x.stuck > 0)
     .sort((a, b) => b.stuck - a.stuck || a.completionRate - b.completionRate).slice(0, 5)
   const sorted = [...questionStats].sort((a, b) =>
@@ -121,7 +118,7 @@ export default function StatsPage() {
       </div>
       <div className="inline-form">
         <select value={groupId} onChange={(e) => { setGroupId(e.target.value); setStudentId('') }}>
-          <option value="">全部群組</option>
+          <option value="">全部班級</option>
           {myGroups.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
         </select>
         <select value={studentId} onChange={(e) => setStudentId(e.target.value)}>
@@ -142,7 +139,7 @@ export default function StatsPage() {
             <div className="card stat"><div className="stat-num">{students.length}</div><div className="muted small">位學生</div></div>
             <div className="card stat"><div className="stat-num">{questions.length}</div><div className="muted small">題有指派</div></div>
             <div className="card stat"><div className="stat-num ok-text">{pct(totalAssigned ? totalDone / totalAssigned : 0)}</div><div className="muted small">整體完成率（{totalDone} / {totalAssigned}）</div></div>
-            <div className="card stat clickable-card" onClick={() => nav('/stats?tab=review')}><div className="stat-num">{pending}</div><div className="muted small">題待批改 →</div></div>
+            <div className="card stat"><div className="stat-num">{students.filter((st) => studentStats.find((x) => x.student.id === st.id)?.attempts).length}</div><div className="muted small">位有提交</div></div>
           </div>
 
           {oneStudent && (

@@ -6,30 +6,41 @@ import { fmtDate } from '../lib/format'
 import { assignmentResult, type ItsAssignment, type ItsAttempt, type ItsExam, type ItsSection } from '../lib/its'
 
 // 學生：老師指派的 ITS 小節／模擬試題
-export default function ItsAssignedList({ attempts, sections }: { attempts: ItsAttempt[]; sections: ItsSection[] }) {
+export default function ItsAssignedList({ attempts, sections, todoOnly = false, onCount }: {
+  attempts: ItsAttempt[]; sections: ItsSection[]; todoOnly?: boolean; onCount?: (n: number) => void
+}) {
   const { profile } = useAuth()
   const [list, setList] = useState<ItsAssignment[] | null>(null)
   const [exams, setExams] = useState<ItsExam[]>([])
+  const [error, setError] = useState<string | null>(null)
   useEffect(() => {
     Promise.all([
       supabase.from('its_assignments').select('*').order('created_at', { ascending: false }),
       supabase.from('its_exams').select('*'),
     ]).then(([a, e]) => {
+      if (a.error) setError(a.error.message)
       setList((a.data as ItsAssignment[]) ?? [])
       setExams((e.data as ItsExam[]) ?? [])
     })
   }, [])
-  if (!list || !list.length || !profile) return null
   const now = new Date().toISOString()
-  const rows = list.map((a) => {
+  const all = (list ?? []).map((a) => {
     const sec = sections.find((s) => s.id === a.section_id)
     const ex = exams.find((x) => x.id === a.exam_id)
-    return { a, sec, ex, res: assignmentResult(a, attempts, profile.id) }
+    return { a, sec, ex, res: profile ? assignmentResult(a, attempts, profile.id) : null }
   }).filter((r) => r.sec || r.ex)
-  const todo = rows.filter((r) => !r.res).length
+  const todoCount = all.filter((r) => !r.res).length
+  useEffect(() => { if (list) onCount?.(todoCount) }, [list, todoCount, onCount])
+  if (error)
+    return <section className="card its-assigned"><h3>📌 ITS 觀念題指派</h3><p className="error">讀不到 ITS 指派：{error}。請管理員確認已執行 010_its_assign_exam.sql。</p></section>
+  if (!list || !profile) return null
+  if (!all.length) return todoOnly ? <section className="card its-assigned"><h3>🎯 ITS 觀念題（未完成）</h3><p className="muted">沒有未完成的 ITS 指派 🎉</p></section> : null
+  const rows = todoOnly ? all.filter((r) => !r.res) : all
+  const todo = todoCount
   return (
     <section className="card its-assigned">
-      <h3>📌 老師指派 <span className="muted small">{todo ? `還有 ${todo} 項沒完成` : '全部完成了！'}</span></h3>
+      <h3>{todoOnly ? 'ITS 觀念題（未完成）' : '📌 老師指派'} <span className="muted small">{todo ? `還有 ${todo} 項沒完成` : '全部完成了！'}</span></h3>
+      {todoOnly && !rows.length && <p className="muted">沒有未完成的 ITS 指派 🎉</p>}
       <ul className="its-assigned-list">
         {rows.map(({ a, sec, ex, res }) => {
           const late = !res && a.due_at && a.due_at < now

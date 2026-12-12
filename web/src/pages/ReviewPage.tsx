@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
-import { errText, fmtDate } from '../lib/format'
+import { fmtDate } from '../lib/format'
 import {
-  HARDCODE_LABEL, type Profile, type Question, type QuestionProgress, type ReviewStatus, type Solution,
+  HARDCODE_LABEL, type Profile, type Question, type QuestionProgress, type Solution,
   type Submission, type TestCase, type Unit,
 } from '../lib/types'
 import { runner, type RunResult } from '../runner/runnerClient'
@@ -26,18 +26,12 @@ export default function ReviewPage() {
   const [showSolution, setShowSolution] = useState(true)
   const [rerun, setRerun] = useState<{ subId: string; results: RunResult[] } | null>(null)
   const [rerunning, setRerunning] = useState(false)
-  const [review, setReview] = useState<ReviewStatus>('approved')
-  const [comment, setComment] = useState('')
-  const [saving, setSaving] = useState(false)
-  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [loaded, setLoaded] = useState(false)
 
   const loadProgress = useCallback(async (qid: string) => {
     const { data } = await supabase.from('question_progress').select('*').eq('student_id', studentId).eq('question_id', qid).maybeSingle()
     const p = data as QuestionProgress | null
     setProgress(p)
-    if (p && p.review !== 'unreviewed') setReview(p.review)
-    setComment(p?.teacher_comment ?? '')
   }, [studentId])
 
   useEffect(() => {
@@ -81,21 +75,8 @@ export default function ReviewPage() {
     setRerunning(false)
   }
 
-  const save = async () => {
-    if (!question) return
-    setSaving(true)
-    setMsg(null)
-    const { error } = await supabase.rpc('review_question', {
-      p_student_id: studentId, p_question_id: question.id, p_review: review, p_comment: comment,
-    })
-    setSaving(false)
-    if (error) return setMsg({ ok: false, text: errText(error) })
-    setMsg({ ok: true, text: review === 'approved' ? '已批改：通過' : '已批改：需修改（學生會看到評語，這題回到進行中）' })
-    loadProgress(question.id)
-  }
-
   if (!loaded) return <div className="center-msg">載入中…</div>
-  if (!question || !student) return <div className="center-msg">找不到這位學生或題目。<Link to="/stats?tab=review">回批改清單</Link></div>
+  if (!question || !student) return <div className="center-msg">找不到這位學生或題目。<Link to="/stats">回統計</Link></div>
 
   const rerunFor = rerun && sub && rerun.subId === sub.id ? rerun.results : null
   const rerunPassed = rerunFor ? cases.filter((c, i) => passed(c, rerunFor[i])).length : 0
@@ -104,12 +85,12 @@ export default function ReviewPage() {
 
   return (
     <div className="page">
-      <a className="back" href="#" onClick={(e) => { e.preventDefault(); if (window.history.length > 1) window.history.back(); else window.location.hash = '#/stats?tab=review' }}>← 返回</a>
+      <a className="back" href="#" onClick={(e) => { e.preventDefault(); if (window.history.length > 1) window.history.back(); else window.location.hash = '#/stats' }}>← 返回</a>
       <div className="review-top">
         <h2>{student.display_name} <span className="muted small">{student.username}</span></h2>
         <span className="unit-code">{unit?.code}</span>
         <span><span className="q-code">{question.code}</span> {question.title}</span>
-        {progress && <StatusBadge status={progress.status} review={progress.review} />}
+        {progress && <StatusBadge status={progress.status} />}
       </div>
 
       {!subs.length ? (
@@ -189,15 +170,10 @@ export default function ReviewPage() {
                 )}
 
                 <section className="card review-form">
-                  <h3 style={{ marginTop: 0 }}>批改</h3>
-                  {progress?.reviewed_at && (
-                    <p className="muted small">上次批改：{fmtDate(progress.reviewed_at)}（{progress.review === 'approved' ? '通過' : progress.review === 'needs_revision' ? '需修改' : '學生已重新提交，待批改'}）</p>
-                  )}
-                  <label className="radio"><input type="radio" checked={review === 'approved'} onChange={() => setReview('approved')} /> 通過</label>
-                  <label className="radio"><input type="radio" checked={review === 'needs_revision'} onChange={() => setReview('needs_revision')} /> 需修改</label>
-                  <textarea placeholder="評語（選填），例如：第 5 行把答案寫死了，請改成用輸入計算" value={comment} onChange={(e) => setComment(e.target.value)} />
-                  {msg && <p className={msg.ok ? 'success' : 'error'}>{msg.text}</p>}
-                  <button className="btn primary" onClick={save} disabled={saving}>{saving ? '儲存中…' : '儲存批改'}</button>
+                  <h3 style={{ marginTop: 0 }}>學習情況</h3>
+                  <p>狀態：{progress ? <StatusBadge status={progress.status} /> : <span className="muted">尚未開始</span>}</p>
+                  <p>提交次數：<b>{subs.length}</b> 次{subs[0] && <span className="muted small">（最新：{fmtDate(subs[0].created_at)}）</span>}</p>
+                  <p>看過的提示：<b>{progress?.hints_used ? `到提示${progress.hints_used === 1 ? '一' : '二'}` : '沒有使用'}</b></p>
                 </section>
               </div>
             </div>

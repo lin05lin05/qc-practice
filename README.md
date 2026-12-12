@@ -30,7 +30,12 @@
 | ITS 觀念挑戰題：105 題原創選擇題（6 單元、15 小節），整節一次送出、立即看解答與解析 | ✅ |
 | ITS 模擬試題：4 回、每回 25 題單元混合（含 48 題考卷專用新題），40 分鐘倒數、時間到自動交卷 | ✅ |
 | 老師指派 ITS 小節（可整個單元）或模擬試題給群組／學生，查看完成人數與每人最佳成績 | ✅ |
-| 側邊列表導覽，依相關性分組；批改併入「學習紀錄」；統計可選群組／學生並點進最新繳交的程式碼 | ✅ |
+| 側邊列表（預設收起，左上角 ☰ 打開），依相關性分組；統計可選班級／學生並點進最新繳交的程式碼 | ✅ |
+| 學生首頁列出所有未完成的指派（TQC＋ITS） | ✅ |
+| TQC 解題提示：提示一（需要哪些程式）→ 提示二（挖空的程式骨架），依參考解答自動產生，老師看得到學生用過幾個提示 | ✅ |
+| 班級：一次建立整班帳號（班級代號＋座號），全班統一密碼，一鍵輸出網址與帳密（複製訊息／Excel／帳號卡） | ✅ |
+| TQC 不再有批改：老師只看進度與程式碼 | ✅ |
+| 示範資料：`supabase/demo/demo_seed.sql`，測試步驟見 `supabase/demo/測試步驟.md` | ✅ |
 | ITS 錯題本與錯題再考（單一小節或全部錯題）；答對後自動移出錯題本 | ✅ |
 | ITS 成績（老師）：學生 × 小節最佳成績、作答紀錄與詳解、學生錯題本、全班最常錯題目、匯出 Excel | ✅ |
 | ITS 題庫管理（管理員）：線上修改題目／選項／答案／解析、上下架、匯入 JSON；回報可附 ITS 題號 | ✅ |
@@ -55,6 +60,7 @@
    - `supabase/migrations/008_reports.sql`（問題回報）
    - `supabase/migrations/009_its.sql`（ITS 觀念選擇題）
    - `supabase/migrations/010_its_assign_exam.sql`（ITS 指派、模擬試題）
+   - `supabase/migrations/011_hints_classes.sql`（解題提示、班級統一密碼）
 
 ### 2. 本機試跑（可略過）
 ```bash
@@ -141,5 +147,6 @@ cd bank
 python3 verify_bank.py units_1_3 ../web/public/bank/units_1_3.json
 python3 verify_bank.py units_4_6 ../web/public/bank/units_4_6.json
 python3 verify_bank.py units_7_9 ../web/public/bank/units_7_9.json
+python3 make_hints.py ../web/public/bank/units_*.json   # 依參考解答產生提示一、提示二
 ```
 驗證全部通過才會產生 JSON，再到「匯入題庫」上傳即可。

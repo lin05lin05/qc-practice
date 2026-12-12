@@ -28,6 +28,13 @@ export interface Question {
   io_mode: IoMode
   sort_order: number
   is_published: boolean
+  hints?: QuestionHint[] | null
+}
+
+export interface QuestionHint {
+  title: string
+  body: string
+  code: string | null
 }
 
 export interface TestCase {
@@ -86,6 +93,7 @@ export interface Group {
   name: string
   teacher_id: string
   created_at: string
+  account_prefix?: string | null
 }
 
 export interface GroupMember {
@@ -180,6 +188,7 @@ export interface QuestionProgress {
   teacher_comment: string | null
   reviewed_at: string | null
   updated_at: string
+  hints_used?: number
 }
 
 export const HARDCODE_LABEL: Record<string, string> = {

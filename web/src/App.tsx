@@ -9,6 +9,7 @@ import BankPage from './pages/BankPage'
 import QuestionPage from './pages/QuestionPage'
 import AdminImportPage from './pages/AdminImportPage'
 import TasksPage from './pages/TasksPage'
+import StudentHomePage from './pages/StudentHomePage'
 import UsersPage from './pages/UsersPage'
 import AssignPage from './pages/AssignPage'
 import ReviewPage from './pages/ReviewPage'
@@ -58,7 +59,7 @@ function ItsQuizRoute() {
 // 首頁依角色不同：學生看自己的任務，老師／管理員看題庫
 function Home() {
   const { profile } = useAuth()
-  if (profile?.role === 'student') return <TasksPage />
+  if (profile?.role === 'student') return <StudentHomePage />
   if (profile?.role === 'admin') return <AdminOverviewPage />
   return <BankPage />
 }
@@ -97,7 +98,7 @@ export default function App() {
             <Route
               path="/review"
               element={
-                <Navigate to="/stats?tab=review" replace />
+                <Navigate to="/stats" replace />
               }
             />
             <Route
@@ -124,6 +125,7 @@ export default function App() {
                 </RequireAuth>
               }
             />
+            <Route path="/tqc" element={<RequireAuth roles={['student']}><TasksPage /></RequireAuth>} />
             <Route path="/q/:code" element={<QuestionRoute />} />
             <Route path="/its" element={<ItsHomePage />} />
             <Route path="/its/s/:code" element={<ItsQuizRoute />} />

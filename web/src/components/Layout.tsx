@@ -14,7 +14,8 @@ interface Group { title?: string; items: Item[] }
 function menu(role: 'student' | 'teacher' | 'admin', openReports: number): Group[] {
   if (role === 'student')
     return [
-      { title: 'TQC 實戰工坊', items: [{ to: '/', label: '我的上機任務', exact: true }] },
+      { items: [{ to: '/', label: '🏠 首頁（待完成）', exact: true }] },
+      { title: 'TQC 實戰工坊', items: [{ to: '/tqc', label: '我的上機任務' }] },
       { title: 'ITS 觀念挑戰題', items: [{ to: '/its', label: '指派與單元練習', exact: true }, { to: '/its/exams', label: '模擬試題' }] },
     ]
   if (role === 'teacher')
@@ -23,10 +24,9 @@ function menu(role: 'student' | 'teacher' | 'admin', openReports: number): Group
       { title: 'ITS 觀念題', items: [{ to: '/its', label: '題目預覽', exact: true }, { to: '/its/exams', label: '模擬試題' }, { to: '/its/assign', label: '指派題目' }] },
       { title: '學習紀錄', items: [
         { to: '/stats', label: 'TQC 進度統計', exact: true },
-        { to: '/stats?tab=review', label: 'TQC 批改' },
         { to: '/stats?tab=its', label: 'ITS 成績' },
       ] },
-      { title: '班級', items: [{ to: '/users', label: '學生與群組' }] },
+      { title: '班級', items: [{ to: '/users', label: '班級與學生帳號' }] },
     ]
   return [
     { items: [{ to: '/', label: '總覽', exact: true }] },
@@ -60,7 +60,9 @@ export default function Layout() {
   return (
     <div className="app with-side">
       <header className="topbar">
-        <button className="menu-toggle link-btn" onClick={() => setMenuOpen(!menuOpen)} aria-label="選單">☰</button>
+        <button className={`menu-toggle ${menuOpen ? 'on' : ''}`} onClick={() => setMenuOpen(!menuOpen)} aria-label="選單" title="選單">
+          <span /><span /><span />
+        </button>
         <Link to="/" className="brand">
           <Mascot size={36} mood="happy" />
           <span className="brand-name">程式訓練基地</span>
@@ -72,7 +74,8 @@ export default function Layout() {
         <button className="link-btn logout" onClick={signOut}>登出</button>
       </header>
       <div className="shell">
-        <nav className={`side ${menuOpen ? 'open' : ''}`}>
+        {menuOpen && <div className="side-backdrop" onClick={() => setMenuOpen(false)} />}
+        <nav className={`side ${menuOpen ? 'open' : ''}`} aria-hidden={!menuOpen}>
           {menu(profile.role, openReports).map((g, i) => (
             <div key={i} className="side-group">
               {g.title && <div className="side-title">{g.title}</div>}

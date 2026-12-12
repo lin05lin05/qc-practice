@@ -42,7 +42,7 @@ export async function exportCredExcel(creds: Credential[]) {
   const ExcelJS = (await import('exceljs')).default
   const wb = new ExcelJS.Workbook()
   const ws = wb.addWorksheet('帳號密碼')
-  ws.addRow(['身分', '姓名', '帳號', '密碼', '群組', '登入網址'])
+  ws.addRow(['身分', '姓名', '帳號', '密碼', '班級', '登入網址'])
   ws.getRow(1).font = { bold: true }
   ws.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFDE4CF' } }
   for (const c of creds) ws.addRow([c.role === 'teacher' ? '老師' : '學生', c.name, c.username, c.password, c.group ?? '', siteUrl()])
@@ -97,4 +97,11 @@ export function printCards(creds: Credential[]) {
     </body></html>`)
   w.document.close()
   return true
+}
+
+// 整班一則訊息：網址＋每位學生帳號＋統一密碼（可直接貼到 LINE 班級）
+export function classMessage(className: string, password: string, list: { username: string; name: string }[]) {
+  return `【${className}】程式訓練基地 帳號\n網址：${siteUrl()}\n密碼（全班相同）：${password}\n\n` +
+    list.map((s) => `${s.username}　${s.name}`).join('\n') +
+    '\n\n用自己的帳號和上面的密碼登入就可以開始練習囉！'
 }

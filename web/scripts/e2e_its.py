@@ -48,6 +48,13 @@ with sync_playwright() as p:
         page.click("button.btn.primary")
         page.wait_for_selector("text=登出", timeout=15000)
 
+    def menu(sel):
+        """打開左上角列表，再點選單項目"""
+        if not page.locator("nav.side.open").count():
+            page.click(".menu-toggle")
+            page.wait_for_selector("nav.side.open")
+        page.click(sel)
+
     def logout():
         page.click("button:text-is('登出')")
         page.wait_for_selector("form.login-card", timeout=10000)
@@ -78,16 +85,15 @@ with sync_playwright() as p:
     login("teacher01", "teach123")
     check("老師選單有 ITS 指派與 ITS 成績", page.locator("nav.side >> text=ITS 成績").count() == 1 and page.locator("nav.side a[href='#/its/assign']").count() == 1)
     page.goto(SITE + "#/users")
-    page.fill("input[placeholder^='新群組名稱']", "三年一班")
-    page.click("text=建立群組")
-    page.wait_for_selector("text=已建立群組「三年一班」")
-    page.click("text=＋ 批次新增學生")
-    page.fill(".bulk textarea", "s001,陳小明,stud01\ns002,林小華,stud02")
-    page.select_option(".bulk select", label="加入：三年一班")
-    page.click("text=開始建立")
-    page.wait_for_function("document.querySelectorAll('.bulk-log li').length === 2", timeout=20000)
+    page.wait_for_selector("text=建立班級")
+    page.fill(".class-form input[placeholder^='例：七年一班']", "三年一班")
+    page.fill(".class-form input[placeholder^='例：c701']", "s0")
+    page.fill(".class-form label:has-text('統一密碼') input", "stud01")
+    page.fill(".class-form textarea", "陳小明\n林小華")
+    page.click("text=建立班級與帳號")
+    page.wait_for_selector("text=已建立班級「三年一班」與 2 個帳號", timeout=20000)
     # 指派 ITS：1-1 給全班、模擬試題 M1 給陳小明
-    page.click("nav.side a[href='#/its/assign']")
+    menu("nav.side a[href='#/its/assign']")
     page.wait_for_selector("text=新增指派", timeout=10000)
     page.check(".its-pick label:has-text('判斷變數的資料型別') input")
     page.check("label:has-text('三年一班') input")
@@ -108,6 +114,8 @@ with sync_playwright() as p:
     page.goto(SITE + "#/its/s/1-2")
     page.wait_for_selector(".its-q", timeout=10000)
     page.locator(".its-q >> nth=0").locator(".its-opt >> nth=0").click()
+    fs = page.evaluate("parseFloat(getComputedStyle(document.querySelector('.its-stem')).fontSize)")
+    check(f"ITS 題目字體放大（{fs}px）", fs >= 19)
     page.click("text=📮 全部送出")
     page.wait_for_selector(".its-banner", timeout=10000)
     check("老師預覽送出後看到解析", page.locator(".its-explain").count() == len([x for x in bank["questions"] if x["section_code"] == "1-2" and not x.get("exam_only")]))
@@ -115,9 +123,11 @@ with sync_playwright() as p:
 
     # ── 學生：首頁導覽、做 1-1（故意錯 2 題）──
     login("s001", "stud01")
-    check("學生選單：TQC 實戰工坊、ITS 觀念挑戰題兩組", [t.strip() for t in page.locator("nav.side .side-title").all_inner_texts()] == ["TQC 實戰工坊", "ITS 觀念挑戰題"])
+    check("學生選單：首頁、TQC 實戰工坊、ITS 觀念挑戰題", [t.strip() for t in page.locator("nav.side .side-title").all_inner_texts()] == ["TQC 實戰工坊", "ITS 觀念挑戰題"] and page.locator("nav.side >> text=首頁").count() == 1)
+    page.wait_for_selector(".student-home .its-assigned", timeout=10000)
+    check("學生首頁就看得到未完成的 ITS 指派（2 項）", page.locator(".student-home .its-assigned-list li").count() == 2)
     check("ITS 前面沒有糰子圖示", "🍡" not in page.inner_text("nav.side") and "🎯" not in page.inner_text("nav.side"))
-    page.click("nav.side >> text=指派與單元練習")
+    menu("nav.side >> text=指派與單元練習")
     page.wait_for_selector(".its-sec", timeout=10000)
     page.wait_for_selector(".its-assigned-list li", timeout=10000)
     check("學生看到老師指派 2 項（都未完成）", page.locator(".its-assigned-list li").count() == 2 and "還有 2 項沒完成" in page.inner_text(".its-assigned"))
@@ -181,7 +191,7 @@ with sync_playwright() as p:
     page.keyboard.press("Escape")
     check("按 Esc 關閉回報視窗", page.locator(".modal-backdrop").count() == 0)
     # 模擬試題 M1：從側邊選單進入、倒數計時、單元混合、整份送出
-    page.click("nav.side >> text=模擬試題")
+    menu("nav.side >> text=模擬試題")
     page.wait_for_selector(".its-sec", timeout=10000)
     check("模擬試題列出 4 回", page.locator(".its-sec").count() == 4)
     page.locator(".its-sec:has-text('第 1 回') >> text=開始作答").click()
@@ -204,7 +214,7 @@ with sync_playwright() as p:
 
     # ── 老師：看成績 ──
     login("teacher01", "teach123")
-    page.click("nav.side >> text=ITS 成績")
+    menu("nav.side >> text=ITS 成績")
     page.wait_for_selector(".its-matrix", timeout=10000)
     row = page.inner_text(".its-matrix tr:has-text('陳小明')")
     check("成績矩陣：陳小明 1-1 最佳 5/7、6-1 為 0 分、M1 滿分", f"{len(sec11) - 2}/{len(sec11)}" in row and f"0/{n61}" in row and "25/25" in row)
@@ -230,7 +240,7 @@ with sync_playwright() as p:
     wb = openpyxl.load_workbook(path)
     check(f"ITS 成績 Excel：{wb.sheetnames}", wb.sheetnames == ["最佳成績", "作答紀錄"])
 
-    page.click("nav.side a[href='#/its/assign']")
+    menu("nav.side a[href='#/its/assign']")
     page.wait_for_selector("main .data-table", timeout=10000)
     page.wait_for_function("document.querySelector('main').innerText.includes('1 / 2') && document.querySelector('main').innerText.includes('1 / 1')", timeout=10000)
     check("ITS 指派完成狀況：1-1 完成 1/2、M1 完成 1/1", True)

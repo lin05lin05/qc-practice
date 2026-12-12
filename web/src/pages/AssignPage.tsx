@@ -91,7 +91,7 @@ export default function AssignPage() {
     setMsg(null)
     if (!unitId) return setMsg({ ok: false, text: '請先選擇單元' })
     if (target === 'questions' && !pickedQs.size) return setMsg({ ok: false, text: '請至少勾選一題' })
-    if (!pickedGroups.size && !pickedStudents.size) return setMsg({ ok: false, text: '請選擇要指派給哪些群組或學生' })
+    if (!pickedGroups.size && !pickedStudents.size) return setMsg({ ok: false, text: '請選擇要指派給哪些班級或學生' })
     setBusy(true)
     const base = { teacher_id: profile!.id, title: title.trim() || null, due_at: due ? new Date(due).toISOString() : null }
     const rows: { teacher_id: string; title: string | null; due_at: string | null; unit_id: string | null; question_id: string | null }[] =
@@ -178,7 +178,7 @@ export default function AssignPage() {
     recipients
       .filter((r) => r.assignment_id === a.id)
       .map((r) => r.group_id
-        ? `👥 ${groups.find((g) => g.id === r.group_id)?.name ?? '（群組已刪除）'}`
+        ? `👥 ${groups.find((g) => g.id === r.group_id)?.name ?? '（班級已刪除）'}`
         : students.find((s) => s.id === r.student_id)?.display_name ?? '（學生已刪除）')
       .join('、')
 
@@ -214,7 +214,7 @@ export default function AssignPage() {
         <div className="form-row">
           <label className="field-label">2. 指派對象</label>
           <div>
-            {!myGroups.length && !myStudents.length && <p className="muted">還沒有群組或學生，請先到「學生與群組」建立。</p>}
+            {!myGroups.length && !myStudents.length && <p className="muted">還沒有班級或學生，請先到「班級與學生帳號」建立班級。</p>}
             {myGroups.length > 0 && (
               <div className="check-grid">
                 {myGroups.map((g) => (

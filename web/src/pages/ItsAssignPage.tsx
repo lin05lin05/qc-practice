@@ -74,7 +74,7 @@ export default function ItsAssignPage() {
   const create = async () => {
     const targets = target === 'section' ? [...pickedSecs] : [...pickedExams]
     if (!targets.length) return setMsg({ ok: false, text: target === 'section' ? '請至少選一個小節' : '請至少選一份模擬試題' })
-    if (!pickedGroups.size && !pickedStudents.size) return setMsg({ ok: false, text: '請選擇指派對象（群組或學生）' })
+    if (!pickedGroups.size && !pickedStudents.size) return setMsg({ ok: false, text: '請選擇指派對象（班級或學生）' })
     setBusy(true)
     setMsg(null)
     const rows = targets.map((id) => ({
@@ -109,7 +109,7 @@ export default function ItsAssignPage() {
     load()
   }
 
-  // 每項指派的對象學生（群組展開）
+  // 每項指派的對象學生（班級展開）
   const studentsOf = useMemo(() => (aid: string) => {
     const ids = new Set<string>()
     recipients.filter((r) => r.assignment_id === aid).forEach((r) => {
@@ -121,7 +121,7 @@ export default function ItsAssignPage() {
 
   const recipientText = (aid: string) =>
     recipients.filter((r) => r.assignment_id === aid)
-      .map((r) => r.group_id ? `👥 ${groups.find((g) => g.id === r.group_id)?.name ?? '（群組已刪除）'}` : students.find((s) => s.id === r.student_id)?.display_name ?? '（學生已刪除）')
+      .map((r) => r.group_id ? `👥 ${groups.find((g) => g.id === r.group_id)?.name ?? '（班級已刪除）'}` : students.find((s) => s.id === r.student_id)?.display_name ?? '（學生已刪除）')
       .join('、')
 
   const targetName = (a: ItsAssignment) => {
@@ -186,7 +186,7 @@ export default function ItsAssignPage() {
         <div className="form-row">
           <label className="field-label">2. 指派對象</label>
           <div>
-            {!myGroups.length && !myStudents.length && <p className="muted">還沒有群組或學生，請先到「學生與群組」建立。</p>}
+            {!myGroups.length && !myStudents.length && <p className="muted">還沒有班級或學生，請先到「班級與學生帳號」建立班級。</p>}
             {myGroups.length > 0 && (
               <div className="check-grid">
                 {myGroups.map((g) => (

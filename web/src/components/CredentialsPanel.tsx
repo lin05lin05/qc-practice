@@ -16,7 +16,7 @@ export default function CredentialsPanel({ creds, onClear }: { creds: Credential
   return (
     <section className="card cred-panel">
       <div className="tasks-head">
-        <h3 style={{ margin: 0 }}>🔑 本次產生的帳號密碼（{creds.length}）</h3>
+        <h3 style={{ margin: 0 }}>🔑 帳號密碼清單（{creds.length}）</h3>
         <span className="inline-form">
           <button className="btn small" onClick={() => exportCredExcel(creds)}>⬇ 下載 Excel</button>
           <button className="btn small" onClick={() => printCards(creds) || alert('瀏覽器擋住了新視窗，請允許彈出視窗後再試一次')}>🖨 列印帳號卡</button>
@@ -25,9 +25,9 @@ export default function CredentialsPanel({ creds, onClear }: { creds: Credential
           </button>
         </span>
       </div>
-      <p className="warn-text small">⚠ 密碼只會在這裡顯示一次（系統不保存明碼）。離開或重新整理頁面前，請先下載、列印或傳送給對方。忘記時可以再「重設密碼」產生新的。</p>
+      <p className="warn-text small">可以下載 Excel、列印帳號卡，或複製訊息直接貼到 LINE 傳給學生。班級的統一密碼隨時可以在班級卡片按「一鍵輸出帳密」再拿到；個別產生的隨機密碼只會在這裡顯示一次。</p>
       <table className="data-table">
-        <thead><tr><th>身分</th><th>姓名</th><th>帳號</th><th>密碼</th><th>群組</th><th></th></tr></thead>
+        <thead><tr><th>身分</th><th>姓名</th><th>帳號</th><th>密碼</th><th>班級</th><th></th></tr></thead>
         <tbody>
           {creds.map((c) => (
             <tr key={c.username}>

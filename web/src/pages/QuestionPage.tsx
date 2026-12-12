@@ -11,6 +11,7 @@ import { outputsMatch } from '../runner/compare'
 import { detectHardcode, type HardcodeCheck } from '../runner/hardcode'
 import DiffView from '../components/DiffView'
 import StatusBadge from '../components/StatusBadge'
+import HintPanel from '../components/HintPanel'
 import Mascot from '../components/Mascot'
 
 const STARTER = '# 在這裡撰寫你的程式\n'
@@ -37,6 +38,7 @@ export default function QuestionPage() {
   const [solution, setSolution] = useState<Solution | null>(null)
   const [notFound, setNotFound] = useState(false)
   const [status, setProgressStatus] = useState<ProgressStatus>('not_started')
+  const [hintsUsed, setHintsUsed] = useState(0)
   const [review, setReview] = useState<{ review: ReviewStatus; comment: string | null; at: string | null } | null>(null)
 
   const [src, setSrc] = useState(STARTER)
@@ -86,7 +88,7 @@ export default function QuestionPage() {
         isStaff
           ? supabase.from('question_solutions').select('*').eq('question_id', q.id).maybeSingle()
           : Promise.resolve({ data: null }),
-        supabase.from('question_progress').select('status, draft_code, review, teacher_comment, reviewed_at').eq('question_id', q.id).eq('student_id', profile.id).maybeSingle(),
+        supabase.from('question_progress').select('status, draft_code, review, teacher_comment, reviewed_at, hints_used').eq('question_id', q.id).eq('student_id', profile.id).maybeSingle(),
       ])
       if (!alive) return
       setUnit(u.data as Unit)
@@ -96,9 +98,10 @@ export default function QuestionPage() {
       setCustomInput(tcs[0]?.input ?? '')
       setSolution((s.data as Solution) ?? null)
       const prog = p.data as {
-        status: ProgressStatus; draft_code: string | null; review: ReviewStatus; teacher_comment: string | null; reviewed_at: string | null
+        status: ProgressStatus; draft_code: string | null; review: ReviewStatus; teacher_comment: string | null; reviewed_at: string | null; hints_used?: number
       } | null
       if (prog) setProgressStatus(prog.status === 'io_passed' ? 'completed' : prog.status)
+      setHintsUsed(prog?.hints_used ?? 0)
       if (prog && prog.review !== 'unreviewed') setReview({ review: prog.review, comment: prog.teacher_comment, at: prog.reviewed_at })
       const draft = prog?.draft_code ?? localStorage.getItem(draftKey(profile.id, code)) ?? STARTER
       lastSavedDraft.current = prog?.draft_code ?? null
@@ -237,7 +240,7 @@ export default function QuestionPage() {
   if (notFound)
     return (
       <div className="center-msg">
-        找不到題目 {code}，或這題還沒有指派給你。<Link to="/">回上一頁</Link>
+        找不到題目 {code}，或這題還沒有指派給你。<Link to="/tqc">回上一頁</Link>
       </div>
     )
   if (!question) return <div className="center-msg">載入題目中…</div>
@@ -252,7 +255,7 @@ export default function QuestionPage() {
       )}
       {/* ── 左：題目 ── */}
       <aside className="q-left">
-        <Link to={profile?.role === 'admin' ? '/bank' : '/'} className="back">← {isStaff ? '回題庫' : '回 TQC 實戰工坊'}</Link>
+        <Link to={profile?.role === 'admin' ? '/bank' : isStaff ? '/' : '/tqc'} className="back">← {isStaff ? '回題庫' : '回 TQC 實戰工坊'}</Link>
         <div className="q-meta">
           <span className="unit-code">{unit?.code}</span>
           <span className="muted">{unit?.title}</span>
@@ -289,6 +292,9 @@ export default function QuestionPage() {
               </>
             )}
           </dl>
+        )}
+        {question.hints && question.hints.length > 0 && (
+          <HintPanel key={`${question.id}-${hintsUsed}`} questionId={question.id} hints={question.hints} initial={isStaff ? 0 : hintsUsed} record={!isStaff} />
         )}
         {question.io_mode === 'interactive' && (
           <p className="info-box">

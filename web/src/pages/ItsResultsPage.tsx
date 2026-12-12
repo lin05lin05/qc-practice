@@ -147,7 +147,7 @@ export default function ItsResultsPage() {
       </div>
       <div className="inline-form">
         <select value={groupId} onChange={(e) => { setGroupId(e.target.value); setStudentId('') }}>
-          <option value="">全部群組</option>
+          <option value="">全部班級</option>
           {c.myGroups.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
         </select>
         <select value={studentId} onChange={(e) => setStudentId(e.target.value)}>
