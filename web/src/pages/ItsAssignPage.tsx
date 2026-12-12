@@ -62,7 +62,34 @@ export default function ItsAssignPage() {
   const myGroupIds = new Set(myGroups.map((g) => g.id))
   const myStudents = students.filter((s) => isAdmin || s.created_by === profile?.id || members.some((m) => m.student_id === s.id && myGroupIds.has(m.group_id)))
   const mine = assignments.filter((a) => isAdmin || a.teacher_id === profile?.id)
-  const domains = [...new Set(sections.map((s) => s.domain_no))].sort((a, b) => a - b)
+
+  // ── 不准重複指派：選到的每位學生（或空班級本身）都已經有的小節／試題就不列出 ──
+  const targetStudents = useMemo(() => {
+    const set = new Set(pickedStudents)
+    members.forEach((m) => pickedGroups.has(m.group_id) && set.add(m.student_id))
+    return set
+  }, [pickedStudents, pickedGroups, members])
+  const hasTarget = targetStudents.size > 0 || pickedGroups.size > 0
+  const hasItem = (a: ItsAssignment, id: string) => a.section_id === id || a.exam_id === id
+  const studentHas = useCallback((sid: string, id: string) => {
+    const gids = new Set(members.filter((m) => m.student_id === sid).map((m) => m.group_id))
+    return assignments.some((a) => hasItem(a, id) && recipients.some((r) => r.assignment_id === a.id && (r.student_id === sid || (r.group_id && gids.has(r.group_id)))))
+  }, [members, assignments, recipients])
+  const covered = useCallback((id: string) => {
+    if (!hasTarget) return false
+    if (targetStudents.size) return [...targetStudents].every((sid) => studentHas(sid, id))
+    return [...pickedGroups].every((gid) => assignments.some((a) => hasItem(a, id) && recipients.some((r) => r.assignment_id === a.id && r.group_id === gid)))
+  }, [hasTarget, targetStudents, pickedGroups, studentHas, assignments, recipients])
+  const partial = (id: string) => [...targetStudents].filter((sid) => studentHas(sid, id)).length
+  const openSections = sections.filter((x) => !covered(x.id))
+  const openExams = exams.filter((x) => !covered(x.id))
+  const hiddenCount = target === 'section' ? sections.length - openSections.length : exams.length - openExams.length
+  const domains = [...new Set(openSections.map((s) => s.domain_no))].sort((a, b) => a - b)
+  useEffect(() => {
+    if ([...pickedSecs].some(covered)) setPickedSecs(new Set([...pickedSecs].filter((id) => !covered(id))))
+    if ([...pickedExams].some(covered)) setPickedExams(new Set([...pickedExams].filter((id) => !covered(id))))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [targetStudents, pickedGroups, assignments, recipients])
 
   const toggle = (set: Set<string>, id: string, fn: (s: Set<string>) => void) => {
     const n = new Set(set)
@@ -75,6 +102,7 @@ export default function ItsAssignPage() {
     const targets = target === 'section' ? [...pickedSecs] : [...pickedExams]
     if (!targets.length) return setMsg({ ok: false, text: target === 'section' ? '請至少選一個小節' : '請至少選一份模擬試題' })
     if (!pickedGroups.size && !pickedStudents.size) return setMsg({ ok: false, text: '請選擇指派對象（班級或學生）' })
+    if (targets.some(covered)) return setMsg({ ok: false, text: '選到的對象已經指派過這些內容了，不能重複指派' })
     setBusy(true)
     setMsg(null)
     const rows = targets.map((id) => ({
@@ -92,7 +120,11 @@ export default function ItsAssignPage() {
     ])
     const e2 = (await supabase.from('its_assignment_recipients').insert(recs)).error
     setBusy(false)
-    if (e2) return setMsg({ ok: false, text: errText(e2) })
+    if (e2) {
+      await supabase.from('its_assignments').delete().in('id', ((data as { id: string }[]) ?? []).map((a) => a.id))
+      load()
+      return setMsg({ ok: false, text: errText(e2) })
+    }
     setMsg({ ok: true, text: `已建立 ${rows.length} 項 ITS 指派` })
     setPickedSecs(new Set())
     setPickedExams(new Set())
@@ -138,53 +170,7 @@ export default function ItsAssignPage() {
       <section className="card assign-form">
         <h3>新增指派</h3>
         <div className="form-row">
-          <label className="field-label">1. 指派內容</label>
-          <div>
-            <label className="radio"><input type="radio" checked={target === 'section'} onChange={() => setTarget('section')} /> 單元小節</label>
-            <label className="radio"><input type="radio" checked={target === 'exam'} onChange={() => setTarget('exam')} /> 模擬試題（單元混合）</label>
-            {target === 'section' ? (
-              <div className="its-pick">
-                {domains.map((d) => {
-                  const list = sections.filter((s) => s.domain_no === d)
-                  const all = list.every((s) => pickedSecs.has(s.id))
-                  return (
-                    <div key={d} className="its-pick-domain">
-                      <label className="check its-pick-all">
-                        <input type="checkbox" checked={all} onChange={() => {
-                          const n = new Set(pickedSecs)
-                          list.forEach((s) => (all ? n.delete(s.id) : n.add(s.id)))
-                          setPickedSecs(n)
-                        }} /> <b>單元 {d}　{list[0].domain_title}</b>（整個單元）
-                      </label>
-                      <div className="check-grid">
-                        {list.map((s) => (
-                          <label key={s.id} className="check">
-                            <input type="checkbox" checked={pickedSecs.has(s.id)} onChange={() => toggle(pickedSecs, s.id, setPickedSecs)} />
-                            <code>{s.code}</code> {s.title}
-                          </label>
-                        ))}
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            ) : (
-              <div className="check-grid">
-                {exams.map((e) => (
-                  <label key={e.id} className="check">
-                    <input type="checkbox" checked={pickedExams.has(e.id)} onChange={() => toggle(pickedExams, e.id, setPickedExams)} />
-                    <code>{e.code}</code> {e.title}（{e.time_limit_min > 0 ? `${e.time_limit_min} 分鐘` : '不限時'}）
-                  </label>
-                ))}
-                {!exams.length && <p className="muted">還沒有模擬試題，請管理員重新匯入 ITS 題庫。</p>}
-              </div>
-            )}
-            <p className="muted small">每選一個小節或一份試題會建立一項指派。</p>
-          </div>
-        </div>
-
-        <div className="form-row">
-          <label className="field-label">2. 指派對象</label>
+          <label className="field-label">1. 指派對象</label>
           <div>
             {!myGroups.length && !myStudents.length && <p className="muted">還沒有班級或學生，請先到「班級與學生帳號」建立班級。</p>}
             {myGroups.length > 0 && (
@@ -210,6 +196,56 @@ export default function ItsAssignPage() {
                 </div>
               </details>
             )}
+          </div>
+        </div>
+
+        <div className="form-row">
+          <label className="field-label">2. 指派內容</label>
+          <div>
+            <label className="radio"><input type="radio" checked={target === 'section'} onChange={() => setTarget('section')} /> 單元小節</label>
+            <label className="radio"><input type="radio" checked={target === 'exam'} onChange={() => setTarget('exam')} /> 模擬試題（單元混合）</label>
+            {target === 'section' ? (
+              <div className="its-pick">
+                {domains.map((d) => {
+                  const list = openSections.filter((s) => s.domain_no === d)
+                  const all = list.every((s) => pickedSecs.has(s.id))
+                  return (
+                    <div key={d} className="its-pick-domain">
+                      <label className="check its-pick-all">
+                        <input type="checkbox" checked={all} onChange={() => {
+                          const n = new Set(pickedSecs)
+                          list.forEach((s) => (all ? n.delete(s.id) : n.add(s.id)))
+                          setPickedSecs(n)
+                        }} /> <b>單元 {d}　{list[0].domain_title}</b>（整個單元）
+                      </label>
+                      <div className="check-grid">
+                        {list.map((s) => (
+                          <label key={s.id} className="check">
+                            <input type="checkbox" checked={pickedSecs.has(s.id)} onChange={() => toggle(pickedSecs, s.id, setPickedSecs)} />
+                            <code>{s.code}</code> {s.title}
+                            {partial(s.id) > 0 && <span className="muted small">（{partial(s.id)} 位已指派過）</span>}
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            ) : (
+              <div className="check-grid">
+                {openExams.map((e) => (
+                  <label key={e.id} className="check">
+                    <input type="checkbox" checked={pickedExams.has(e.id)} onChange={() => toggle(pickedExams, e.id, setPickedExams)} />
+                    <code>{e.code}</code> {e.title}（{e.time_limit_min > 0 ? `${e.time_limit_min} 分鐘` : '不限時'}）
+                    {partial(e.id) > 0 && <span className="muted small">（{partial(e.id)} 位已指派過）</span>}
+                  </label>
+                ))}
+                {!exams.length && <p className="muted">還沒有模擬試題，請管理員重新匯入 ITS 題庫。</p>}
+              </div>
+            )}
+            {hasTarget && hiddenCount > 0 && <p className="muted small assign-dup-note">已經指派給選到對象的{target === 'section' ? '小節' : '模擬試題'}不會列出（{hiddenCount} 個）。</p>}
+            {hasTarget && (target === 'section' ? !openSections.length : !openExams.length) && <p className="muted small">全部都已經指派過了。</p>}
+            <p className="muted small">每選一個小節或一份試題會建立一項指派。已經被指派過的學生，原本的進度不會改變。</p>
           </div>
         </div>
 

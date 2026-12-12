@@ -123,6 +123,15 @@ with sync_playwright() as p:
     page.click("text=確認指派")
     page.wait_for_selector("text=已建立 2 項 ITS 指派", timeout=10000)
     page.wait_for_function("document.querySelectorAll('main .data-table > tbody > tr.clickable').length === 5", timeout=10000)
+    # 不准重複指派：陳小明已經有 M1、MTA1 → 不再列出；全班已經有 1-1 → 不再列出
+    check("已指派給陳小明的模擬試題不再列出", page.locator(".assign-form label:has-text('M1 ')").count() == 0
+          and page.locator(".assign-form label:has-text('MTA1')").count() == 0 and page.locator(".assign-form label:has-text('M2')").count() == 1)
+    page.uncheck("label:has-text('陳小明') input")
+    page.check("label:has-text('三年一班') input")
+    page.check("text=單元小節")
+    check("已指派給全班的小節不再列出，其他小節照常", page.locator(".its-pick label:has-text('判斷變數的資料型別')").count() == 0
+          and page.locator(".its-pick label:has-text('型別轉換')").count() == 1 and page.locator(".assign-dup-note").count() == 1)
+    page.uncheck("label:has-text('三年一班') input")
     check("老師建立 ITS 指派：3 個小節（班級）＋模擬試題（個別學生）", "0 / 2" in page.inner_text("main") and "0 / 1" in page.inner_text("main"))
     page.screenshot(path=f"{SHOTS}/its_08_assign.png", full_page=True)
     # 老師預覽：可作答看解析，但不留紀錄

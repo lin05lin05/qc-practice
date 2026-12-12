@@ -19,7 +19,15 @@ export default function ItsAssignedList({ attempts, sections, todoOnly = false, 
       supabase.from('its_exams').select('*'),
     ]).then(([a, e]) => {
       if (a.error) setError(a.error.message)
-      setList((a.data as ItsAssignment[]) ?? [])
+      // 同一個小節／試題若出現多筆指派（舊資料），只留最早那一筆，原本的作答進度照樣算
+      const rows = (a.data as ItsAssignment[]) ?? []
+      const earliest = new Map<string, ItsAssignment>()
+      for (const x of rows) {
+        const k = x.section_id ?? x.exam_id ?? x.id
+        const cur = earliest.get(k)
+        if (!cur || x.created_at < cur.created_at) earliest.set(k, x)
+      }
+      setList(rows.filter((x) => earliest.get(x.section_id ?? x.exam_id ?? x.id) === x))
       setExams((e.data as ItsExam[]) ?? [])
     })
   }, [])
