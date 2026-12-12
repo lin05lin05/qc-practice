@@ -11,16 +11,16 @@ import AdminImportPage from './pages/AdminImportPage'
 import TasksPage from './pages/TasksPage'
 import UsersPage from './pages/UsersPage'
 import AssignPage from './pages/AssignPage'
-import ReviewListPage from './pages/ReviewListPage'
 import ReviewPage from './pages/ReviewPage'
-import StatsPage from './pages/StatsPage'
+import StatsHubPage from './pages/StatsHubPage'
+import ItsExamsPage from './pages/ItsExamsPage'
+import ItsAssignPage from './pages/ItsAssignPage'
 import AdminOverviewPage from './pages/AdminOverviewPage'
 import AdminReportsPage from './pages/AdminReportsPage'
 import AdminQuestionEditPage from './pages/AdminQuestionEditPage'
 import ItsHomePage from './pages/ItsHomePage'
 import ItsQuizPage from './pages/ItsQuizPage'
 import ItsAttemptPage from './pages/ItsAttemptPage'
-import ItsResultsPage from './pages/ItsResultsPage'
 import ItsAdminPage from './pages/ItsAdminPage'
 
 function RequireAuth({ roles, children }: { roles?: Role[]; children: ReactNode }) {
@@ -43,6 +43,11 @@ function RequireAuth({ roles, children }: { roles?: Role[]; children: ReactNode 
 function QuestionRoute() {
   const { code } = useParams()
   return <QuestionPage key={code} />
+}
+
+function ItsExamRoute() {
+  const { code } = useParams()
+  return <ItsQuizPage key={'m' + code} exam />
 }
 
 function ItsQuizRoute() {
@@ -92,9 +97,7 @@ export default function App() {
             <Route
               path="/review"
               element={
-                <RequireAuth roles={['teacher', 'admin']}>
-                  <ReviewListPage />
-                </RequireAuth>
+                <Navigate to="/stats?tab=review" replace />
               }
             />
             <Route
@@ -109,7 +112,7 @@ export default function App() {
               path="/stats"
               element={
                 <RequireAuth roles={['teacher', 'admin']}>
-                  <StatsPage />
+                  <StatsHubPage />
                 </RequireAuth>
               }
             />
@@ -126,7 +129,10 @@ export default function App() {
             <Route path="/its/s/:code" element={<ItsQuizRoute />} />
             <Route path="/its/retry" element={<RequireAuth roles={['student']}><ItsQuizPage retry /></RequireAuth>} />
             <Route path="/its/a/:id" element={<ItsAttemptPage />} />
-            <Route path="/its/results" element={<RequireAuth roles={['teacher', 'admin']}><ItsResultsPage /></RequireAuth>} />
+            <Route path="/its/results" element={<Navigate to="/stats?tab=its" replace />} />
+            <Route path="/its/exams" element={<ItsExamsPage />} />
+            <Route path="/its/m/:code" element={<ItsExamRoute />} />
+            <Route path="/its/assign" element={<RequireAuth roles={['teacher', 'admin']}><ItsAssignPage /></RequireAuth>} />
             <Route path="/admin/its" element={<RequireAuth roles={['admin']}><ItsAdminPage /></RequireAuth>} />
             <Route
               path="/admin/reports"

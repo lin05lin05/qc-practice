@@ -1,4 +1,4 @@
-"""ITS 觀念糰子鋪端對端測試：真的前端 + 本機 Postgres（RLS 與 RPC 都是真的）
+"""ITS 觀念挑戰題端對端測試：真的前端 + 本機 Postgres（RLS 與 RPC 都是真的）
 用法：python3 e2e_its.py "<dsn>" <its.json> [截圖資料夾]
 """
 import json
@@ -12,7 +12,9 @@ DSN, BANK, SHOTS = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 e
 SITE = "http://localhost:4173/"
 backend = MockBackend(DSN)
 bank = json.load(open(BANK, encoding="utf-8"))
-sec11 = [x for x in bank["questions"] if x["section_code"] == "1-1"]
+sec11 = [x for x in bank["questions"] if x["section_code"] == "1-1" and not x.get("exam_only")]
+m1 = next(e for e in bank["exams"] if e["code"] == "M1")
+byc = {x["code"]: x for x in bank["questions"]}
 
 c = backend.conn
 c.execute("reset role")
@@ -53,13 +55,13 @@ with sync_playwright() as p:
     # ── 管理員：網站名稱、匯入 ITS、建老師 ──
     page.goto(SITE + "#/login")
     page.wait_for_selector("form.login-card")
-    check("登入頁顯示新網站名稱「糰糰程式島」", page.locator("h1:text-is('糰糰程式島')").count() == 1 and "糰糰程式島" in page.title())
+    check("登入頁顯示新網站名稱「程式訓練基地」", page.locator("h1:text-is('程式訓練基地')").count() == 1 and "程式訓練基地" in page.title())
     page.screenshot(path=f"{SHOTS}/its_00_login.png")
     login("admin", "adminpw")
     page.goto(SITE + "#/admin/import")
     page.click("text=載入 ITS 觀念題")
     page.wait_for_selector("text=ITS 匯入前預覽")
-    check("ITS 匯入預覽：15 個小節、105 題", "15 個小節、105 題" in page.inner_text(".its-import-preview"))
+    check("ITS 匯入預覽：15 個小節、153 題、4 回模擬試題", "15 個小節、153 題" in page.inner_text(".its-import-preview") and "4 回模擬試題" in page.inner_text(".its-import-preview"))
     page.click("text=確認匯入 ITS 題目")
     page.wait_for_selector("text=ITS 匯入完成", timeout=20000)
     check("管理員匯入 ITS 題庫", True)
@@ -74,7 +76,7 @@ with sync_playwright() as p:
 
     # ── 老師：建學生 ──
     login("teacher01", "teach123")
-    check("老師選單有「ITS 成績」", page.locator("nav >> text=ITS 成績").count() == 1)
+    check("老師選單有 ITS 指派與 ITS 成績", page.locator("nav.side >> text=ITS 成績").count() == 1 and page.locator("nav.side a[href='#/its/assign']").count() == 1)
     page.goto(SITE + "#/users")
     page.fill("input[placeholder^='新群組名稱']", "三年一班")
     page.click("text=建立群組")
@@ -84,21 +86,42 @@ with sync_playwright() as p:
     page.select_option(".bulk select", label="加入：三年一班")
     page.click("text=開始建立")
     page.wait_for_function("document.querySelectorAll('.bulk-log li').length === 2", timeout=20000)
+    # 指派 ITS：1-1 給全班、模擬試題 M1 給陳小明
+    page.click("nav.side a[href='#/its/assign']")
+    page.wait_for_selector("text=新增指派", timeout=10000)
+    page.check(".its-pick label:has-text('判斷變數的資料型別') input")
+    page.check("label:has-text('三年一班') input")
+    page.fill("input[placeholder^='指派名稱']", "第一週觀念")
+    page.click("text=確認指派")
+    page.wait_for_selector("text=已建立 1 項 ITS 指派", timeout=10000)
+    page.check("text=模擬試題（單元混合）")
+    page.check("label:has-text('M1') input")
+    page.uncheck("label:has-text('三年一班') input")
+    page.click("summary:has-text('或個別選擇學生')")
+    page.check("label:has-text('陳小明') input")
+    page.click("text=確認指派")
+    page.wait_for_selector("text=已建立 1 項 ITS 指派", timeout=10000)
+    page.wait_for_function("document.querySelectorAll('main .data-table > tbody > tr.clickable').length === 2", timeout=10000)
+    check("老師建立 ITS 指派：小節（群組）＋模擬試題（個別學生）", "0 / 2" in page.inner_text("main") and "0 / 1" in page.inner_text("main"))
+    page.screenshot(path=f"{SHOTS}/its_08_assign.png", full_page=True)
     # 老師預覽：可作答看解析，但不留紀錄
     page.goto(SITE + "#/its/s/1-2")
     page.wait_for_selector(".its-q", timeout=10000)
     page.locator(".its-q >> nth=0").locator(".its-opt >> nth=0").click()
     page.click("text=📮 全部送出")
     page.wait_for_selector(".its-banner", timeout=10000)
-    check("老師預覽送出後看到解析", page.locator(".its-explain").count() == len([x for x in bank["questions"] if x["section_code"] == "1-2"]))
+    check("老師預覽送出後看到解析", page.locator(".its-explain").count() == len([x for x in bank["questions"] if x["section_code"] == "1-2" and not x.get("exam_only")]))
     logout()
 
     # ── 學生：首頁導覽、做 1-1（故意錯 2 題）──
     login("s001", "stud01")
-    check("學生選單：TQC 實戰工坊、ITS 觀念糰子鋪", page.locator("nav >> text=TQC 實戰工坊").count() == 1 and page.locator("nav >> text=ITS 觀念糰子鋪").count() == 1)
-    page.click("nav >> text=ITS 觀念糰子鋪")
+    check("學生選單：TQC 實戰工坊、ITS 觀念挑戰題兩組", [t.strip() for t in page.locator("nav.side .side-title").all_inner_texts()] == ["TQC 實戰工坊", "ITS 觀念挑戰題"])
+    check("ITS 前面沒有糰子圖示", "🍡" not in page.inner_text("nav.side") and "🎯" not in page.inner_text("nav.side"))
+    page.click("nav.side >> text=指派與單元練習")
     page.wait_for_selector(".its-sec", timeout=10000)
-    check("糰子鋪列出 15 個小節、6 個單元", page.locator(".its-sec").count() == 15 and page.locator(".its-domain").count() == 6)
+    page.wait_for_selector(".its-assigned-list li", timeout=10000)
+    check("學生看到老師指派 2 項（都未完成）", page.locator(".its-assigned-list li").count() == 2 and "還有 2 項沒完成" in page.inner_text(".its-assigned"))
+    check("ITS 觀念挑戰題列出 15 個小節、6 個單元", page.locator(".its-sec").count() == 15 and page.locator(".its-domain").count() == 6)
     page.screenshot(path=f"{SHOTS}/its_01_home.png", full_page=True)
     page.locator(".its-sec:has-text('判斷變數的資料型別') >> text=開始").click()
     page.wait_for_selector(".its-q", timeout=10000)
@@ -133,13 +156,14 @@ with sync_playwright() as p:
     page.goto(SITE + "#/its")
     page.wait_for_selector(".its-hero-stats")
     check("錯題本歸零", page.locator(".its-retry-all").count() == 0)
+    check("完成 1-1 後指派變成已完成", "還有 1 項沒完成" in page.inner_text(".its-assigned") and page.locator(".its-assigned-list li.done:has-text('第一週觀念')").count() == 1)
     check("小節卡片顯示最佳成績", f"最佳 {len(sec11) - 2}/{len(sec11)}" in page.inner_text(".its-sec:has-text('判斷變數的資料型別')"))
     # 再做一節（6-1 全部不答）→ 留錯題給老師看
     page.goto(SITE + "#/its/s/6-1")
     page.wait_for_selector(".its-q", timeout=10000)
     page.click("text=📮 全部送出")
     page.wait_for_selector(".its-banner", timeout=10000)
-    n61 = len([x for x in bank["questions"] if x["section_code"] == "6-1"])
+    n61 = len([x for x in bank["questions"] if x["section_code"] == "6-1" and not x.get("exam_only")])
     page.goto(SITE + "#/its")
     page.wait_for_selector(".its-retry-all", timeout=10000)
     check(f"未作答算錯：錯題本 {n61} 題", f"錯題本裡有 {n61} 題" in page.inner_text(".its-retry-all"))
@@ -156,39 +180,65 @@ with sync_playwright() as p:
     check("學生回報 ITS 題目", True)
     page.keyboard.press("Escape")
     check("按 Esc 關閉回報視窗", page.locator(".modal-backdrop").count() == 0)
+    # 模擬試題 M1：從側邊選單進入、倒數計時、單元混合、整份送出
+    page.click("nav.side >> text=模擬試題")
+    page.wait_for_selector(".its-sec", timeout=10000)
+    check("模擬試題列出 4 回", page.locator(".its-sec").count() == 4)
+    page.locator(".its-sec:has-text('第 1 回') >> text=開始作答").click()
+    page.wait_for_selector(".its-timer", timeout=10000)
+    page.wait_for_selector(".its-q", timeout=10000)
+    check(f"M1 共 {len(m1['question_codes'])} 題、有倒數計時 40 分鐘", page.locator(".its-q").count() == len(m1["question_codes"]) and ("39:" in page.inner_text(".tasks-head .its-timer") or "40:" in page.inner_text(".tasks-head .its-timer")))
+    doms = {page.locator(".its-q").nth(i).locator(".muted.small").first.inner_text().split("-")[0] for i in range(len(m1["question_codes"]))}
+    check(f"單元混合：出現單元 {sorted(doms)}", len(doms) == 6)
+    for i, code in enumerate(m1["question_codes"]):
+        for a in byc[code]["answer"]:
+            page.locator(".its-q").nth(i).locator(".its-opt").nth(a).click()
+    page.screenshot(path=f"{SHOTS}/its_09_exam.png")
+    page.click("text=📮 全部送出")
+    page.wait_for_selector(".its-banner", timeout=15000)
+    check(f"模擬試題全對 {len(m1['question_codes'])}/{len(m1['question_codes'])}", page.locator(".its-q.its-right").count() == len(m1["question_codes"]) and page.locator(".its-timer").count() == 0)
+    page.goto(SITE + "#/its")
+    page.wait_for_selector(".its-assigned", timeout=10000)
+    check("指派全部完成", "全部完成了" in page.inner_text(".its-assigned"))
     logout()
 
     # ── 老師：看成績 ──
     login("teacher01", "teach123")
-    page.click("nav >> text=ITS 成績")
+    page.click("nav.side >> text=ITS 成績")
     page.wait_for_selector(".its-matrix", timeout=10000)
     row = page.inner_text(".its-matrix tr:has-text('陳小明')")
-    check("成績矩陣：陳小明 1-1 最佳 5/7、6-1 為 0 分", f"{len(sec11) - 2}/{len(sec11)}" in row and f"0/{n61}" in row)
-    check("林小華還沒做（全部 —）", page.locator(".its-matrix tr:has-text('林小華') td.cell-its.muted").count() == 15)
+    check("成績矩陣：陳小明 1-1 最佳 5/7、6-1 為 0 分、M1 滿分", f"{len(sec11) - 2}/{len(sec11)}" in row and f"0/{n61}" in row and "25/25" in row)
+    check("林小華還沒做（15 小節＋4 回模擬試題全部 —）", page.locator(".its-matrix tr:has-text('林小華') td.cell-its.muted").count() == 19)
     check("最常錯的題目列出 6-1 的題目", page.locator("section.card:has-text('最常錯的題目') >> text=6-1-01").count() == 1)
     page.screenshot(path=f"{SHOTS}/its_05_teacher.png", full_page=True)
     page.select_option(".inline-form select >> nth=1", label="陳小明（s001）")
     page.wait_for_selector("text=陳小明 的錯題本", timeout=10000)
     check(f"學生錯題本 {n61} 題", page.locator("section.card:has-text('的錯題本') table >> nth=0").locator("tbody tr").count() == n61)
-    check("作答紀錄 3 筆（含 1 次錯題再考）", page.locator("section.card:has-text('作答紀錄') table >> nth=1").locator("tbody tr").count() == 3
+    check("作答紀錄 4 筆（含錯題再考、模擬試題）", page.locator("section.card:has-text('作答紀錄') table >> nth=1").locator("tbody tr").count() == 4 and page.locator("text=模擬試題 >> visible=true").count() >= 1
           and page.locator("text=錯題再考 >> visible=true").count() >= 1)
     page.screenshot(path=f"{SHOTS}/its_06_teacher_student.png", full_page=True)
     page.locator(".its-matrix td.cell-its.clickable >> nth=0").click()
     page.wait_for_selector(".its-banner", timeout=10000)
     check("老師點格子看到學生該次作答詳解", "陳小明 的作答" in page.inner_text(".its-banner") and page.locator(".its-explain").count() == len(sec11))
     with page.expect_download(timeout=30000) as dl:
-        page.goto(SITE + "#/its/results")
+        page.goto(SITE + "#/stats?tab=its")
         page.wait_for_selector(".its-matrix", timeout=10000)
         page.click("text=⬇ 匯出 Excel")
     path = f"{SHOTS}/its.xlsx"
     dl.value.save_as(path)
     import openpyxl
     wb = openpyxl.load_workbook(path)
-    check(f"ITS 成績 Excel：{wb.sheetnames}", wb.sheetnames == ["各小節最佳成績", "作答紀錄"])
-    logout()
+    check(f"ITS 成績 Excel：{wb.sheetnames}", wb.sheetnames == ["最佳成績", "作答紀錄"])
 
-    # ── 管理員：處理 ITS 回報、修改題目 ──
+    page.click("nav.side a[href='#/its/assign']")
+    page.wait_for_selector("main .data-table", timeout=10000)
+    page.wait_for_function("document.querySelector('main').innerText.includes('1 / 2') && document.querySelector('main').innerText.includes('1 / 1')", timeout=10000)
+    check("ITS 指派完成狀況：1-1 完成 1/2、M1 完成 1/1", True)
+    page.locator("main .data-table > tbody > tr.clickable:has-text('第一週觀念')").click()
+    check("展開指派看到每位學生狀態", page.locator("tr.sub-row >> text=未完成").count() == 1 and page.locator("tr.sub-row >> text=已完成").count() == 1)
+    logout()
     login("admin", "adminpw")
+    # ── 管理員：處理 ITS 回報、修改題目 ──
     page.goto(SITE + "#/admin/reports")
     page.wait_for_selector("text=解析好像少寫了一步", timeout=10000)
     page.click(".report-card .report-item-head")

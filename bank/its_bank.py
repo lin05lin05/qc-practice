@@ -30,11 +30,12 @@ def OUT(s):
     return f"```{s}```"
 
 
-def q(stem, options, answer, explanation, code=None, verify=False):
-    sec = SECTIONS[-1][0]
-    n = sum(1 for x in QUESTIONS if x["section_code"] == sec) + 1
+def q(stem, options, answer, explanation, code=None, verify=False, sec=None, exam_only=False):
+    sec = sec or SECTIONS[-1][0]
+    n = sum(1 for x in QUESTIONS if x["section_code"] == sec and x.get("exam_only") == exam_only) + 1
     QUESTIONS.append({
-        "section_code": sec, "code": f"{sec}-{n:02d}", "sort_order": n,
+        "section_code": sec, "code": f"{sec}-X{n}" if exam_only else f"{sec}-{n:02d}", "sort_order": (100 + n) if exam_only else n,
+        "exam_only": exam_only,
         "qtype": "multi" if len(answer) > 1 else "single",
         "stem": stem, "code_snippet": code, "options": options, "answer": answer,
         "explanation": explanation, "verify": verify,
@@ -323,6 +324,164 @@ q("下列程式會輸出什麼？", [OUT("True"), OUT("False"), OUT("6"), OUT("T
   code="import random\nnums = random.sample(range(1, 50), 6)\nprint(len(set(nums)) == 6)", verify=True)
 
 
+# ════════════════════════ 模擬試題專用題（exam_only，不出現在小節練習）════════════════════════
+def X(sec, *a, **k):
+    q(*a, sec=sec, exam_only=True, **k)
+
+
+# ── 單元 1 ──
+X("1-1", "下列程式會輸出什麼？", [OUT("<class 'list'>"), OUT("<class 'tuple'>"), OUT("<class 'int'>"), OUT("<class 'str'>")], [1],
+  "只要有逗號就會建立 tuple，括號可以省略：`t = 1, 2` 就是 (1, 2)。", code="t = 1, 2\nprint(type(t))", verify=True)
+X("1-1", "下列程式會輸出什麼？", [OUT("hi\n<class 'str'>"), OUT("hi\nNone"), OUT("<class 'NoneType'>"), OUT("hi\n<class 'NoneType'>")], [3],
+  "第一行先印出 hi；print() 的回傳值是 None，所以 x 的型別是 NoneType。", code='x = print("hi")\nprint(type(x))', verify=True)
+X("1-2", "下列程式會輸出什麼？", [OUT("ell"), OUT("ello"), OUT("hel"), OUT("llo")], [0],
+  "s[1:4] 取索引 1、2、3。", code='s = "hello"\nprint(s[1:4])', verify=True)
+X("1-2", "下列程式會輸出什麼？", [OUT("[1, 2, 3, 4, 5]"), OUT("[1, 2, 3, [4, 5]]"), OUT("[4, 5, 1, 2, 3]"), OUT("[1, 2, 3, 9]")], [0],
+  "extend() 把另一個串列的元素逐一加到尾端；append([4, 5]) 才會把整個串列當成一個元素。", code="a = [1, 2, 3]\na.extend([4, 5])\nprint(a)", verify=True)
+X("1-2", "下列程式會輸出什麼？", [OUT("[0, 1, 99, 3]"), OUT("[0, 99, 2, 3]"), OUT("[0, 1, 2, 99]"), OUT("[99, 1, 2, 3]")], [0],
+  "串列可以用索引直接修改元素：a[2] 是第三個元素。", code="a = [0, 1, 2, 3]\na[2] = 99\nprint(a)", verify=True)
+X("1-2", "下列程式會輸出什麼？", [OUT("5"), OUT("4"), OUT("3"), OUT("12")], [0],
+  "len() 回傳元素個數；字串 \"a,b,c\" 有 5 個字元（含 2 個逗號）。", code='print(len("a,b,c"))', verify=True)
+X("1-2", "下列程式會輸出什麼？", [OUT("['a', 'b', 'c']"), OUT("['a,b,c']"), OUT("abc"), OUT("('a', 'b', 'c')")], [0],
+  "split(\",\") 以逗號切開字串，得到字串串列。", code='print("a,b,c".split(","))', verify=True)
+X("1-3", "下列程式會輸出什麼？", [OUT("10"), OUT("16"), OUT("7"), OUT("13")], [0],
+  "先算括號：(1 + 4) = 5，再 5 * 2 = 10。", code="print((1 + 4) * 2)", verify=True)
+X("1-3", "下列程式會輸出什麼？", [OUT("False"), OUT("True"), OUT("1"), OUT("TypeError")], [0],
+  "比較運算子比 not 優先：`not 3 > 2` = not True = False。", code="print(not 3 > 2)", verify=True)
+X("1-4", "下列程式會輸出什麼？", [OUT("True"), OUT("False"), OUT("None"), OUT("TypeError")], [0],
+  "`not in` 檢查元素「不在」容器中；4 不在串列裡，所以是 True。", code="print(4 not in [1, 2, 3])", verify=True)
+X("1-4", "執行下列程式後 x 的值是？", ["16", "8", "6", "64"], [0],
+  "`x **= 2` 等同 `x = x ** 2`，4 的平方是 16。", code="x = 4\nx **= 2")
+X("1-4", "下列哪兩個運算式的結果是 True？（選兩項）", ["`\"py\" in \"python\"`", "`3 == 3.0`", "`\"3\" == 3`", "`[] is None`", "`1 > 2 or 0`"], [0, 1],
+  "\"py\" 是 \"python\" 的子字串；整數 3 和浮點數 3.0 數值相等。字串與整數不相等，空串列不是 None，`1 > 2 or 0` 的結果是 0。")
+
+# ── 單元 2 ──
+X("2-1", "下列程式會輸出什麼？", [OUT("C"), OUT("A"), OUT("B"), OUT("A\nB")], [0],
+  "x = 0 時 `x > 0` 和 `x < 0` 都不成立，執行 else。", code='x = 0\nif x > 0:\n    print("A")\nelif x < 0:\n    print("B")\nelse:\n    print("C")', verify=True)
+X("2-1", "下列程式會輸出什麼？", [OUT("empty"), OUT("has data"), OUT("None"), OUT("（什麼都不輸出）")], [0],
+  "空串列被視為 False，`not items` 為 True。", code='items = []\nif not items:\n    print("empty")\nelse:\n    print("has data")', verify=True)
+X("2-1", "下列程式會輸出什麼？", [OUT("pass"), OUT("fail"), OUT("pass\nfail"), OUT("SyntaxError")], [1],
+  "and 需要兩邊都成立；math 是 50，不滿足 >= 60。", code='chinese, math = 80, 50\nif chinese >= 60 and math >= 60:\n    print("pass")\nelse:\n    print("fail")', verify=True)
+X("2-2", "下列程式會輸出什麼？", [OUT("3 2 1"), OUT("3 2 1 0"), OUT("2 1 0"), OUT("1 2 3")], [0],
+  "range(3, 0, -1) 從 3 往下數，不包含 0。", code='print(*range(3, 0, -1))', verify=True)
+X("2-2", "下列程式會輸出什麼？", [OUT("6"), OUT("3"), OUT("12"), OUT("abc")], [0],
+  "for 迴圈可以直接走訪字串中的每個字元，共 3 個字元，每次加 2。", code='n = 0\nfor ch in "abc":\n    n += 2\nprint(n)', verify=True)
+X("2-2", "下列程式會輸出什麼？", [OUT("0 a\n1 b"), OUT("a 0\nb 1"), OUT("1 a\n2 b"), OUT("a\nb")], [0],
+  "enumerate() 同時給出索引（從 0 開始）與元素。", code='for i, v in enumerate(["a", "b"]):\n    print(i, v)', verify=True)
+X("2-2", "下列程式會輸出什麼？", [OUT("4"), OUT("5"), OUT("3"), OUT("無窮迴圈")], [0],
+  "i 為 1～4 時 count 各加 1；i 變成 5 時先執行 break 離開迴圈，所以 count 是 4。",
+  code="i = 0\ncount = 0\nwhile True:\n    i += 1\n    if i == 5:\n        break\n    count += 1\nprint(count)", verify=True)
+
+# ── 單元 3 ──
+X("3-1", "想讀取檔案的「全部內容」成為一個字串，應使用哪個方法？", ["`f.read()`", "`f.readline()`", "`f.readlines()`", "`f.write()`"], [0],
+  "read() 回傳整個檔案內容；readline() 只讀一行，readlines() 回傳每行組成的串列。")
+X("3-1", "下列程式會輸出什麼？", [OUT("one"), OUT("one\ntwo"), OUT("two"), OUT("['one', 'two']")], [0],
+  "readline() 讀取一行（含換行字元），strip() 去掉換行後印出 one。",
+  code='with open("t.txt", "w") as f:\n    f.write("one\\ntwo\\n")\nwith open("t.txt") as f:\n    print(f.readline().strip())', verify=True)
+X("3-1", "下列程式執行後，c.txt 的內容是？", [OUT("AB"), OUT("B"), OUT("A"), OUT("A\nB")], [0],
+  "第二次用 a 模式開啟會接在原內容後面寫入，沒有自動換行。",
+  code='with open("c.txt", "w") as f:\n    f.write("A")\nwith open("c.txt", "a") as f:\n    f.write("B")\nprint(open("c.txt").read())', verify=True)
+X("3-1", "想刪除檔案 old.txt，應該使用哪個函式？", ["`os.remove(\"old.txt\")`", "`os.delete(\"old.txt\")`", "`file.remove(\"old.txt\")`", "`open(\"old.txt\", \"d\")`"], [0],
+  "os.remove()（或 os.unlink()）刪除檔案；os 模組沒有 delete()。")
+X("3-2", "下列程式會輸出什麼？", [OUT("07"), OUT("7"), OUT("7.0"), OUT("70")], [0],
+  "`:02d` 表示整數至少兩位、不足補 0。", code='print(f"{7:02d}")', verify=True)
+X("3-2", "下列程式會輸出什麼？", [OUT("25.0%"), OUT("0.25%"), OUT("25%"), OUT("0.25")], [0],
+  "`:.1%` 會把數值乘以 100、加上百分比符號並保留一位小數。", code='print(f"{0.25:.1%}")', verify=True)
+X("3-2", "使用者輸入 `3 5` 後，下列程式會輸出什麼？", [OUT("8"), OUT("35"), OUT("['3', '5']"), OUT("ValueError")], [0],
+  "split() 以空白切開得到 ['3', '5']，map(int, ...) 把每個元素轉成整數再拆給 a、b。",
+  code='line = "3 5"  # 代表 input() 讀到的內容\na, b = map(int, line.split())\nprint(a + b)', verify=True)
+
+# ── 單元 4 ──
+X("4-1", "下列哪一個是正確的多行 docstring 寫法？", ['`"""計算面積\n回傳 float"""`', "`# 計算面積 # 回傳 float`", "`/* 計算面積 */`", "`<!-- 計算面積 -->`"], [0],
+  "docstring 用三個雙引號（或單引號）包住，可以跨多行。")
+X("4-1", "下列程式會輸出什麼？", [OUT("5"), OUT("說明文字"), OUT("None"), OUT("SyntaxError")], [0],
+  "沒有指定給變數的字串（包含三引號字串）不會影響執行，程式照常計算 2 + 3。", code='"""說明文字"""\nprint(2 + 3)', verify=True)
+X("4-2", "下列程式會輸出什麼？", [OUT("[1, 2]"), OUT("[2]"), OUT("[]"), OUT("[1]")], [0],
+  "預設值只在定義函式時建立一次；用可變的串列當預設值時，多次呼叫會共用同一個串列。這是常見陷阱，建議改用 `items=None`。",
+  code="def add(x, items=[]):\n    items.append(x)\n    return items\nadd(1)\nprint(add(2))", verify=True)
+X("4-2", "下列程式會輸出什麼？", [OUT("8"), OUT("6"), OUT("9"), OUT("TypeError")], [0],
+  "power(2) 使用預設的 n=3，2 的 3 次方為 8。", code="def power(x, n=3):\n    return x ** n\nprint(power(2))", verify=True)
+X("4-2", "下列程式會輸出什麼？", [OUT("start"), OUT("start\nend"), OUT("end"), OUT("None")], [0],
+  "執行到 return 時函式立刻結束，後面的 print(\"end\") 不會執行。",
+  code='def f():\n    print("start")\n    return\n    print("end")\nf()', verify=True)
+X("4-2", "下列程式會輸出什麼？", [OUT("{'a': 1, 'b': 2}"), OUT("(1, 2)"), OUT("['a', 'b']"), OUT("TypeError")], [0],
+  "`**kwargs` 收集所有關鍵字參數成為字典。", code="def info(**kwargs):\n    return kwargs\nprint(info(a=1, b=2))", verify=True)
+X("4-2", "下列程式會輸出什麼？", [OUT("11"), OUT("10"), OUT("1"), OUT("UnboundLocalError")], [0],
+  "global 宣告讓函式內可以修改全域變數 count。", code="count = 10\ndef inc():\n    global count\n    count += 1\ninc()\nprint(count)", verify=True)
+
+# ── 單元 5 ──
+X("5-1", "下列程式執行時會發生哪一種錯誤？", ["AttributeError", "TypeError", "NameError", "SyntaxError"], [0],
+  "串列沒有 push() 方法，要加入元素請用 append()。", code="a = [1, 2]\na.push(3)")
+X("5-1", "下列程式執行時會發生哪一種錯誤？", ["ZeroDivisionError", "ValueError", "TypeError", "沒有錯誤，結果是 0"], [0],
+  "len([]) 是 0，除以 0 會引發 ZeroDivisionError。計算平均前應先檢查串列是否為空。", code="scores = []\navg = sum(scores) / len(scores)")
+X("5-1", "下列程式執行時會發生哪一種錯誤？", ["IndentationError", "NameError", "TypeError", "沒有錯誤"], [0],
+  "if 底下的程式區塊必須縮排；沒有縮排會產生 IndentationError（屬於語法錯誤的一種）。", code='if True:\nprint("yes")')
+X("5-2", "下列程式會輸出什麼？", [OUT("錯誤：division by zero"), OUT("0"), OUT("錯誤："), OUT("ZeroDivisionError")], [0],
+  "`except ... as e` 取得例外物件，印出 e 會顯示錯誤訊息 division by zero。",
+  code='try:\n    1 / 0\nexcept ZeroDivisionError as e:\n    print(f"錯誤：{e}")', verify=True)
+X("5-2", "下列程式會輸出什麼？", [OUT("B\nC"), OUT("A\nB\nC"), OUT("B"), OUT("A\nC")], [0],
+  "int(\"x\") 引發 ValueError，所以 print(\"A\") 與 else 都不會執行；except 印出 B，finally 一定印出 C。",
+  code='try:\n    n = int("x")\n    print("A")\nexcept ValueError:\n    print("B")\nelse:\n    print("D")\nfinally:\n    print("C")', verify=True)
+X("5-3", "下列哪兩個方法屬於 unittest.TestCase 的斷言方法？（選兩項）", ["`assertNotEqual`", "`assertIsInstance`", "`assertSame`", "`checkEqual`", "`expectTrue`"], [0, 1],
+  "assertNotEqual 檢查兩值不相等，assertIsInstance 檢查物件型別；其他三個並不存在。")
+X("5-3", "在命令列執行 test_math.py 中的測試，下列哪個指令正確？", ["`python -m unittest test_math`", "`python unittest test_math.py`", "`unittest run test_math`", "`python -test test_math.py`"], [0],
+  "`python -m unittest 模組名稱` 會找出並執行該模組中的測試；也可以在檔案最後寫 `unittest.main()` 後直接執行。")
+
+# ── 單元 6 ──
+X("6-1", "下列程式會輸出什麼？", [OUT("3"), OUT("4"), OUT("3.0"), OUT("-4")], [0],
+  "math.floor() 無條件捨去到不大於該數的最大整數：3.9 → 3。", code="import math\nprint(math.floor(3.9))", verify=True)
+X("6-1", "`random.random()` 回傳的值範圍是？", ["0.0 ≤ x < 1.0 的浮點數", "0 到 1 的整數", "0.0 ≤ x ≤ 100.0", "-1.0 到 1.0"], [0],
+  "random() 回傳大於等於 0、小於 1 的浮點數。")
+X("6-1", "想取得目前程式所在的工作目錄，應使用哪個函式？", ["`os.getcwd()`", "`os.path.cwd()`", "`sys.path()`", "`os.listdir()`"], [0],
+  "os.getcwd() 回傳目前工作目錄；os.listdir() 列出某個目錄中的檔案名稱。")
+X("6-1", "下列程式會輸出什麼？", [OUT("report.txt"), OUT("data"), OUT("data/report.txt"), OUT(".txt")], [0],
+  "os.path.basename() 取出路徑最後的檔名部分；os.path.dirname() 才是取出資料夾部分。",
+  code='import os\nprint(os.path.basename("data/report.txt"))', verify=True)
+X("6-2", "下列程式會輸出什麼？", [OUT("120"), OUT("24"), OUT("15"), OUT("720")], [0],
+  "math.factorial(5) = 5 × 4 × 3 × 2 × 1 = 120。", code="import math\nprint(math.factorial(5))", verify=True)
+X("6-2", "下列程式會輸出什麼？", [OUT("Friday"), OUT("Thursday"), OUT("Saturday"), OUT("5")], [0],
+  "%A 輸出完整的英文星期名稱；2026/1/2 是星期五。", code='import datetime\nprint(datetime.date(2026, 1, 2).strftime("%A"))', verify=True)
+X("6-2", "下列程式會輸出什麼？", [OUT("True"), OUT("False"), OUT("[1, 2, 3, 4, 5]"), OUT("None")], [0],
+  "shuffle() 只打亂順序、不會增減元素，排序後仍和原本相同。shuffle 本身回傳 None。",
+  code="import random\nnums = [1, 2, 3, 4, 5]\nrandom.shuffle(nums)\nprint(sorted(nums) == [1, 2, 3, 4, 5])", verify=True)
+X("6-2", "下列程式會輸出什麼？", [OUT("3.14"), OUT("3.1416"), OUT("3"), OUT("3.141592653589793")], [0],
+  "round(x, 2) 四捨五入到小數第二位。", code="import math\nprint(round(math.pi, 2))", verify=True)
+
+
+# ════════════════════════ 模擬試題（單元混合）════════════════════════
+def build_exams(n_exams=4, practice_per_exam=13):
+    import random
+    exams = []
+    xs = [x for x in QUESTIONS if x["exam_only"]]
+    by_dom = {}
+    for x in xs:
+        by_dom.setdefault(x["section_code"].split("-")[0], []).append(x["code"])
+    new_lists = [[] for _ in range(n_exams)]
+    k = 0
+    for d in sorted(by_dom):
+        for code in by_dom[d]:
+            new_lists[k % n_exams].append(code)
+            k += 1
+    secs = [c for c, _, _ in SECTIONS]
+    for e in range(n_exams):
+        practice = []
+        for i, sc in enumerate(secs):
+            if (i + e) % len(secs) >= practice_per_exam:
+                continue
+            pool = [x["code"] for x in QUESTIONS if x["section_code"] == sc and not x["exam_only"]]
+            practice.append(pool[(e * 2 + i) % len(pool)])
+        codes = new_lists[e] + practice
+        # 依單元排序後打散，讓各單元交錯出現
+        rnd = random.Random(100 + e)
+        rnd.shuffle(codes)
+        exams.append({
+            "code": f"M{e + 1}", "title": f"ITS 模擬試題 第 {e + 1} 回", "sort_order": e + 1, "time_limit_min": 40,
+            "description": f"{len(codes)} 題、6 個單元混合，建議 40 分鐘內完成。",
+            "question_codes": codes,
+        })
+    return exams
+
+
 # ════════════════════════ 驗證並輸出 ════════════════════════
 def strip_out(opt):
     return opt[3:-3] if opt.startswith("```") and opt.endswith("```") else None
@@ -366,7 +525,8 @@ def main(out_path):
                 errors.append(f"{c} 有其他選項也等於實際輸出")
     per = {}
     for x in QUESTIONS:
-        per[x["section_code"]] = per.get(x["section_code"], 0) + 1
+        if not x["exam_only"]:
+            per[x["section_code"]] = per.get(x["section_code"], 0) + 1
     for s, n in per.items():
         if not 5 <= n <= 10:
             errors.append(f"小節 {s} 有 {n} 題（應為 5~10）")
@@ -377,10 +537,19 @@ def main(out_path):
         "sections": [{"code": c, "domain_no": d, "domain_title": DOMAINS[d], "title": t, "sort_order": i}
                      for i, (c, d, t) in enumerate(SECTIONS)],
         "questions": [{k: v for k, v in x.items() if k != "verify"} for x in QUESTIONS],
+        "exams": build_exams(),
     }
+    for e in data["exams"]:
+        assert len(set(e["question_codes"])) == len(e["question_codes"])
+        doms = {c.split("-")[0] for c in e["question_codes"]}
+        assert doms == {"1", "2", "3", "4", "5", "6"}, e["code"]
     json.dump(data, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     nv = sum(1 for x in QUESTIONS if x["verify"])
-    print(f"✓ {len(SECTIONS)} 小節、{len(QUESTIONS)} 題（{nv} 題執行驗證），每節 {min(per.values())}~{max(per.values())} 題 → {out_path}")
+    nx = sum(1 for x in QUESTIONS if x["exam_only"])
+    print(f"✓ {len(SECTIONS)} 小節、{len(QUESTIONS)} 題（練習 {len(QUESTIONS) - nx}、考卷專用 {nx}；{nv} 題執行驗證），每節 {min(per.values())}~{max(per.values())} 題")
+    for e in data["exams"]:
+        print(f"  {e['code']} {e['title']}：{len(e['question_codes'])} 題")
+    print(f"→ {out_path}")
 
 
 if __name__ == "__main__":

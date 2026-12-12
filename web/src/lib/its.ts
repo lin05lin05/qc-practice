@@ -19,6 +19,7 @@ export interface ItsQuestion {
   options: string[]
   sort_order: number
   is_published: boolean
+  exam_only?: boolean
 }
 
 export interface ItsAnswer {
@@ -31,7 +32,8 @@ export interface ItsAttempt {
   id: string
   student_id: string
   section_id: string | null
-  mode: 'normal' | 'retry'
+  exam_id: string | null
+  mode: 'normal' | 'retry' | 'exam'
   question_ids: string[]
   answers: Record<string, number[]>
   correct_ids: string[]
@@ -82,8 +84,9 @@ export interface ItsBankFile {
   sections: { code: string; domain_no: number; domain_title: string; title: string; sort_order?: number }[]
   questions: {
     section_code: string; code: string; qtype: 'single' | 'multi'; stem: string; code_snippet?: string | null
-    options: string[]; answer: number[]; explanation?: string; sort_order?: number
+    options: string[]; answer: number[]; explanation?: string; sort_order?: number; exam_only?: boolean
   }[]
+  exams?: { code: string; title: string; question_codes: string[]; time_limit_min?: number; description?: string }[]
 }
 
 export function validateItsBank(d: unknown): string | null {
@@ -96,5 +99,51 @@ export function validateItsBank(d: unknown): string | null {
     if (!Array.isArray(q.answer) || !q.answer.length || q.answer.some((a) => a < 0 || a >= q.options.length)) return `題目 ${q.code} 的答案不正確`
     if (q.qtype !== 'single' && q.qtype !== 'multi') return `題目 ${q.code} 的 qtype 要是 single 或 multi`
   }
+  const qcodes = new Set(b.questions.map((q) => q.code))
+  for (const e of b.exams ?? []) {
+    const miss = e.question_codes.find((c) => !qcodes.has(c))
+    if (miss) return `模擬試題 ${e.code} 的題目 ${miss} 不在檔案裡`
+  }
   return null
 }
+
+export interface ItsExam {
+  id: string
+  code: string
+  title: string
+  description: string
+  time_limit_min: number
+  sort_order: number
+  is_published: boolean
+}
+
+export interface ItsAssignment {
+  id: string
+  teacher_id: string
+  section_id: string | null
+  exam_id: string | null
+  title: string | null
+  due_at: string | null
+  created_at: string
+}
+
+// 某位學生對某個指派的完成狀況：指派建立後做過該小節（一般練習）或該模擬試題，就算完成；成績取最佳
+export function assignmentResult(a: ItsAssignment, attempts: ItsAttempt[], studentId: string) {
+  const list = attempts.filter((t) =>
+    t.student_id === studentId && t.created_at >= a.created_at &&
+    (a.exam_id ? t.exam_id === a.exam_id && t.mode === 'exam' : t.section_id === a.section_id && t.mode === 'normal'))
+  if (!list.length) return null
+  const best = list.reduce((b, t) => (t.score / t.total > b.score / b.total ? t : b))
+  return { best, count: list.length }
+}
+
+// 作答紀錄的「範圍」與「類型」文字
+export function attemptWhere(a: ItsAttempt, sections: ItsSection[], exams: ItsExam[]) {
+  if (a.exam_id) {
+    const e = exams.find((x) => x.id === a.exam_id)
+    return e ? `${e.code} ${e.title}` : '模擬試題'
+  }
+  const s = sections.find((x) => x.id === a.section_id)
+  return s ? `${s.code} ${s.title}` : '跨小節'
+}
+export const ATTEMPT_KIND = { normal: '練習', retry: '錯題再考', exam: '模擬試題' } as const

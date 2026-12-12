@@ -88,8 +88,10 @@ with sync_playwright() as p:
 
     # ── 老師 ──
     login("teacher01", "teach123")
-    check("老師的選單有「指派」「學生與群組」，沒有「匯入題庫」",
-          page.locator("nav >> text=指派").count() == 1 and page.locator("nav >> text=匯入題庫").count() == 0)
+    check("老師的側邊選單依相關性分組：TQC 實戰題／ITS 觀念題／學習紀錄／班級",
+          [t.strip() for t in page.locator("nav.side .side-title").all_inner_texts()] == ["TQC 實戰題", "ITS 觀念題", "學習紀錄", "班級"]
+          and page.locator("nav.side >> text=匯入題庫").count() == 0)
+    check("老師選單沒有單獨的「批改」，改在學習紀錄裡", page.locator("nav.side a:text-is('批改')").count() == 0 and page.locator("nav.side >> text=TQC 批改").count() == 1)
     page.goto(SITE + "#/users")
     page.fill("input[placeholder^='新群組名稱']", "三年一班")
     page.click("text=建立群組")
@@ -142,7 +144,7 @@ with sync_playwright() as p:
     check("學生登入後首頁是「TQC 實戰工坊」，依單元分類", page.locator(".unit-card >> text=第1類：基本程式設計").count() == 1)
     check("任務顯示已完成 0 / 10 題", "已完成 0 / 10 題" in page.inner_text(".tasks-head"))
     check("學生看不到指派給別人的 PY201", page.locator("text=PY201").count() == 0)
-    check("學生選單沒有指派、帳號管理", page.locator("nav >> text=指派").count() == 0)
+    check("學生選單沒有指派題目、帳號管理", page.locator("nav.side >> text=指派題目").count() == 0 and page.locator("nav.side >> text=帳號管理").count() == 0)
     page.screenshot(path=f"{SHOTS}/p2_02_tasks.png", full_page=True)
 
     page.click("text=整數格式化輸出")
@@ -220,7 +222,7 @@ with sync_playwright() as p:
     page.screenshot(path=f"{SHOTS}/p2_05_progress.png", full_page=True)
 
     # ── Phase 3：批改 ──
-    check("導覽列有「批改」", page.locator("nav >> text=批改").count() == 1)
+    check("學習紀錄裡有「TQC 批改」", page.locator("nav.side >> text=TQC 批改").count() == 1)
     page.click("tr:has-text('PY101')")
     page.wait_for_selector("text=學生程式碼", timeout=10000)
     check("從學生進度點題目進入批改頁，看得到 2 次提交紀錄", page.locator(".sub-btn").count() == 2)
@@ -256,7 +258,7 @@ with sync_playwright() as p:
     logout()
 
     login("teacher01", "teach123")
-    page.goto(SITE + "#/review")
+    page.click("nav.side >> text=TQC 批改")
     page.wait_for_selector("text=待批改（1）", timeout=10000)
     check("批改清單出現 1 筆待批改", page.locator("tr.clickable").count() == 1)
     page.screenshot(path=f"{SHOTS}/p3_03_review_list.png")
@@ -269,7 +271,7 @@ with sync_playwright() as p:
     page.wait_for_selector("text=已批改：通過")
     page.goto(SITE + "#/review")
     page.wait_for_selector("text=已通過（1）")
-    check("批改後移到「已通過」", "待批改（0）" in page.inner_text(".seg"))
+    check("批改後移到「已通過」", "待批改（0）" in page.inner_text("main"))
     logout()
 
     login("s001", "stud01")
@@ -290,7 +292,16 @@ with sync_playwright() as p:
     page.wait_for_selector("text=陳小明 的各題狀況", timeout=10000)
     check("選學生後顯示該學生各題狀況（10 題）", page.locator("section.card:has-text('的各題狀況') tbody tr").count() == 10)
     page.screenshot(path=f"{SHOTS}/p4_02_student.png", full_page=True)
+    page.locator("section.card:has-text('的各題狀況') tr:has-text('PY101')").click()
+    page.wait_for_selector(".sub-btn", timeout=10000)
+    check("從統計點學生的題目，看到他最新繳交的程式碼", page.locator("pre.code-view").count() >= 1 and page.locator(".sub-btn.on").count() == 1)
+    page.go_back()
+    page.wait_for_selector("text=各題統計", timeout=15000)
     page.select_option(".inline-form select >> nth=1", label="全部學生")
+    page.locator("section.card:has-text('學生進度') tr:has-text('林小華')").click() if page.locator("section.card:has-text('學生進度') tr:has-text('林小華')").count() else None
+    page.select_option(".inline-form select >> nth=0", label="全部群組")
+    page.select_option(".inline-form select >> nth=1", label="全部學生")
+    check("統計可依群組或學生篩選", page.locator(".inline-form select >> nth=0").locator("option").count() >= 2)
     page.select_option(".inline-form select >> nth=2", label="PY2 第2類：選擇結構")
     page.wait_for_function("document.querySelectorAll('.stats-table tbody tr').length === 1", timeout=10000)
     check("篩選單元後只剩 PY201", page.locator(".stats-table tbody tr").count() == 1)
@@ -375,8 +386,8 @@ with sync_playwright() as p:
     # ── 管理員總覽 ──
     login("admin", "adminpw")
     page.wait_for_selector("text=各位老師", timeout=15000)
-    check("管理員首頁是總覽，選單是總覽／TQC 題庫／ITS 題庫／問題回報／帳號管理／匯入題庫",
-          page.locator("nav >> text=總覽").count() == 1 and page.locator("nav >> text=批改").count() == 0 and page.locator("nav >> text=指派").count() == 0)
+    check("管理員首頁是總覽，選單是總覽／題庫（TQC、ITS、匯入）／管理（回報、帳號）",
+          page.locator("nav.side >> text=總覽").count() == 1 and page.locator("nav.side >> text=批改").count() == 0 and page.locator("nav.side >> text=指派").count() == 0)
     check("總覽列出王老師", page.locator("tr:has-text('王老師')").count() == 1)
     page.screenshot(path=f"{SHOTS}/p5_01_admin_all.png", full_page=True)
     page.click("tr:has-text('王老師')")

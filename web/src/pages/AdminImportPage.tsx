@@ -167,15 +167,15 @@ function ItsImport() {
     const { data: r, error } = await supabase.rpc('its_import', { payload: data })
     setBusy(false)
     if (error) return setError(`匯入失敗：${error.message}`)
-    setResult(`ITS 匯入完成：${r.sections} 個小節、${r.questions} 題。`)
+    setResult(`ITS 匯入完成：${r.sections} 個小節、${r.questions} 題、${r.exams ?? 0} 回模擬試題。`)
     setData(null)
   }
 
   return (
     <div className="card">
-      <h3>🍡 ITS 觀念選擇題</h3>
-      <p className="muted small">內建 105 題原創觀念題，依 ITS Python 官方考試目標分成 6 個單元、15 個小節（每節 6～9 題），每題都有解析。</p>
-      <button className="btn" onClick={loadBuiltin}>載入 ITS 觀念題（15 小節）</button>
+      <h3>ITS 觀念選擇題</h3>
+      <p className="muted small">內建 153 題原創觀念題：依 ITS Python 官方考試目標分成 6 個單元、15 個小節的練習題 105 題（每節 6～9 題），加上模擬試題專用 48 題，組成 4 回單元混合的模擬試題（每回 25 題）。每題都有解析。</p>
+      <button className="btn" onClick={loadBuiltin}>載入 ITS 觀念題（15 小節＋4 回模擬試題）</button>
       <label className="btn small file-btn">上傳 ITS JSON
         <input type="file" accept="application/json,.json" hidden onChange={async (e) => {
           const f = e.target.files?.[0]
@@ -187,7 +187,7 @@ function ItsImport() {
       {result && <p className="success">{result}</p>}
       {data && info && (
         <div className="its-import-preview">
-          <p>ITS 匯入前預覽：{data.sections.length} 個小節、{data.questions.length} 題（新增 {info.newQ}、更新 {info.upd}）</p>
+          <p>ITS 匯入前預覽：{data.sections.length} 個小節、{data.questions.length} 題（新增 {info.newQ}、更新 {info.upd}）、{data.exams?.length ?? 0} 回模擬試題</p>
           <button className="btn primary" onClick={doImport} disabled={busy}>{busy ? '匯入中…' : '確認匯入 ITS 題目'}</button>
         </div>
       )}

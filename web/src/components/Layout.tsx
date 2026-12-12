@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Link, Outlet, useLocation } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import ReportButton from './ReportButton'
 import { useAuth } from '../lib/auth'
@@ -7,62 +7,92 @@ import Mascot from './Mascot'
 
 const ROLE_LABEL = { student: '學生', teacher: '老師', admin: '管理員' } as const
 
+interface Item { to: string; label: string; badge?: number; exact?: boolean }
+interface Group { title?: string; items: Item[] }
+
+// 側邊列表導覽：依相關性分組
+function menu(role: 'student' | 'teacher' | 'admin', openReports: number): Group[] {
+  if (role === 'student')
+    return [
+      { title: 'TQC 實戰工坊', items: [{ to: '/', label: '我的上機任務', exact: true }] },
+      { title: 'ITS 觀念挑戰題', items: [{ to: '/its', label: '指派與單元練習', exact: true }, { to: '/its/exams', label: '模擬試題' }] },
+    ]
+  if (role === 'teacher')
+    return [
+      { title: 'TQC 實戰題', items: [{ to: '/', label: '題庫', exact: true }, { to: '/assign', label: '指派題目' }] },
+      { title: 'ITS 觀念題', items: [{ to: '/its', label: '題目預覽', exact: true }, { to: '/its/exams', label: '模擬試題' }, { to: '/its/assign', label: '指派題目' }] },
+      { title: '學習紀錄', items: [
+        { to: '/stats', label: 'TQC 進度統計', exact: true },
+        { to: '/stats?tab=review', label: 'TQC 批改' },
+        { to: '/stats?tab=its', label: 'ITS 成績' },
+      ] },
+      { title: '班級', items: [{ to: '/users', label: '學生與群組' }] },
+    ]
+  return [
+    { items: [{ to: '/', label: '總覽', exact: true }] },
+    { title: '題庫', items: [{ to: '/bank', label: 'TQC 題庫' }, { to: '/admin/its', label: 'ITS 題庫' }, { to: '/admin/import', label: '匯入題庫' }] },
+    { title: '管理', items: [{ to: '/admin/reports', label: '問題回報', badge: openReports }, { to: '/users', label: '帳號管理' }] },
+  ]
+}
+
 export default function Layout() {
   const { profile, signOut } = useAuth()
   const loc = useLocation()
   const [openReports, setOpenReports] = useState(0)
-  // 管理員：導覽列顯示待處理的回報數
+  const [menuOpen, setMenuOpen] = useState(false)
+  // 管理員：導覽顯示待處理的回報數
   useEffect(() => {
     if (profile?.role !== 'admin') return
     supabase.from('reports').select('id').eq('status', 'open').then(({ data }) => setOpenReports(data?.length ?? 0))
   }, [profile, loc.pathname])
+  useEffect(() => setMenuOpen(false), [loc.pathname, loc.search])
   if (!profile) return null
+
+  const isActive = (it: Item) => {
+    const [path, query] = it.to.split('?')
+    const tab = new URLSearchParams(loc.search).get('tab')
+    const wantTab = query ? new URLSearchParams(query).get('tab') : null
+    if (path === '/stats') return loc.pathname === '/stats' && tab === wantTab
+    if (it.exact) return loc.pathname === path
+    return loc.pathname === path || loc.pathname.startsWith(path + '/')
+  }
+
   return (
-    <div className="app">
+    <div className="app with-side">
       <header className="topbar">
-        <div className="brand">
+        <button className="menu-toggle link-btn" onClick={() => setMenuOpen(!menuOpen)} aria-label="選單">☰</button>
+        <Link to="/" className="brand">
           <Mascot size={36} mood="happy" />
-          <span className="brand-name">糰糰程式島</span>
-          <span className="who">
-            {profile.display_name}
-            <span className={`role-tag role-${profile.role}`}>{ROLE_LABEL[profile.role]}</span>
-          </span>
-        </div>
-        <nav>
-          {profile.role === 'student' && (
-            <>
-              <NavLink to="/" end>🔨 TQC 實戰工坊</NavLink>
-              <NavLink to="/its">🍡 ITS 觀念糰子鋪</NavLink>
-            </>
-          )}
-          {profile.role === 'teacher' && (
-            <>
-              <NavLink to="/" end>TQC 題庫</NavLink>
-              <NavLink to="/assign">指派</NavLink>
-              <NavLink to="/review">批改</NavLink>
-              <NavLink to="/stats">統計</NavLink>
-              <NavLink to="/its/results">🍡 ITS 成績</NavLink>
-              <NavLink to="/users">學生與群組</NavLink>
-            </>
-          )}
-          {profile.role === 'admin' && (
-            <>
-              <NavLink to="/" end>總覽</NavLink>
-              <NavLink to="/bank">TQC 題庫</NavLink>
-              <NavLink to="/admin/its">ITS 題庫</NavLink>
-              <NavLink to="/admin/reports">問題回報{openReports > 0 && <span className="nav-badge">{openReports}</span>}</NavLink>
-              <NavLink to="/users">帳號管理</NavLink>
-              <NavLink to="/admin/import">匯入題庫</NavLink>
-            </>
-          )}
-          <button className="link-btn" onClick={signOut}>
-            登出
-          </button>
-        </nav>
+          <span className="brand-name">程式訓練基地</span>
+        </Link>
+        <span className="who">
+          {profile.display_name}
+          <span className={`role-tag role-${profile.role}`}>{ROLE_LABEL[profile.role]}</span>
+        </span>
+        <button className="link-btn logout" onClick={signOut}>登出</button>
       </header>
-      <main>
-        <Outlet />
-      </main>
+      <div className="shell">
+        <nav className={`side ${menuOpen ? 'open' : ''}`}>
+          {menu(profile.role, openReports).map((g, i) => (
+            <div key={i} className="side-group">
+              {g.title && <div className="side-title">{g.title}</div>}
+              <ul>
+                {g.items.map((it) => (
+                  <li key={it.to}>
+                    <Link to={it.to} className={isActive(it) ? 'active' : ''}>
+                      {it.label}
+                      {!!it.badge && <span className="nav-badge">{it.badge}</span>}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+        <main>
+          <Outlet />
+        </main>
+      </div>
       <ReportButton />
     </div>
   )

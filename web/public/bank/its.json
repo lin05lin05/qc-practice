@@ -111,6 +111,7 @@
    "section_code": "1-1",
    "code": "1-1-01",
    "sort_order": 1,
+   "exam_only": false,
    "qtype": "single",
    "stem": "執行下列程式後，變數 x 的資料型別是？",
    "code_snippet": "x = 10 / 2",
@@ -129,6 +130,7 @@
    "section_code": "1-1",
    "code": "1-1-02",
    "sort_order": 2,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "n = \"2026\"\nprint(type(n))",
@@ -147,6 +149,7 @@
    "section_code": "1-1",
    "code": "1-1-03",
    "sort_order": 3,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "ok = 3 > 2\nprint(type(ok))",
@@ -165,6 +168,7 @@
    "section_code": "1-1",
    "code": "1-1-04",
    "sort_order": 4,
+   "exam_only": false,
    "qtype": "multi",
    "stem": "下列哪兩個運算式的結果是 int？（選兩項）",
    "code_snippet": null,
@@ -185,6 +189,7 @@
    "section_code": "1-1",
    "code": "1-1-05",
    "sort_order": 5,
+   "exam_only": false,
    "qtype": "single",
    "stem": "執行下列程式後，變數 y 的型別與值為何？",
    "code_snippet": "y = 3 + 4.0",
@@ -203,6 +208,7 @@
    "section_code": "1-1",
    "code": "1-1-06",
    "sort_order": 6,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "print(type(True + True) is int)",
@@ -221,6 +227,7 @@
    "section_code": "1-1",
    "code": "1-1-07",
    "sort_order": 7,
+   "exam_only": false,
    "qtype": "single",
    "stem": "關於 Python 變數，下列敘述何者正確？",
    "code_snippet": null,
@@ -239,6 +246,7 @@
    "section_code": "1-2",
    "code": "1-2-01",
    "sort_order": 1,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "s = \"Python\"\nprint(s[:3])",
@@ -257,6 +265,7 @@
    "section_code": "1-2",
    "code": "1-2-02",
    "sort_order": 2,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "s = \"Python\"\nprint(s[-2])",
@@ -275,6 +284,7 @@
    "section_code": "1-2",
    "code": "1-2-03",
    "sort_order": 3,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "s = \"Python\"\nprint(s[::-1])",
@@ -293,6 +303,7 @@
    "section_code": "1-2",
    "code": "1-2-04",
    "sort_order": 4,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "nums = [1, 2, 3, 4, 5]\nprint(nums[::2])",
@@ -311,6 +322,7 @@
    "section_code": "1-2",
    "code": "1-2-05",
    "sort_order": 5,
+   "exam_only": false,
    "qtype": "single",
    "stem": "執行 `int(\"3.5\")` 會發生什麼事？",
    "code_snippet": null,
@@ -329,6 +341,7 @@
    "section_code": "1-2",
    "code": "1-2-06",
    "sort_order": 6,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "a = [1, 2, 3]\na.append(4)\nprint(a)",
@@ -347,6 +360,7 @@
    "section_code": "1-2",
    "code": "1-2-07",
    "sort_order": 7,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "a = [10, 20, 30]\na.remove(20)\nprint(a)",
@@ -365,6 +379,7 @@
    "section_code": "1-2",
    "code": "1-2-08",
    "sort_order": 8,
+   "exam_only": false,
    "qtype": "multi",
    "stem": "下列哪兩個寫法可以把字串 \"42\" 變成可以做加法的數值？（選兩項）",
    "code_snippet": null,
@@ -385,6 +400,7 @@
    "section_code": "1-3",
    "code": "1-3-01",
    "sort_order": 1,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "print(2 + 3 * 4)",
@@ -403,6 +419,7 @@
    "section_code": "1-3",
    "code": "1-3-02",
    "sort_order": 2,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "print(2 ** 3 ** 2)",
@@ -421,6 +438,7 @@
    "section_code": "1-3",
    "code": "1-3-03",
    "sort_order": 3,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "print(-3 ** 2)",
@@ -439,6 +457,7 @@
    "section_code": "1-3",
    "code": "1-3-04",
    "sort_order": 4,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "print(True or False and not False)",
@@ -457,6 +476,7 @@
    "section_code": "1-3",
    "code": "1-3-05",
    "sort_order": 5,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "print((10 - 4) / 3)",
@@ -475,6 +495,7 @@
    "section_code": "1-3",
    "code": "1-3-06",
    "sort_order": 6,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "print(17 % (5 % 3))",
@@ -493,6 +514,7 @@
    "section_code": "1-4",
    "code": "1-4-01",
    "sort_order": 1,
+   "exam_only": false,
    "qtype": "single",
    "stem": "想判斷整數 n 是不是偶數，下列哪個條件正確？",
    "code_snippet": null,
@@ -511,6 +533,7 @@
    "section_code": "1-4",
    "code": "1-4-02",
    "sort_order": 2,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "a = [1, 2]\nb = [1, 2]\nprint(a is b)",
@@ -529,6 +552,7 @@
    "section_code": "1-4",
    "code": "1-4-03",
    "sort_order": 3,
+   "exam_only": false,
    "qtype": "single",
    "stem": "想檢查字元 \"@\" 有沒有出現在字串 email 中，最適合的寫法是？",
    "code_snippet": null,
@@ -547,6 +571,7 @@
    "section_code": "1-4",
    "code": "1-4-04",
    "sort_order": 4,
+   "exam_only": false,
    "qtype": "single",
    "stem": "執行下列程式後 x 的值是？",
    "code_snippet": "x = 5\nx += 10",
@@ -565,6 +590,7 @@
    "section_code": "1-4",
    "code": "1-4-05",
    "sort_order": 5,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "print(13 // 4, 13 % 4)",
@@ -583,6 +609,7 @@
    "section_code": "1-4",
    "code": "1-4-06",
    "sort_order": 6,
+   "exam_only": false,
    "qtype": "multi",
    "stem": "想判斷 age 是否介於 13 到 18 之間（含兩端），下列哪兩個寫法正確？（選兩項）",
    "code_snippet": null,
@@ -603,6 +630,7 @@
    "section_code": "1-4",
    "code": "1-4-07",
    "sort_order": 7,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "print(5 != 5)",
@@ -621,6 +649,7 @@
    "section_code": "2-1",
    "code": "2-1-01",
    "sort_order": 1,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "score = 85\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelif score >= 70:\n    print(\"C\")\nelse:\n    print(\"D\")",
@@ -639,6 +668,7 @@
    "section_code": "2-1",
    "code": "2-1-02",
    "sort_order": 2,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "n = 12\nif n > 10:\n    print(\"big\")\nif n % 2 == 0:\n    print(\"even\")",
@@ -657,6 +687,7 @@
    "section_code": "2-1",
    "code": "2-1-03",
    "sort_order": 3,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "a, b = 3, -1\nif a > 0:\n    if b > 0:\n        print(\"x\")\n    else:\n        print(\"z\")\nelse:\n    print(\"y\")",
@@ -675,6 +706,7 @@
    "section_code": "2-1",
    "code": "2-1-04",
    "sort_order": 4,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列哪一個值放在 `if value:` 中會被當成 True？",
    "code_snippet": null,
@@ -693,6 +725,7 @@
    "section_code": "2-1",
    "code": "2-1-05",
    "sort_order": 5,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "hour = 10\nprint(\"open\" if 9 <= hour < 18 else \"closed\")",
@@ -711,6 +744,7 @@
    "section_code": "2-1",
    "code": "2-1-06",
    "sort_order": 6,
+   "exam_only": false,
    "qtype": "single",
    "stem": "以下程式要在年齡未滿 12 歲或 65 歲以上時印出「優待票」，空格應填入？",
    "code_snippet": "if ______:\n    print(\"優待票\")",
@@ -729,6 +763,7 @@
    "section_code": "2-1",
    "code": "2-1-07",
    "sort_order": 7,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式有什麼問題？",
    "code_snippet": "x = 5\nif x = 5:\n    print(\"yes\")",
@@ -747,6 +782,7 @@
    "section_code": "2-2",
    "code": "2-2-01",
    "sort_order": 1,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "print(\" \".join(str(i) for i in range(5)))",
@@ -765,6 +801,7 @@
    "section_code": "2-2",
    "code": "2-2-02",
    "sort_order": 2,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "print(list(range(2, 11, 3)))",
@@ -783,6 +820,7 @@
    "section_code": "2-2",
    "code": "2-2-03",
    "sort_order": 3,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "total = 0\nfor i in range(1, 5):\n    total += i\nprint(total)",
@@ -801,6 +839,7 @@
    "section_code": "2-2",
    "code": "2-2-04",
    "sort_order": 4,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "for n in [1, 2, 3, 4, 5]:\n    if n == 3:\n        break\n    print(n)",
@@ -819,6 +858,7 @@
    "section_code": "2-2",
    "code": "2-2-05",
    "sort_order": 5,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "for n in [1, 2, 3, 4, 5]:\n    if n == 3:\n        continue\n    print(n)",
@@ -837,6 +877,7 @@
    "section_code": "2-2",
    "code": "2-2-06",
    "sort_order": 6,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "n = 10\ncount = 0\nwhile n > 0:\n    n //= 2\n    count += 1\nprint(count)",
@@ -855,6 +896,7 @@
    "section_code": "2-2",
    "code": "2-2-07",
    "sort_order": 7,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式共會印出幾個 *？",
    "code_snippet": "for i in range(3):\n    for j in range(i + 1):\n        print(\"*\", end=\"\")",
@@ -873,6 +915,7 @@
    "section_code": "2-2",
    "code": "2-2-08",
    "sort_order": 8,
+   "exam_only": false,
    "qtype": "single",
    "stem": "關於 `pass` 敘述，下列何者正確？",
    "code_snippet": null,
@@ -891,6 +934,7 @@
    "section_code": "2-2",
    "code": "2-2-09",
    "sort_order": 9,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "for x in [1, 3, 5]:\n    if x == 7:\n        print(\"found\")\n        break\nelse:\n    print(\"not found\")",
@@ -909,6 +953,7 @@
    "section_code": "3-1",
    "code": "3-1-01",
    "sort_order": 1,
+   "exam_only": false,
    "qtype": "single",
    "stem": "想在檔案 log.txt 的最後面加上新內容、保留原本的內容，應使用哪個模式？",
    "code_snippet": null,
@@ -927,6 +972,7 @@
    "section_code": "3-1",
    "code": "3-1-02",
    "sort_order": 2,
+   "exam_only": false,
    "qtype": "single",
    "stem": "用 `open(\"data.txt\", \"r\")` 開啟一個不存在的檔案，會發生什麼事？",
    "code_snippet": null,
@@ -945,6 +991,7 @@
    "section_code": "3-1",
    "code": "3-1-03",
    "sort_order": 3,
+   "exam_only": false,
    "qtype": "single",
    "stem": "使用 `with open(...) as f:` 的主要好處是？",
    "code_snippet": null,
@@ -963,6 +1010,7 @@
    "section_code": "3-1",
    "code": "3-1-04",
    "sort_order": 4,
+   "exam_only": false,
    "qtype": "single",
    "stem": "檔案 a.txt 的內容有三行：apple、banana、cherry。下列程式會輸出什麼？",
    "code_snippet": "with open(\"a.txt\", \"w\") as f:\n    f.write(\"apple\\nbanana\\ncherry\\n\")\nwith open(\"a.txt\") as f:\n    print(len(f.readlines()))",
@@ -981,6 +1029,7 @@
    "section_code": "3-1",
    "code": "3-1-05",
    "sort_order": 5,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式執行後，b.txt 的內容是？",
    "code_snippet": "with open(\"b.txt\", \"w\") as f:\n    f.write(\"Hello\")\nwith open(\"b.txt\", \"w\") as f:\n    f.write(\"Hi\")\nprint(open(\"b.txt\").read())",
@@ -999,6 +1048,7 @@
    "section_code": "3-1",
    "code": "3-1-06",
    "sort_order": 6,
+   "exam_only": false,
    "qtype": "multi",
    "stem": "想在刪除檔案前先確認它存在，下列哪兩個寫法正確？（選兩項）",
    "code_snippet": null,
@@ -1019,6 +1069,7 @@
    "section_code": "3-1",
    "code": "3-1-07",
    "sort_order": 7,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "with open(\"n.txt\", \"w\") as f:\n    f.write(\"3\\n5\\n\")\ntotal = 0\nwith open(\"n.txt\") as f:\n    for line in f:\n        total += int(line.strip())\nprint(total)",
@@ -1037,6 +1088,7 @@
    "section_code": "3-2",
    "code": "3-2-01",
    "sort_order": 1,
+   "exam_only": false,
    "qtype": "single",
    "stem": "`input()` 讀進來的資料型別是？",
    "code_snippet": null,
@@ -1055,6 +1107,7 @@
    "section_code": "3-2",
    "code": "3-2-02",
    "sort_order": 2,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "pi = 3.14159\nprint(f\"{pi:.2f}\")",
@@ -1073,6 +1126,7 @@
    "section_code": "3-2",
    "code": "3-2-03",
    "sort_order": 3,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "print(\"a\", \"b\", \"c\", sep=\"-\")",
@@ -1091,6 +1145,7 @@
    "section_code": "3-2",
    "code": "3-2-04",
    "sort_order": 4,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？（· 代表空白）",
    "code_snippet": "print(f\"{42:>5}\".replace(\" \", \"·\"))",
@@ -1109,6 +1164,7 @@
    "section_code": "3-2",
    "code": "3-2-05",
    "sort_order": 5,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "print(\"{name} is {age} years old\".format(name=\"Amy\", age=12))",
@@ -1127,6 +1183,7 @@
    "section_code": "3-2",
    "code": "3-2-06",
    "sort_order": 6,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出幾行？",
    "code_snippet": "print(\"A\", end=\"\")\nprint(\"B\")",
@@ -1145,6 +1202,7 @@
    "section_code": "3-2",
    "code": "3-2-07",
    "sort_order": 7,
+   "exam_only": false,
    "qtype": "single",
    "stem": "執行 `python app.py red 5` 時，在 app.py 中取得 \"red\" 的寫法是？",
    "code_snippet": null,
@@ -1163,6 +1221,7 @@
    "section_code": "3-2",
    "code": "3-2-08",
    "sort_order": 8,
+   "exam_only": false,
    "qtype": "multi",
    "stem": "下列哪兩個寫法會輸出 `Total: 1,234.50`？（選兩項）",
    "code_snippet": null,
@@ -1183,6 +1242,7 @@
    "section_code": "4-1",
    "code": "4-1-01",
    "sort_order": 1,
+   "exam_only": false,
    "qtype": "single",
    "stem": "在 Python 中，單行註解以哪個符號開頭？",
    "code_snippet": null,
@@ -1201,6 +1261,7 @@
    "section_code": "4-1",
    "code": "4-1-02",
    "sort_order": 2,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列關於 docstring 的敘述，何者正確？",
    "code_snippet": null,
@@ -1219,6 +1280,7 @@
    "section_code": "4-1",
    "code": "4-1-03",
    "sort_order": 3,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "def add(a, b):\n    \"\"\"回傳兩數相加的結果\"\"\"\n    return a + b\nprint(add.__doc__)",
@@ -1237,6 +1299,7 @@
    "section_code": "4-1",
    "code": "4-1-04",
    "sort_order": 4,
+   "exam_only": false,
    "qtype": "multi",
    "stem": "想查看模組或函式的說明文件，可以使用下列哪兩種方式？（選兩項）",
    "code_snippet": null,
@@ -1257,6 +1320,7 @@
    "section_code": "4-1",
    "code": "4-1-05",
    "sort_order": 5,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "x = 1\nx = 2\n# x = 3\nprint(x)",
@@ -1275,6 +1339,7 @@
    "section_code": "4-1",
    "code": "4-1-06",
    "sort_order": 6,
+   "exam_only": false,
    "qtype": "single",
    "stem": "關於撰寫註解，下列何者是比較好的習慣？",
    "code_snippet": null,
@@ -1293,6 +1358,7 @@
    "section_code": "4-2",
    "code": "4-2-01",
    "sort_order": 1,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "def greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}\"\nprint(greet(\"Tom\"))",
@@ -1311,6 +1377,7 @@
    "section_code": "4-2",
    "code": "4-2-02",
    "sort_order": 2,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "def calc(x):\n    y = x * 2\nprint(calc(3))",
@@ -1329,6 +1396,7 @@
    "section_code": "4-2",
    "code": "4-2-03",
    "sort_order": 3,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "def divmod2(a, b):\n    return a // b, a % b\nq, r = divmod2(11, 4)\nprint(q, r)",
@@ -1347,6 +1415,7 @@
    "section_code": "4-2",
    "code": "4-2-04",
    "sort_order": 4,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列哪一個函式定義會發生 SyntaxError？",
    "code_snippet": null,
@@ -1365,6 +1434,7 @@
    "section_code": "4-2",
    "code": "4-2-05",
    "sort_order": 5,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "x = 5\ndef change():\n    x = 10\nchange()\nprint(x)",
@@ -1383,6 +1453,7 @@
    "section_code": "4-2",
    "code": "4-2-06",
    "sort_order": 6,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "def total(*nums):\n    return sum(nums)\nprint(total(1, 2, 3))",
@@ -1401,6 +1472,7 @@
    "section_code": "4-2",
    "code": "4-2-07",
    "sort_order": 7,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "def sub(a, b):\n    return a - b\nprint(sub(b=2, a=1))",
@@ -1419,6 +1491,7 @@
    "section_code": "4-2",
    "code": "4-2-08",
    "sort_order": 8,
+   "exam_only": false,
    "qtype": "multi",
    "stem": "關於 return，下列哪兩項敘述正確？（選兩項）",
    "code_snippet": null,
@@ -1439,6 +1512,7 @@
    "section_code": "5-1",
    "code": "5-1-01",
    "sort_order": 1,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式執行時會發生哪一種錯誤？",
    "code_snippet": "print(\"Age: \" + 12)",
@@ -1457,6 +1531,7 @@
    "section_code": "5-1",
    "code": "5-1-02",
    "sort_order": 2,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式執行時會發生哪一種錯誤？",
    "code_snippet": "a = [1, 2, 3]\nprint(a[3])",
@@ -1475,6 +1550,7 @@
    "section_code": "5-1",
    "code": "5-1-03",
    "sort_order": 3,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式執行時會發生哪一種錯誤？",
    "code_snippet": "total = 10\nprint(Total)",
@@ -1493,6 +1569,7 @@
    "section_code": "5-1",
    "code": "5-1-04",
    "sort_order": 4,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式想計算 1 到 10 的總和，卻得到 45。這屬於哪種錯誤、該怎麼改？",
    "code_snippet": "s = 0\nfor i in range(1, 10):\n    s += i\nprint(s)",
@@ -1511,6 +1588,7 @@
    "section_code": "5-1",
    "code": "5-1-05",
    "sort_order": 5,
+   "exam_only": false,
    "qtype": "multi",
    "stem": "下列哪兩個程式片段會產生 SyntaxError？（選兩項）",
    "code_snippet": null,
@@ -1531,6 +1609,7 @@
    "section_code": "5-1",
    "code": "5-1-06",
    "sort_order": 6,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式執行時會發生哪一種錯誤？",
    "code_snippet": "d = {\"a\": 1, \"b\": 2}\nprint(d[\"c\"])",
@@ -1549,6 +1628,7 @@
    "section_code": "5-2",
    "code": "5-2-01",
    "sort_order": 1,
+   "exam_only": false,
    "qtype": "single",
    "stem": "使用者輸入 abc 時，下列程式會輸出什麼？",
    "code_snippet": "s = \"abc\"\ntry:\n    n = int(s)\n    print(n)\nexcept ValueError:\n    print(\"請輸入數字\")",
@@ -1567,6 +1647,7 @@
    "section_code": "5-2",
    "code": "5-2-02",
    "sort_order": 2,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "try:\n    x = 1\nexcept Exception:\n    print(\"B\")\nelse:\n    print(\"A\")\nfinally:\n    print(\"C\")",
@@ -1585,6 +1666,7 @@
    "section_code": "5-2",
    "code": "5-2-03",
    "sort_order": 3,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"zero\")\nexcept ValueError:\n    print(\"value\")\nexcept Exception:\n    print(\"other\")",
@@ -1603,6 +1685,7 @@
    "section_code": "5-2",
    "code": "5-2-04",
    "sort_order": 4,
+   "exam_only": false,
    "qtype": "single",
    "stem": "關於 finally 區塊，下列何者正確？",
    "code_snippet": null,
@@ -1621,6 +1704,7 @@
    "section_code": "5-2",
    "code": "5-2-05",
    "sort_order": 5,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "def set_age(n):\n    if n < 0:\n        raise ValueError(\"年齡不可為負數\")\n    return n\ntry:\n    set_age(-5)\nexcept ValueError as e:\n    print(e)",
@@ -1639,6 +1723,7 @@
    "section_code": "5-2",
    "code": "5-2-06",
    "sort_order": 6,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "try:\n    print(1)\n    [][0]\n    print(2)\nexcept IndexError:\n    print(3)",
@@ -1657,6 +1742,7 @@
    "section_code": "5-2",
    "code": "5-2-07",
    "sort_order": 7,
+   "exam_only": false,
    "qtype": "multi",
    "stem": "想用同一個 except 同時處理 ValueError 和 TypeError，下列哪兩種寫法正確？（選兩項）",
    "code_snippet": null,
@@ -1677,6 +1763,7 @@
    "section_code": "5-3",
    "code": "5-3-01",
    "sort_order": 1,
+   "exam_only": false,
    "qtype": "single",
    "stem": "使用 unittest 撰寫測試時，測試類別通常要繼承哪個類別？",
    "code_snippet": null,
@@ -1695,6 +1782,7 @@
    "section_code": "5-3",
    "code": "5-3-02",
    "sort_order": 2,
+   "exam_only": false,
    "qtype": "single",
    "stem": "unittest 會自動執行哪些方法作為測試？",
    "code_snippet": null,
@@ -1713,6 +1801,7 @@
    "section_code": "5-3",
    "code": "5-3-03",
    "sort_order": 3,
+   "exam_only": false,
    "qtype": "single",
    "stem": "想確認 `add(2, 3)` 的結果等於 5，應使用哪個斷言方法？",
    "code_snippet": null,
@@ -1731,6 +1820,7 @@
    "section_code": "5-3",
    "code": "5-3-04",
    "sort_order": 4,
+   "exam_only": false,
    "qtype": "single",
    "stem": "想確認呼叫 `int(\"x\")` 會引發 ValueError，應使用哪個斷言？",
    "code_snippet": null,
@@ -1749,6 +1839,7 @@
    "section_code": "5-3",
    "code": "5-3-05",
    "sort_order": 5,
+   "exam_only": false,
    "qtype": "multi",
    "stem": "下列哪兩個斷言會「通過」？（選兩項）",
    "code_snippet": null,
@@ -1769,6 +1860,7 @@
    "section_code": "5-3",
    "code": "5-3-06",
    "sort_order": 6,
+   "exam_only": false,
    "qtype": "single",
    "stem": "關於 setUp() 方法，下列敘述何者正確？",
    "code_snippet": null,
@@ -1787,6 +1879,7 @@
    "section_code": "6-1",
    "code": "6-1-01",
    "sort_order": 1,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "import math\nprint(math.ceil(3.2))",
@@ -1805,6 +1898,7 @@
    "section_code": "6-1",
    "code": "6-1-02",
    "sort_order": 2,
+   "exam_only": false,
    "qtype": "single",
    "stem": "`random.randint(1, 6)` 可能回傳哪些值？",
    "code_snippet": null,
@@ -1823,6 +1917,7 @@
    "section_code": "6-1",
    "code": "6-1-03",
    "sort_order": 3,
+   "exam_only": false,
    "qtype": "single",
    "stem": "想從串列 colors 中隨機挑出一個元素，最適合的函式是？",
    "code_snippet": null,
@@ -1841,6 +1936,7 @@
    "section_code": "6-1",
    "code": "6-1-04",
    "sort_order": 4,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "import math\nprint(math.sqrt(25))",
@@ -1859,6 +1955,7 @@
    "section_code": "6-1",
    "code": "6-1-05",
    "sort_order": 5,
+   "exam_only": false,
    "qtype": "single",
    "stem": "想取得「今天的日期」，下列哪個寫法正確？",
    "code_snippet": null,
@@ -1877,6 +1974,7 @@
    "section_code": "6-1",
    "code": "6-1-06",
    "sort_order": 6,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "import datetime\nd = datetime.date(2026, 2, 28) + datetime.timedelta(days=1)\nprint(d)",
@@ -1895,6 +1993,7 @@
    "section_code": "6-1",
    "code": "6-1-07",
    "sort_order": 7,
+   "exam_only": false,
    "qtype": "multi",
    "stem": "下列哪兩個寫法可以使用 math 模組中的 pi？（選兩項）",
    "code_snippet": null,
@@ -1915,6 +2014,7 @@
    "section_code": "6-2",
    "code": "6-2-01",
    "sort_order": 1,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "print(round(2.5))",
@@ -1933,6 +2033,7 @@
    "section_code": "6-2",
    "code": "6-2-02",
    "sort_order": 2,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "import math\nprint(math.gcd(12, 18))",
@@ -1951,6 +2052,7 @@
    "section_code": "6-2",
    "code": "6-2-03",
    "sort_order": 3,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "import datetime\na = datetime.date(2026, 3, 1)\nb = datetime.date(2026, 3, 11)\nprint((b - a).days)",
@@ -1969,6 +2071,7 @@
    "section_code": "6-2",
    "code": "6-2-04",
    "sort_order": 4,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "import datetime\nprint(datetime.date(2026, 12, 25).strftime(\"%Y/%m/%d\"))",
@@ -1987,6 +2090,7 @@
    "section_code": "6-2",
    "code": "6-2-05",
    "sort_order": 5,
+   "exam_only": false,
    "qtype": "single",
    "stem": "設定 `random.seed(1)` 的作用是？",
    "code_snippet": null,
@@ -2005,6 +2109,7 @@
    "section_code": "6-2",
    "code": "6-2-06",
    "sort_order": 6,
+   "exam_only": false,
    "qtype": "single",
    "stem": "下列程式會輸出什麼？",
    "code_snippet": "import random\nnums = random.sample(range(1, 50), 6)\nprint(len(set(nums)) == 6)",
@@ -2018,6 +2123,1060 @@
     0
    ],
    "explanation": "random.sample 從 1~49 中不重複地取 6 個數，所以轉成 set 後仍有 6 個。"
+  },
+  {
+   "section_code": "1-1",
+   "code": "1-1-X1",
+   "sort_order": 101,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "t = 1, 2\nprint(type(t))",
+   "options": [
+    "```<class 'list'>```",
+    "```<class 'tuple'>```",
+    "```<class 'int'>```",
+    "```<class 'str'>```"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "只要有逗號就會建立 tuple，括號可以省略：`t = 1, 2` 就是 (1, 2)。"
+  },
+  {
+   "section_code": "1-1",
+   "code": "1-1-X2",
+   "sort_order": 102,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "x = print(\"hi\")\nprint(type(x))",
+   "options": [
+    "```hi\n<class 'str'>```",
+    "```hi\nNone```",
+    "```<class 'NoneType'>```",
+    "```hi\n<class 'NoneType'>```"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "第一行先印出 hi；print() 的回傳值是 None，所以 x 的型別是 NoneType。"
+  },
+  {
+   "section_code": "1-2",
+   "code": "1-2-X1",
+   "sort_order": 101,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "s = \"hello\"\nprint(s[1:4])",
+   "options": [
+    "```ell```",
+    "```ello```",
+    "```hel```",
+    "```llo```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "s[1:4] 取索引 1、2、3。"
+  },
+  {
+   "section_code": "1-2",
+   "code": "1-2-X2",
+   "sort_order": 102,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "a = [1, 2, 3]\na.extend([4, 5])\nprint(a)",
+   "options": [
+    "```[1, 2, 3, 4, 5]```",
+    "```[1, 2, 3, [4, 5]]```",
+    "```[4, 5, 1, 2, 3]```",
+    "```[1, 2, 3, 9]```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "extend() 把另一個串列的元素逐一加到尾端；append([4, 5]) 才會把整個串列當成一個元素。"
+  },
+  {
+   "section_code": "1-2",
+   "code": "1-2-X3",
+   "sort_order": 103,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "a = [0, 1, 2, 3]\na[2] = 99\nprint(a)",
+   "options": [
+    "```[0, 1, 99, 3]```",
+    "```[0, 99, 2, 3]```",
+    "```[0, 1, 2, 99]```",
+    "```[99, 1, 2, 3]```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "串列可以用索引直接修改元素：a[2] 是第三個元素。"
+  },
+  {
+   "section_code": "1-2",
+   "code": "1-2-X4",
+   "sort_order": 104,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "print(len(\"a,b,c\"))",
+   "options": [
+    "```5```",
+    "```4```",
+    "```3```",
+    "```12```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "len() 回傳元素個數；字串 \"a,b,c\" 有 5 個字元（含 2 個逗號）。"
+  },
+  {
+   "section_code": "1-2",
+   "code": "1-2-X5",
+   "sort_order": 105,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "print(\"a,b,c\".split(\",\"))",
+   "options": [
+    "```['a', 'b', 'c']```",
+    "```['a,b,c']```",
+    "```abc```",
+    "```('a', 'b', 'c')```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "split(\",\") 以逗號切開字串，得到字串串列。"
+  },
+  {
+   "section_code": "1-3",
+   "code": "1-3-X1",
+   "sort_order": 101,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "print((1 + 4) * 2)",
+   "options": [
+    "```10```",
+    "```16```",
+    "```7```",
+    "```13```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "先算括號：(1 + 4) = 5，再 5 * 2 = 10。"
+  },
+  {
+   "section_code": "1-3",
+   "code": "1-3-X2",
+   "sort_order": 102,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "print(not 3 > 2)",
+   "options": [
+    "```False```",
+    "```True```",
+    "```1```",
+    "```TypeError```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "比較運算子比 not 優先：`not 3 > 2` = not True = False。"
+  },
+  {
+   "section_code": "1-4",
+   "code": "1-4-X1",
+   "sort_order": 101,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "print(4 not in [1, 2, 3])",
+   "options": [
+    "```True```",
+    "```False```",
+    "```None```",
+    "```TypeError```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "`not in` 檢查元素「不在」容器中；4 不在串列裡，所以是 True。"
+  },
+  {
+   "section_code": "1-4",
+   "code": "1-4-X2",
+   "sort_order": 102,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "執行下列程式後 x 的值是？",
+   "code_snippet": "x = 4\nx **= 2",
+   "options": [
+    "16",
+    "8",
+    "6",
+    "64"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "`x **= 2` 等同 `x = x ** 2`，4 的平方是 16。"
+  },
+  {
+   "section_code": "1-4",
+   "code": "1-4-X3",
+   "sort_order": 103,
+   "exam_only": true,
+   "qtype": "multi",
+   "stem": "下列哪兩個運算式的結果是 True？（選兩項）",
+   "code_snippet": null,
+   "options": [
+    "`\"py\" in \"python\"`",
+    "`3 == 3.0`",
+    "`\"3\" == 3`",
+    "`[] is None`",
+    "`1 > 2 or 0`"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "\"py\" 是 \"python\" 的子字串；整數 3 和浮點數 3.0 數值相等。字串與整數不相等，空串列不是 None，`1 > 2 or 0` 的結果是 0。"
+  },
+  {
+   "section_code": "2-1",
+   "code": "2-1-X1",
+   "sort_order": 101,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "x = 0\nif x > 0:\n    print(\"A\")\nelif x < 0:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "options": [
+    "```C```",
+    "```A```",
+    "```B```",
+    "```A\nB```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "x = 0 時 `x > 0` 和 `x < 0` 都不成立，執行 else。"
+  },
+  {
+   "section_code": "2-1",
+   "code": "2-1-X2",
+   "sort_order": 102,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "items = []\nif not items:\n    print(\"empty\")\nelse:\n    print(\"has data\")",
+   "options": [
+    "```empty```",
+    "```has data```",
+    "```None```",
+    "```（什麼都不輸出）```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "空串列被視為 False，`not items` 為 True。"
+  },
+  {
+   "section_code": "2-1",
+   "code": "2-1-X3",
+   "sort_order": 103,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "chinese, math = 80, 50\nif chinese >= 60 and math >= 60:\n    print(\"pass\")\nelse:\n    print(\"fail\")",
+   "options": [
+    "```pass```",
+    "```fail```",
+    "```pass\nfail```",
+    "```SyntaxError```"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "and 需要兩邊都成立；math 是 50，不滿足 >= 60。"
+  },
+  {
+   "section_code": "2-2",
+   "code": "2-2-X1",
+   "sort_order": 101,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "print(*range(3, 0, -1))",
+   "options": [
+    "```3 2 1```",
+    "```3 2 1 0```",
+    "```2 1 0```",
+    "```1 2 3```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "range(3, 0, -1) 從 3 往下數，不包含 0。"
+  },
+  {
+   "section_code": "2-2",
+   "code": "2-2-X2",
+   "sort_order": 102,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "n = 0\nfor ch in \"abc\":\n    n += 2\nprint(n)",
+   "options": [
+    "```6```",
+    "```3```",
+    "```12```",
+    "```abc```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "for 迴圈可以直接走訪字串中的每個字元，共 3 個字元，每次加 2。"
+  },
+  {
+   "section_code": "2-2",
+   "code": "2-2-X3",
+   "sort_order": 103,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "for i, v in enumerate([\"a\", \"b\"]):\n    print(i, v)",
+   "options": [
+    "```0 a\n1 b```",
+    "```a 0\nb 1```",
+    "```1 a\n2 b```",
+    "```a\nb```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "enumerate() 同時給出索引（從 0 開始）與元素。"
+  },
+  {
+   "section_code": "2-2",
+   "code": "2-2-X4",
+   "sort_order": 104,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "i = 0\ncount = 0\nwhile True:\n    i += 1\n    if i == 5:\n        break\n    count += 1\nprint(count)",
+   "options": [
+    "```4```",
+    "```5```",
+    "```3```",
+    "```無窮迴圈```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "i 為 1～4 時 count 各加 1；i 變成 5 時先執行 break 離開迴圈，所以 count 是 4。"
+  },
+  {
+   "section_code": "3-1",
+   "code": "3-1-X1",
+   "sort_order": 101,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "想讀取檔案的「全部內容」成為一個字串，應使用哪個方法？",
+   "code_snippet": null,
+   "options": [
+    "`f.read()`",
+    "`f.readline()`",
+    "`f.readlines()`",
+    "`f.write()`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "read() 回傳整個檔案內容；readline() 只讀一行，readlines() 回傳每行組成的串列。"
+  },
+  {
+   "section_code": "3-1",
+   "code": "3-1-X2",
+   "sort_order": 102,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "with open(\"t.txt\", \"w\") as f:\n    f.write(\"one\\ntwo\\n\")\nwith open(\"t.txt\") as f:\n    print(f.readline().strip())",
+   "options": [
+    "```one```",
+    "```one\ntwo```",
+    "```two```",
+    "```['one', 'two']```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "readline() 讀取一行（含換行字元），strip() 去掉換行後印出 one。"
+  },
+  {
+   "section_code": "3-1",
+   "code": "3-1-X3",
+   "sort_order": 103,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式執行後，c.txt 的內容是？",
+   "code_snippet": "with open(\"c.txt\", \"w\") as f:\n    f.write(\"A\")\nwith open(\"c.txt\", \"a\") as f:\n    f.write(\"B\")\nprint(open(\"c.txt\").read())",
+   "options": [
+    "```AB```",
+    "```B```",
+    "```A```",
+    "```A\nB```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "第二次用 a 模式開啟會接在原內容後面寫入，沒有自動換行。"
+  },
+  {
+   "section_code": "3-1",
+   "code": "3-1-X4",
+   "sort_order": 104,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "想刪除檔案 old.txt，應該使用哪個函式？",
+   "code_snippet": null,
+   "options": [
+    "`os.remove(\"old.txt\")`",
+    "`os.delete(\"old.txt\")`",
+    "`file.remove(\"old.txt\")`",
+    "`open(\"old.txt\", \"d\")`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "os.remove()（或 os.unlink()）刪除檔案；os 模組沒有 delete()。"
+  },
+  {
+   "section_code": "3-2",
+   "code": "3-2-X1",
+   "sort_order": 101,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "print(f\"{7:02d}\")",
+   "options": [
+    "```07```",
+    "```7```",
+    "```7.0```",
+    "```70```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "`:02d` 表示整數至少兩位、不足補 0。"
+  },
+  {
+   "section_code": "3-2",
+   "code": "3-2-X2",
+   "sort_order": 102,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "print(f\"{0.25:.1%}\")",
+   "options": [
+    "```25.0%```",
+    "```0.25%```",
+    "```25%```",
+    "```0.25```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "`:.1%` 會把數值乘以 100、加上百分比符號並保留一位小數。"
+  },
+  {
+   "section_code": "3-2",
+   "code": "3-2-X3",
+   "sort_order": 103,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "使用者輸入 `3 5` 後，下列程式會輸出什麼？",
+   "code_snippet": "line = \"3 5\"  # 代表 input() 讀到的內容\na, b = map(int, line.split())\nprint(a + b)",
+   "options": [
+    "```8```",
+    "```35```",
+    "```['3', '5']```",
+    "```ValueError```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "split() 以空白切開得到 ['3', '5']，map(int, ...) 把每個元素轉成整數再拆給 a、b。"
+  },
+  {
+   "section_code": "4-1",
+   "code": "4-1-X1",
+   "sort_order": 101,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列哪一個是正確的多行 docstring 寫法？",
+   "code_snippet": null,
+   "options": [
+    "`\"\"\"計算面積\n回傳 float\"\"\"`",
+    "`# 計算面積 # 回傳 float`",
+    "`/* 計算面積 */`",
+    "`<!-- 計算面積 -->`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "docstring 用三個雙引號（或單引號）包住，可以跨多行。"
+  },
+  {
+   "section_code": "4-1",
+   "code": "4-1-X2",
+   "sort_order": 102,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "\"\"\"說明文字\"\"\"\nprint(2 + 3)",
+   "options": [
+    "```5```",
+    "```說明文字```",
+    "```None```",
+    "```SyntaxError```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "沒有指定給變數的字串（包含三引號字串）不會影響執行，程式照常計算 2 + 3。"
+  },
+  {
+   "section_code": "4-2",
+   "code": "4-2-X1",
+   "sort_order": 101,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "def add(x, items=[]):\n    items.append(x)\n    return items\nadd(1)\nprint(add(2))",
+   "options": [
+    "```[1, 2]```",
+    "```[2]```",
+    "```[]```",
+    "```[1]```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "預設值只在定義函式時建立一次；用可變的串列當預設值時，多次呼叫會共用同一個串列。這是常見陷阱，建議改用 `items=None`。"
+  },
+  {
+   "section_code": "4-2",
+   "code": "4-2-X2",
+   "sort_order": 102,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "def power(x, n=3):\n    return x ** n\nprint(power(2))",
+   "options": [
+    "```8```",
+    "```6```",
+    "```9```",
+    "```TypeError```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "power(2) 使用預設的 n=3，2 的 3 次方為 8。"
+  },
+  {
+   "section_code": "4-2",
+   "code": "4-2-X3",
+   "sort_order": 103,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "def f():\n    print(\"start\")\n    return\n    print(\"end\")\nf()",
+   "options": [
+    "```start```",
+    "```start\nend```",
+    "```end```",
+    "```None```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "執行到 return 時函式立刻結束，後面的 print(\"end\") 不會執行。"
+  },
+  {
+   "section_code": "4-2",
+   "code": "4-2-X4",
+   "sort_order": 104,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "def info(**kwargs):\n    return kwargs\nprint(info(a=1, b=2))",
+   "options": [
+    "```{'a': 1, 'b': 2}```",
+    "```(1, 2)```",
+    "```['a', 'b']```",
+    "```TypeError```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "`**kwargs` 收集所有關鍵字參數成為字典。"
+  },
+  {
+   "section_code": "4-2",
+   "code": "4-2-X5",
+   "sort_order": 105,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "count = 10\ndef inc():\n    global count\n    count += 1\ninc()\nprint(count)",
+   "options": [
+    "```11```",
+    "```10```",
+    "```1```",
+    "```UnboundLocalError```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "global 宣告讓函式內可以修改全域變數 count。"
+  },
+  {
+   "section_code": "5-1",
+   "code": "5-1-X1",
+   "sort_order": 101,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式執行時會發生哪一種錯誤？",
+   "code_snippet": "a = [1, 2]\na.push(3)",
+   "options": [
+    "AttributeError",
+    "TypeError",
+    "NameError",
+    "SyntaxError"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "串列沒有 push() 方法，要加入元素請用 append()。"
+  },
+  {
+   "section_code": "5-1",
+   "code": "5-1-X2",
+   "sort_order": 102,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式執行時會發生哪一種錯誤？",
+   "code_snippet": "scores = []\navg = sum(scores) / len(scores)",
+   "options": [
+    "ZeroDivisionError",
+    "ValueError",
+    "TypeError",
+    "沒有錯誤，結果是 0"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "len([]) 是 0，除以 0 會引發 ZeroDivisionError。計算平均前應先檢查串列是否為空。"
+  },
+  {
+   "section_code": "5-1",
+   "code": "5-1-X3",
+   "sort_order": 103,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式執行時會發生哪一種錯誤？",
+   "code_snippet": "if True:\nprint(\"yes\")",
+   "options": [
+    "IndentationError",
+    "NameError",
+    "TypeError",
+    "沒有錯誤"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "if 底下的程式區塊必須縮排；沒有縮排會產生 IndentationError（屬於語法錯誤的一種）。"
+  },
+  {
+   "section_code": "5-2",
+   "code": "5-2-X1",
+   "sort_order": 101,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "try:\n    1 / 0\nexcept ZeroDivisionError as e:\n    print(f\"錯誤：{e}\")",
+   "options": [
+    "```錯誤：division by zero```",
+    "```0```",
+    "```錯誤：```",
+    "```ZeroDivisionError```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "`except ... as e` 取得例外物件，印出 e 會顯示錯誤訊息 division by zero。"
+  },
+  {
+   "section_code": "5-2",
+   "code": "5-2-X2",
+   "sort_order": 102,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "try:\n    n = int(\"x\")\n    print(\"A\")\nexcept ValueError:\n    print(\"B\")\nelse:\n    print(\"D\")\nfinally:\n    print(\"C\")",
+   "options": [
+    "```B\nC```",
+    "```A\nB\nC```",
+    "```B```",
+    "```A\nC```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "int(\"x\") 引發 ValueError，所以 print(\"A\") 與 else 都不會執行；except 印出 B，finally 一定印出 C。"
+  },
+  {
+   "section_code": "5-3",
+   "code": "5-3-X1",
+   "sort_order": 101,
+   "exam_only": true,
+   "qtype": "multi",
+   "stem": "下列哪兩個方法屬於 unittest.TestCase 的斷言方法？（選兩項）",
+   "code_snippet": null,
+   "options": [
+    "`assertNotEqual`",
+    "`assertIsInstance`",
+    "`assertSame`",
+    "`checkEqual`",
+    "`expectTrue`"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "assertNotEqual 檢查兩值不相等，assertIsInstance 檢查物件型別；其他三個並不存在。"
+  },
+  {
+   "section_code": "5-3",
+   "code": "5-3-X2",
+   "sort_order": 102,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "在命令列執行 test_math.py 中的測試，下列哪個指令正確？",
+   "code_snippet": null,
+   "options": [
+    "`python -m unittest test_math`",
+    "`python unittest test_math.py`",
+    "`unittest run test_math`",
+    "`python -test test_math.py`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "`python -m unittest 模組名稱` 會找出並執行該模組中的測試；也可以在檔案最後寫 `unittest.main()` 後直接執行。"
+  },
+  {
+   "section_code": "6-1",
+   "code": "6-1-X1",
+   "sort_order": 101,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "import math\nprint(math.floor(3.9))",
+   "options": [
+    "```3```",
+    "```4```",
+    "```3.0```",
+    "```-4```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "math.floor() 無條件捨去到不大於該數的最大整數：3.9 → 3。"
+  },
+  {
+   "section_code": "6-1",
+   "code": "6-1-X2",
+   "sort_order": 102,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "`random.random()` 回傳的值範圍是？",
+   "code_snippet": null,
+   "options": [
+    "0.0 ≤ x < 1.0 的浮點數",
+    "0 到 1 的整數",
+    "0.0 ≤ x ≤ 100.0",
+    "-1.0 到 1.0"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "random() 回傳大於等於 0、小於 1 的浮點數。"
+  },
+  {
+   "section_code": "6-1",
+   "code": "6-1-X3",
+   "sort_order": 103,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "想取得目前程式所在的工作目錄，應使用哪個函式？",
+   "code_snippet": null,
+   "options": [
+    "`os.getcwd()`",
+    "`os.path.cwd()`",
+    "`sys.path()`",
+    "`os.listdir()`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "os.getcwd() 回傳目前工作目錄；os.listdir() 列出某個目錄中的檔案名稱。"
+  },
+  {
+   "section_code": "6-1",
+   "code": "6-1-X4",
+   "sort_order": 104,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "import os\nprint(os.path.basename(\"data/report.txt\"))",
+   "options": [
+    "```report.txt```",
+    "```data```",
+    "```data/report.txt```",
+    "```.txt```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "os.path.basename() 取出路徑最後的檔名部分；os.path.dirname() 才是取出資料夾部分。"
+  },
+  {
+   "section_code": "6-2",
+   "code": "6-2-X1",
+   "sort_order": 101,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "import math\nprint(math.factorial(5))",
+   "options": [
+    "```120```",
+    "```24```",
+    "```15```",
+    "```720```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "math.factorial(5) = 5 × 4 × 3 × 2 × 1 = 120。"
+  },
+  {
+   "section_code": "6-2",
+   "code": "6-2-X2",
+   "sort_order": 102,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "import datetime\nprint(datetime.date(2026, 1, 2).strftime(\"%A\"))",
+   "options": [
+    "```Friday```",
+    "```Thursday```",
+    "```Saturday```",
+    "```5```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "%A 輸出完整的英文星期名稱；2026/1/2 是星期五。"
+  },
+  {
+   "section_code": "6-2",
+   "code": "6-2-X3",
+   "sort_order": 103,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "import random\nnums = [1, 2, 3, 4, 5]\nrandom.shuffle(nums)\nprint(sorted(nums) == [1, 2, 3, 4, 5])",
+   "options": [
+    "```True```",
+    "```False```",
+    "```[1, 2, 3, 4, 5]```",
+    "```None```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "shuffle() 只打亂順序、不會增減元素，排序後仍和原本相同。shuffle 本身回傳 None。"
+  },
+  {
+   "section_code": "6-2",
+   "code": "6-2-X4",
+   "sort_order": 104,
+   "exam_only": true,
+   "qtype": "single",
+   "stem": "下列程式會輸出什麼？",
+   "code_snippet": "import math\nprint(round(math.pi, 2))",
+   "options": [
+    "```3.14```",
+    "```3.1416```",
+    "```3```",
+    "```3.141592653589793```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "round(x, 2) 四捨五入到小數第二位。"
+  }
+ ],
+ "exams": [
+  {
+   "code": "M1",
+   "title": "ITS 模擬試題 第 1 回",
+   "sort_order": 1,
+   "time_limit_min": 40,
+   "description": "25 題、6 個單元混合，建議 40 分鐘內完成。",
+   "question_codes": [
+    "3-2-X2",
+    "4-1-03",
+    "6-1-X1",
+    "3-1-07",
+    "4-2-X5",
+    "5-1-05",
+    "1-3-X2",
+    "5-2-X1",
+    "4-2-02",
+    "1-4-04",
+    "1-1-X1",
+    "5-3-01",
+    "4-2-X1",
+    "3-2-08",
+    "1-2-X3",
+    "2-2-06",
+    "2-1-X1",
+    "2-1-05",
+    "1-2-02",
+    "6-2-X1",
+    "1-1-01",
+    "3-1-X2",
+    "5-2-05",
+    "1-3-03",
+    "2-2-X2"
+   ]
+  },
+  {
+   "code": "M2",
+   "title": "ITS 模擬試題 第 2 回",
+   "sort_order": 2,
+   "time_limit_min": 40,
+   "description": "25 題、6 個單元混合，建議 40 分鐘內完成。",
+   "question_codes": [
+    "1-4-06",
+    "6-1-X2",
+    "1-4-X1",
+    "1-2-04",
+    "1-1-X2",
+    "5-1-01",
+    "5-1-X1",
+    "2-2-X3",
+    "3-2-02",
+    "4-1-05",
+    "3-1-X3",
+    "2-1-X2",
+    "1-1-03",
+    "4-2-04",
+    "6-2-05",
+    "5-2-X2",
+    "4-2-X2",
+    "5-2-07",
+    "2-1-07",
+    "1-2-X4",
+    "1-3-05",
+    "6-2-X2",
+    "2-2-08",
+    "3-2-X3",
+    "3-1-02"
+   ]
+  },
+  {
+   "code": "M3",
+   "title": "ITS 模擬試題 第 3 回",
+   "sort_order": 3,
+   "time_limit_min": 40,
+   "description": "25 題、6 個單元混合，建議 40 分鐘內完成。",
+   "question_codes": [
+    "6-2-01",
+    "5-1-03",
+    "4-2-X3",
+    "1-2-X5",
+    "4-1-X1",
+    "2-1-X3",
+    "3-1-04",
+    "1-4-X2",
+    "1-4-01",
+    "6-1-X3",
+    "5-1-X2",
+    "6-1-04",
+    "1-2-X1",
+    "1-3-01",
+    "2-1-02",
+    "1-2-06",
+    "5-3-X1",
+    "1-1-05",
+    "4-1-01",
+    "2-2-01",
+    "3-1-X4",
+    "6-2-X3",
+    "3-2-04",
+    "4-2-06",
+    "2-2-X4"
+   ]
+  },
+  {
+   "code": "M4",
+   "title": "ITS 模擬試題 第 4 回",
+   "sort_order": 4,
+   "time_limit_min": 40,
+   "description": "25 題、6 個單元混合，建議 40 分鐘內完成。",
+   "question_codes": [
+    "3-1-X1",
+    "5-1-X3",
+    "5-3-X2",
+    "3-2-X1",
+    "4-2-08",
+    "2-1-04",
+    "6-2-X4",
+    "1-2-X2",
+    "3-1-06",
+    "4-1-03",
+    "2-2-03",
+    "4-2-X4",
+    "1-3-X1",
+    "1-4-03",
+    "1-2-08",
+    "6-1-X4",
+    "6-1-06",
+    "1-1-07",
+    "2-2-X1",
+    "3-2-06",
+    "1-4-X3",
+    "4-1-X2",
+    "6-2-03",
+    "1-3-03",
+    "5-3-01"
+   ]
   }
  ]
 }

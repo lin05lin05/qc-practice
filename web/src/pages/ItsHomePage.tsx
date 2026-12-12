@@ -3,24 +3,27 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { errText, fmtDate } from '../lib/format'
-import { pctText, scoreTone, type ItsAttempt, type ItsSection, type ItsState } from '../lib/its'
+import { ATTEMPT_KIND, attemptWhere, pctText, scoreTone, type ItsAttempt, type ItsExam, type ItsSection, type ItsState } from '../lib/its'
 import Mascot from '../components/Mascot'
+import ItsAssignedList from '../components/ItsAssignedList'
 
-// ITS 觀念糰子鋪：依考照單元列出小節（一小節 = 一串糰子），學生可練習、看紀錄、錯題再考
+// ITS 觀念挑戰題：依考照單元列出小節（一小節 = 一串糰子），學生可練習、看紀錄、錯題再考
 export default function ItsHomePage() {
   const { profile } = useAuth()
   const isStudent = profile?.role === 'student'
   const [sections, setSections] = useState<ItsSection[] | null>(null)
-  const [qs, setQs] = useState<{ id: string; section_id: string }[]>([])
+  const [qs, setQs] = useState<{ id: string; section_id: string; exam_only: boolean }[]>([])
   const [attempts, setAttempts] = useState<ItsAttempt[]>([])
   const [state, setState] = useState<ItsState[]>([])
   const [error, setError] = useState<string | null>(null)
   const [showHistory, setShowHistory] = useState(false)
+  const [exams, setExams] = useState<ItsExam[]>([])
 
   useEffect(() => {
     const jobs = [
       supabase.from('its_sections').select('*').order('sort_order'),
-      supabase.from('its_questions').select('id, section_id').eq('is_published', true),
+      supabase.from('its_questions').select('id, section_id, exam_only').eq('is_published', true),
+      supabase.from('its_exams').select('*'),
     ]
     if (isStudent && profile) {
       jobs.push(supabase.from('its_attempts').select('*').eq('student_id', profile.id).order('created_at', { ascending: false }))
@@ -30,10 +33,11 @@ export default function ItsHomePage() {
       const err = r.find((x) => x.error)?.error
       if (err) setError(errText(err))
       setSections(((r[0].data as ItsSection[]) ?? []).filter((s) => s.is_published || !isStudent))
-      setQs((r[1].data as { id: string; section_id: string }[]) ?? [])
+      setQs((r[1].data as { id: string; section_id: string; exam_only: boolean }[]) ?? [])
+      setExams((r[2].data as ItsExam[]) ?? [])
       if (isStudent) {
-        setAttempts((r[2]?.data as ItsAttempt[]) ?? [])
-        setState((r[3]?.data as ItsState[]) ?? [])
+        setAttempts((r[3]?.data as ItsAttempt[]) ?? [])
+        setState((r[4]?.data as ItsState[]) ?? [])
       }
     })
   }, [isStudent, profile])
@@ -41,7 +45,7 @@ export default function ItsHomePage() {
   const info = useMemo(() => {
     const qSection = new Map(qs.map((q) => [q.id, q.section_id]))
     const count = new Map<string, number>()
-    qs.forEach((q) => count.set(q.section_id, (count.get(q.section_id) ?? 0) + 1))
+    qs.forEach((q) => !q.exam_only && count.set(q.section_id, (count.get(q.section_id) ?? 0) + 1))
     const wrong = new Map<string, number>()
     const wrongIds = state.filter((s) => !s.last_correct && qSection.has(s.question_id))
     wrongIds.forEach((s) => {
@@ -67,15 +71,14 @@ export default function ItsHomePage() {
   if (!sections) return <div className="center-msg">載入中…</div>
 
   const domains = [...new Set(sections.map((s) => s.domain_no))].sort((a, b) => a - b)
-  const sectionName = new Map(sections.map((s) => [s.id, `${s.code} ${s.title}`]))
 
   return (
     <div className="page its-home">
       <div className="its-hero card">
         <Mascot size={92} mood={info.wrongTotal ? 'think' : 'happy'} />
         <div>
-          <h2>🍡 ITS 觀念糰子鋪</h2>
-          <p className="muted">每一串糰子是一個小節（6～9 題），全部選完一次送出，馬上看到解答和解析。答錯的題目會收進「錯題本」，可以再考一次。</p>
+          <h2>ITS 觀念挑戰題</h2>
+          <p className="muted">每個小節 6～9 題，全部選完一次送出，馬上看到解答和解析。答錯的題目會收進「錯題本」，可以再考一次；想測實力可以挑戰「模擬試題」。</p>
           {!isStudent && <p className="warn-text small">老師／管理員是預覽模式：可以作答看解析，但不會留下紀錄。</p>}
         </div>
         {isStudent && (
@@ -86,6 +89,8 @@ export default function ItsHomePage() {
           </div>
         )}
       </div>
+
+      {isStudent && <ItsAssignedList attempts={attempts} sections={sections} />}
 
       {isStudent && info.wrongTotal > 0 && (
         <div className="card its-retry-all">
@@ -108,7 +113,6 @@ export default function ItsHomePage() {
                 const w = info.wrong.get(s.id) ?? 0
                 return (
                   <div key={s.id} className={`card its-sec ${best ? `tone-${scoreTone(best.score, best.total)}` : ''}`}>
-                    <div className="its-dango" aria-hidden="true">{[0, 1, 2].map((i) => <i key={i} className={best && i < Math.ceil((best.score / best.total) * 3) ? 'on' : ''} />)}</div>
                     <div className="its-sec-code">{s.code}{!s.is_published && <span className="status">未開放</span>}</div>
                     <div className="its-sec-title">{s.title}</div>
                     <div className="muted small">{n} 題{isStudent && info.tries.get(s.id) ? ` ・ 做過 ${info.tries.get(s.id)} 次` : ''}</div>
@@ -132,13 +136,13 @@ export default function ItsHomePage() {
           <button className="link-btn" onClick={() => setShowHistory(!showHistory)}>{showHistory ? '▾' : '▸'} 我的作答紀錄（{attempts.length}）</button>
           {showHistory && (
             <table className="data-table">
-              <thead><tr><th>時間</th><th>小節</th><th>類型</th><th>得分</th><th></th></tr></thead>
+              <thead><tr><th>時間</th><th>範圍</th><th>類型</th><th>得分</th><th></th></tr></thead>
               <tbody>
                 {attempts.map((a) => (
                   <tr key={a.id}>
                     <td className="muted small">{fmtDate(a.created_at)}</td>
-                    <td>{a.section_id ? sectionName.get(a.section_id) ?? '—' : '跨小節'}</td>
-                    <td>{a.mode === 'retry' ? <span className="status rs-in_progress">錯題再考</span> : '練習'}</td>
+                    <td>{attemptWhere(a, sections, exams)}</td>
+                    <td>{a.mode === 'normal' ? '練習' : <span className={`status ${a.mode === 'exam' ? 'rs-resolved' : 'rs-in_progress'}`}>{ATTEMPT_KIND[a.mode]}</span>}</td>
                     <td><b>{a.score}</b> / {a.total}</td>
                     <td className="right"><Link className="link-btn" to={`/its/a/${a.id}`}>看詳解</Link></td>
                   </tr>

@@ -114,7 +114,7 @@ export default function StatsPage() {
   return (
     <div className="page">
       <div className="tasks-head">
-        <h2>📊 統計</h2>
+        <h2>TQC 進度統計</h2>
         <button className="btn primary" onClick={doExport} disabled={exporting || !questions.length}>
           {exporting ? '產生中…' : '⬇ 匯出 Excel'}
         </button>
@@ -142,14 +142,14 @@ export default function StatsPage() {
             <div className="card stat"><div className="stat-num">{students.length}</div><div className="muted small">位學生</div></div>
             <div className="card stat"><div className="stat-num">{questions.length}</div><div className="muted small">題有指派</div></div>
             <div className="card stat"><div className="stat-num ok-text">{pct(totalAssigned ? totalDone / totalAssigned : 0)}</div><div className="muted small">整體完成率（{totalDone} / {totalAssigned}）</div></div>
-            <div className="card stat clickable-card" onClick={() => nav('/review')}><div className="stat-num">{pending}</div><div className="muted small">題待批改 →</div></div>
+            <div className="card stat clickable-card" onClick={() => nav('/stats?tab=review')}><div className="stat-num">{pending}</div><div className="muted small">題待批改 →</div></div>
           </div>
 
           {oneStudent && (
             <section className="card">
               <h3 style={{ marginTop: 0 }}>🧸 {oneStudent.display_name} 的各題狀況</h3>
               <table className="data-table">
-                <thead><tr><th>題目</th><th>狀態</th><th className="num">提交次數</th><th>最後提交</th></tr></thead>
+                <thead><tr><th>題目</th><th>狀態</th><th className="num">提交次數</th><th>最後提交</th><th></th></tr></thead>
                 <tbody>
                   {questions.filter((q) => cell(oneStudent.id, q.id) !== null).map((q) => {
                     const c = cell(oneStudent.id, q.id)!
@@ -160,6 +160,7 @@ export default function StatsPage() {
                         <td><span className={`status cell-${c}`}>{CELL_LABEL[c]}</span></td>
                         <td className="num">{sub?.attempts ?? 0}</td>
                         <td className="muted small">{sub ? fmtDate(sub.last_submitted) : ''}</td>
+                        <td className="right">{c !== 'not_started' && <span className="link-btn">看最新程式碼 →</span>}</td>
                       </tr>
                     )
                   })}
@@ -240,15 +241,15 @@ export default function StatsPage() {
           </section>
 
           {!oneStudent && <section className="card">
-            <h3 style={{ marginTop: 0 }}>學生進度</h3>
+            <h3 style={{ marginTop: 0 }}>學生進度 <span className="muted small">點學生可以看他每一題的紀錄與最新程式碼</span></h3>
             <table className="data-table">
               <thead>
                 <tr><th>學生</th><th>完成率</th><th className="num">已完成</th><th className="num">需修改</th><th className="num">提交次數</th><th>最後提交</th></tr>
               </thead>
               <tbody>
                 {[...studentStats].sort((a, b) => a.completionRate - b.completionRate).map((x) => (
-                  <tr key={x.student.id}>
-                    <td>{x.student.display_name} <span className="muted small">{x.student.username}</span></td>
+                  <tr key={x.student.id} className="clickable" onClick={() => { setStudentId(x.student.id); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>
+                    <td>{x.student.display_name} <span className="muted small">{x.student.username}</span> <span className="link-btn small">看紀錄 →</span></td>
                     <td>
                       <span className="bar"><span className="bar-fill" style={{ width: `${x.completionRate * 100}%` }} /></span>
                       {x.assigned ? pct(x.completionRate) : '—'}

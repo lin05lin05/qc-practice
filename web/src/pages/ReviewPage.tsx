@@ -95,7 +95,7 @@ export default function ReviewPage() {
   }
 
   if (!loaded) return <div className="center-msg">載入中…</div>
-  if (!question || !student) return <div className="center-msg">找不到這位學生或題目。<Link to="/review">回批改清單</Link></div>
+  if (!question || !student) return <div className="center-msg">找不到這位學生或題目。<Link to="/stats?tab=review">回批改清單</Link></div>
 
   const rerunFor = rerun && sub && rerun.subId === sub.id ? rerun.results : null
   const rerunPassed = rerunFor ? cases.filter((c, i) => passed(c, rerunFor[i])).length : 0
@@ -104,7 +104,7 @@ export default function ReviewPage() {
 
   return (
     <div className="page">
-      <Link to="/review" className="back">← 回批改清單</Link>
+      <a className="back" href="#" onClick={(e) => { e.preventDefault(); if (window.history.length > 1) window.history.back(); else window.location.hash = '#/stats?tab=review' }}>← 返回</a>
       <div className="review-top">
         <h2>{student.display_name} <span className="muted small">{student.username}</span></h2>
         <span className="unit-code">{unit?.code}</span>

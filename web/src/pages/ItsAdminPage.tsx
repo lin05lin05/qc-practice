@@ -137,13 +137,13 @@ export default function ItsAdminPage() {
   return (
     <div className="page">
       <div className="tasks-head">
-        <h2>🍡 ITS 題庫管理</h2>
+        <h2>ITS 題庫管理</h2>
         <span className="inline-form">
           <Link className="btn small" to="/its">👀 學生畫面預覽</Link>
           <Link className="btn small" to="/admin/import">⬆ 匯入 ITS 題庫</Link>
         </span>
       </div>
-      <p className="muted small">共 {sections.length} 個小節、{questions.length} 題。題目文字中用 `反引號` 包起來的字會顯示成程式碼；選項若是執行結果，用 ```三個反引號``` 包起來會以等寬字顯示。</p>
+      <p className="muted small">共 {sections.length} 個小節、{questions.length} 題（其中 {questions.filter((q) => q.exam_only).length} 題為模擬試題專用，不會出現在小節練習）。題目文字中用 `反引號` 包起來的字會顯示成程式碼；選項若是執行結果，用 ```三個反引號``` 包起來會以等寬字顯示。</p>
       {msg && <p className={msg.ok ? 'success' : 'error'}>{msg.text}</p>}
       {!sections.length && <div className="card">還沒有 ITS 題目，請先到「匯入題庫」載入內建的 ITS 觀念題。</div>}
 
@@ -168,7 +168,7 @@ export default function ItsAdminPage() {
                           <td className="nowrap"><code>{q.code}</code></td>
                           <td className="its-stem-cell">{q.stem}</td>
                           <td className="nowrap small">{q.qtype === 'multi' ? '多選' : '單選'}　答案 {(answers.get(q.id)?.answer ?? []).map((a) => OPTION_LETTERS[a]).join('、')}</td>
-                          <td className="nowrap small">{q.is_published ? '' : <span className="status">下架</span>}</td>
+                          <td className="nowrap small">{q.exam_only && <span className="status rs-resolved">模擬試題專用</span>} {q.is_published ? '' : <span className="status">下架</span>}</td>
                         </tr>
                       ))}
                       <tr><td colSpan={4}><button className="link-btn" onClick={() => newQuestion(s)}>＋ 在這節新增題目</button></td></tr>

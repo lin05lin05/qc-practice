@@ -19,7 +19,7 @@ export function genPassword(len = 6) {
 export const siteUrl = () => `${location.origin}${location.pathname}`
 
 export function credMessage(c: Credential) {
-  return `${c.name} 你好！\n這是你的「糰糰程式島」帳號：\n網址：${siteUrl()}\n帳號：${c.username}\n密碼：${c.password}\n登入後就可以開始練習囉！`
+  return `${c.name} 你好！\n這是你的「程式訓練基地」帳號：\n網址：${siteUrl()}\n帳號：${c.username}\n密碼：${c.password}\n登入後就可以開始練習囉！`
 }
 
 export async function copyText(text: string) {
@@ -52,7 +52,7 @@ export async function exportCredExcel(creds: Credential[]) {
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }))
   const d = new Date()
-  a.download = `糰糰程式島帳號密碼_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.xlsx`
+  a.download = `程式訓練基地帳號密碼_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.xlsx`
   document.body.appendChild(a)
   a.click()
   a.remove()
@@ -75,7 +75,7 @@ export function printCards(creds: Credential[]) {
         <div class="url">${esc(siteUrl())}</div>
       </div>
     </div>`).join('')
-  w.document.write(`<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>糰糰程式島 帳號卡</title>
+  w.document.write(`<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>程式訓練基地 帳號卡</title>
     <style>
       @page { size: A4; margin: 12mm; }
       body { font-family: 'LXGW WenKai TC','Noto Sans TC','Microsoft JhengHei',sans-serif; color: #4d4038; margin: 0; }

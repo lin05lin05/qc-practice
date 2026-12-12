@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { errText, fmtDate } from '../lib/format'
 import type { Group, GroupMember, StudentProfile } from '../lib/types'
-import { pctText, scoreTone, type ItsAttempt, type ItsQuestion, type ItsSection, type ItsState } from '../lib/its'
+import { ATTEMPT_KIND, attemptWhere, pctText, scoreTone, type ItsAttempt, type ItsExam, type ItsQuestion, type ItsSection, type ItsState } from '../lib/its'
 import { Inline } from '../components/ItsQuestionCard'
 
 type QLite = Pick<ItsQuestion, 'id' | 'section_id' | 'code' | 'stem' | 'sort_order'>
@@ -16,7 +16,7 @@ export default function ItsResultsPage() {
   const nav = useNavigate()
   const [data, setData] = useState<{
     sections: ItsSection[]; questions: QLite[]; groups: Group[]; members: GroupMember[]
-    students: StudentProfile[]; attempts: ItsAttempt[]; state: ItsState[]
+    students: StudentProfile[]; attempts: ItsAttempt[]; state: ItsState[]; exams: ItsExam[]
   } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [groupId, setGroupId] = useState('')
@@ -33,6 +33,7 @@ export default function ItsResultsPage() {
       supabase.from('profiles').select('id, username, display_name, role, created_by, created_at').eq('role', 'student').order('username'),
       supabase.from('its_attempts').select('*').order('created_at', { ascending: false }),
       supabase.from('its_question_state').select('*'),
+      supabase.from('its_exams').select('*').order('sort_order'),
     ]).then((r) => {
       const err = r.find((x) => x.error)?.error
       if (err) setError(errText(err))
@@ -40,7 +41,7 @@ export default function ItsResultsPage() {
         sections: (r[0].data as ItsSection[]) ?? [], questions: (r[1].data as QLite[]) ?? [],
         groups: (r[2].data as Group[]) ?? [], members: (r[3].data as GroupMember[]) ?? [],
         students: (r[4].data as StudentProfile[]) ?? [], attempts: (r[5].data as ItsAttempt[]) ?? [],
-        state: (r[6].data as ItsState[]) ?? [],
+        state: (r[6].data as ItsState[]) ?? [], exams: (r[7].data as ItsExam[]) ?? [],
       })
     })
   }, [])
@@ -62,8 +63,9 @@ export default function ItsResultsPage() {
     const best = new Map<string, ItsAttempt>()
     const tries = new Map<string, number>()
     for (const a of attempts) {
-      if (!a.section_id || a.mode !== 'normal') continue
-      const k = `${a.student_id}|${a.section_id}`
+      const target = a.mode === 'exam' ? a.exam_id : a.mode === 'normal' ? a.section_id : null
+      if (!target) continue
+      const k = `${a.student_id}|${target}`
       tries.set(k, (tries.get(k) ?? 0) + 1)
       const b = best.get(k)
       if (!b || a.score / a.total > b.score / b.total) best.set(k, a)
@@ -95,9 +97,9 @@ export default function ItsResultsPage() {
 
   if (error) return <div className="center-msg error">{error}</div>
   if (!data || !c) return <div className="center-msg">計算中…</div>
-  const { sections } = data
+  const { sections, exams } = data
+  const cols: { id: string; code: string; title: string }[] = [...sections, ...exams]
   const nameOf = new Map(data.students.map((s) => [s.id, s.display_name]))
-  const secOf = new Map(sections.map((s) => [s.id, s]))
   const sel = studentId ? c.students[0] : null
 
   const doExport = async () => {
@@ -105,12 +107,12 @@ export default function ItsResultsPage() {
     try {
       const ExcelJS = (await import('exceljs')).default
       const wb = new ExcelJS.Workbook()
-      wb.creator = '糰糰程式島'
-      const ws = wb.addWorksheet('各小節最佳成績')
-      ws.addRow(['帳號', '姓名', ...sections.map((s) => `${s.code} ${s.title}`), '錯題本題數', '錯題再考次數'])
+      wb.creator = '程式訓練基地'
+      const ws = wb.addWorksheet('最佳成績')
+      ws.addRow(['帳號', '姓名', ...cols.map((s) => `${s.code} ${s.title}`), '錯題本題數', '錯題再考次數'])
       for (const st of c.students) {
         ws.addRow([st.username, st.display_name,
-          ...sections.map((s) => { const b = c.best.get(`${st.id}|${s.id}`); return b ? `${b.score}/${b.total}` : '' }),
+          ...cols.map((s) => { const b = c.best.get(`${st.id}|${s.id}`); return b ? `${b.score}/${b.total}` : '' }),
           c.wrongNow.get(st.id)?.length ?? 0, c.retries.get(st.id) ?? 0])
       }
       ws.getRow(1).font = { bold: true }
@@ -119,8 +121,7 @@ export default function ItsResultsPage() {
       ws2.addRow(['時間', '帳號', '姓名', '小節', '類型', '得分', '題數', '答對率'])
       for (const a of c.attempts) {
         const st = data.students.find((s) => s.id === a.student_id)
-        const s = a.section_id ? secOf.get(a.section_id) : null
-        ws2.addRow([fmtDate(a.created_at), st?.username, st?.display_name, s ? `${s.code} ${s.title}` : '跨小節', a.mode === 'retry' ? '錯題再考' : '練習', a.score, a.total, pctText(a.score, a.total)])
+        ws2.addRow([fmtDate(a.created_at), st?.username, st?.display_name, attemptWhere(a, sections, exams), ATTEMPT_KIND[a.mode], a.score, a.total, pctText(a.score, a.total)])
       }
       ws2.getRow(1).font = { bold: true }
       const buf = await wb.xlsx.writeBuffer()
@@ -138,7 +139,7 @@ export default function ItsResultsPage() {
   return (
     <div className="page its-results">
       <div className="tasks-head">
-        <h2>🍡 ITS 觀念題成績</h2>
+        <h2>ITS 觀念題成績</h2>
         <span className="inline-form">
           <Link className="btn small" to="/its">👀 預覽題目</Link>
           <button className="btn small" onClick={doExport} disabled={exporting}>{exporting ? '匯出中…' : '⬇ 匯出 Excel'}</button>
@@ -163,13 +164,13 @@ export default function ItsResultsPage() {
       </div>
 
       <section className="card">
-        <h3>各小節最佳成績 <span className="muted small">點格子看那一次的作答詳解</span></h3>
+        <h3>各小節與模擬試題最佳成績 <span className="muted small">M1～M4 是模擬試題；點格子看那一次的作答詳解</span></h3>
         <div className="table-scroll">
           <table className="data-table its-matrix">
             <thead>
               <tr>
                 <th>學生</th>
-                {sections.map((s) => <th key={s.id} title={s.title}>{s.code}</th>)}
+                {cols.map((s) => <th key={s.id} title={s.title} className={exams.some((e) => e.id === s.id) ? 'exam-col' : ''}>{s.code}</th>)}
                 <th>錯題本</th>
               </tr>
             </thead>
@@ -177,7 +178,7 @@ export default function ItsResultsPage() {
               {c.students.map((st) => (
                 <tr key={st.id}>
                   <td className="nowrap"><button className="link-btn" onClick={() => setStudentId(st.id)}>{st.display_name}</button></td>
-                  {sections.map((s) => {
+                  {cols.map((s) => {
                     const b = c.best.get(`${st.id}|${s.id}`)
                     return (
                       <td key={s.id} className={b ? `cell-its tone-${scoreTone(b.score, b.total)} clickable` : 'cell-its muted'}
@@ -189,7 +190,7 @@ export default function ItsResultsPage() {
                   <td className={c.wrongNow.get(st.id)?.length ? 'bad-text' : 'muted'}>{c.wrongNow.get(st.id)?.length ?? 0} 題</td>
                 </tr>
               ))}
-              {!c.students.length && <tr><td colSpan={sections.length + 2} className="muted">沒有學生</td></tr>}
+              {!c.students.length && <tr><td colSpan={cols.length + 2} className="muted">沒有學生</td></tr>}
             </tbody>
           </table>
         </div>
@@ -216,18 +217,17 @@ export default function ItsResultsPage() {
               </tbody>
             </table>
           )}
-          <p className="muted small">學生可以在「ITS 觀念糰子鋪」按「錯題再考」重做這些題目；答對後就會從錯題本移除。已做過錯題再考 {c.retries.get(sel.id) ?? 0} 次。</p>
+          <p className="muted small">學生可以在「ITS 觀念挑戰題」按「錯題再考」重做這些題目；答對後就會從錯題本移除。已做過錯題再考 {c.retries.get(sel.id) ?? 0} 次。</p>
           <h3>作答紀錄</h3>
           <table className="data-table">
-            <thead><tr><th>時間</th><th>小節</th><th>類型</th><th>得分</th><th></th></tr></thead>
+            <thead><tr><th>時間</th><th>範圍</th><th>類型</th><th>得分</th><th></th></tr></thead>
             <tbody>
               {c.attempts.map((a) => {
-                const s = a.section_id ? secOf.get(a.section_id) : null
                 return (
                   <tr key={a.id} className="clickable" onClick={() => nav(`/its/a/${a.id}`)}>
                     <td className="muted small">{fmtDate(a.created_at)}</td>
-                    <td>{s ? `${s.code} ${s.title}` : '跨小節'}</td>
-                    <td>{a.mode === 'retry' ? <span className="status rs-in_progress">錯題再考</span> : '練習'}</td>
+                    <td>{attemptWhere(a, sections, exams)}</td>
+                    <td>{a.mode === 'normal' ? '練習' : <span className={`status ${a.mode === 'exam' ? 'rs-resolved' : 'rs-in_progress'}`}>{ATTEMPT_KIND[a.mode]}</span>}</td>
                     <td><b>{a.score}</b> / {a.total}</td>
                     <td className="right"><span className="link-btn">看詳解 →</span></td>
                   </tr>
