@@ -52,7 +52,8 @@ export default function ItsQuizPage({ retry = false, exam = false }: { retry?: b
         setExamInfo(ex as ItsExam)
         setSection(null)
         setQuestions(order.map((id) => byId.get(id)).filter((q): q is ItsQuestion => !!q))
-        setDeadline(Date.now() + (ex as ItsExam).time_limit_min * 60_000)
+        // time_limit_min 為 0 代表不限時
+        if ((ex as ItsExam).time_limit_min > 0) setDeadline(Date.now() + (ex as ItsExam).time_limit_min * 60_000)
         submittingRef.current = false
         return
       }

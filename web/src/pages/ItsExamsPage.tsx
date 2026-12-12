@@ -41,7 +41,7 @@ export default function ItsExamsPage() {
         <Mascot size={84} mood="happy" />
         <div>
           <h2>ITS 模擬試題</h2>
-          <p className="muted">每回 25 題、6 個單元混合出題，有倒數計時，時間到會自動交卷。交卷後一樣有解答與解析，答錯的題目會進錯題本。</p>
+          <p className="muted">包含 ITS 模擬試題與 MTA 模擬題（模擬題 1、2 與各單元卷）。ITS 模擬試題有倒數計時，時間到會自動交卷；MTA 模擬題不限時。交卷後一樣有解答與解析，答錯的題目會進錯題本。</p>
           {!isStudent && <p className="warn-text small">老師／管理員是預覽模式，不會留下紀錄。</p>}
         </div>
       </div>
@@ -54,7 +54,7 @@ export default function ItsExamsPage() {
             <div key={x.id} className={`card its-sec ${best ? `tone-${scoreTone(best.score, best.total)}` : ''}`}>
               <div className="its-sec-code">{x.code}{!x.is_published && <span className="status">未開放</span>}</div>
               <div className="its-sec-title">{x.title}</div>
-              <div className="muted small">{counts.get(x.id) ?? 0} 題 ・ {x.time_limit_min} 分鐘</div>
+              <div className="muted small">{counts.get(x.id) ?? 0} 題 ・ {x.time_limit_min > 0 ? `${x.time_limit_min} 分鐘` : '不限時'}</div>
               {best && <div className="small">最佳 <b>{best.score}/{best.total}</b> ・ 做過 {mine.length} 次 ・ 最近 {fmtDate(mine[0].created_at)}</div>}
               <div className="its-sec-actions">
                 <Link className="btn small primary" to={`/its/m/${x.code}`}>{!isStudent ? '預覽' : best ? '再挑戰' : '開始作答'}</Link>

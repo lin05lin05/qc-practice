@@ -157,8 +157,8 @@ function ItsImport() {
     setInfo({ newQ: d.questions.filter((q) => !have.has(q.code)).length, upd: d.questions.filter((q) => have.has(q.code)).length })
     setData(d)
   }
-  const loadBuiltin = async () => {
-    const res = await fetch('./bank/its.json')
+  const loadBuiltin = async (file = 'its.json') => {
+    const res = await fetch(`./bank/${file}`)
     if (!res.ok) return setError(`讀取內建題庫失敗（${res.status}）`)
     prepare(await res.text())
   }
@@ -168,6 +168,8 @@ function ItsImport() {
     const { data: r, error } = await supabase.rpc('its_import', { payload: data })
     setBusy(false)
     if (error) return setError(`匯入失敗：${error.message}`)
+    // 舊版的 Day3／Day4 試卷已改名為 MTA 模擬題 1、2，匯入新版後移除舊試卷
+    if (data.exams?.some((e) => e.code === 'MTA1')) await supabase.from('its_exams').delete().in('code', ['D3', 'D4'])
     setResult(`ITS 匯入完成：${r.sections} 個小節、${r.questions} 題、${r.exams ?? 0} 回模擬試題。`)
     setData(null)
   }
@@ -175,8 +177,9 @@ function ItsImport() {
   return (
     <div className="card">
       <h3>ITS 觀念選擇題</h3>
-      <p className="muted small">內建 153 題原創觀念題：依 ITS Python 官方考試目標分成 6 個單元、15 個小節的練習題 105 題（每節 6～9 題），加上模擬試題專用 48 題，組成 4 回單元混合的模擬試題（每回 25 題）。每題都有解析。</p>
-      <button className="btn" onClick={loadBuiltin}>載入 ITS 觀念題（15 小節＋4 回模擬試題）</button>
+      <p className="muted small">內建 153 題原創觀念題：依 ITS Python 官方考試目標分成 6 個單元、15 個小節的練習題 105 題（每節 6～9 題），加上模擬試題專用 48 題，組成 4 回單元混合的模擬試題（每回 25 題）。每題都有解析。<br />MTA 模擬題：老師提供的講義共 73 題（填空題每個空格各算一題，共 136 題），組成「MTA 模擬題 1」「MTA 模擬題 2」與 6 個單元卷。</p>
+      <button className="btn" onClick={() => loadBuiltin()}>載入 ITS 觀念題（15 小節＋4 回模擬試題）</button>
+      <button className="btn" onClick={() => loadBuiltin('its_mta.json')}>載入 MTA 模擬題（模擬題 1、2＋6 個單元卷）</button>
       <label className="btn small file-btn">上傳 ITS JSON
         <input type="file" accept="application/json,.json" hidden onChange={async (e) => {
           const f = e.target.files?.[0]

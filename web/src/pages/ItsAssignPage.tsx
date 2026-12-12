@@ -173,7 +173,7 @@ export default function ItsAssignPage() {
                 {exams.map((e) => (
                   <label key={e.id} className="check">
                     <input type="checkbox" checked={pickedExams.has(e.id)} onChange={() => toggle(pickedExams, e.id, setPickedExams)} />
-                    <code>{e.code}</code> {e.title}（{e.time_limit_min} 分鐘）
+                    <code>{e.code}</code> {e.title}（{e.time_limit_min > 0 ? `${e.time_limit_min} 分鐘` : '不限時'}）
                   </label>
                 ))}
                 {!exams.length && <p className="muted">還沒有模擬試題，請管理員重新匯入 ITS 題庫。</p>}

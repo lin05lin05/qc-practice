@@ -1,0 +1,3059 @@
+{
+ "sections": [
+  {
+   "code": "1-1",
+   "domain_no": 1,
+   "domain_title": "資料型別與運算子",
+   "title": "判斷變數的資料型別",
+   "sort_order": 0
+  },
+  {
+   "code": "1-2",
+   "domain_no": 1,
+   "domain_title": "資料型別與運算子",
+   "title": "型別轉換、索引與切片",
+   "sort_order": 1
+  },
+  {
+   "code": "1-3",
+   "domain_no": 1,
+   "domain_title": "資料型別與運算子",
+   "title": "運算子的優先順序",
+   "sort_order": 2
+  },
+  {
+   "code": "1-4",
+   "domain_no": 1,
+   "domain_title": "資料型別與運算子",
+   "title": "選擇適當的運算子",
+   "sort_order": 3
+  },
+  {
+   "code": "2-1",
+   "domain_no": 2,
+   "domain_title": "流程控制：判斷與迴圈",
+   "title": "if / elif / else 判斷",
+   "sort_order": 4
+  },
+  {
+   "code": "2-2",
+   "domain_no": 2,
+   "domain_title": "流程控制：判斷與迴圈",
+   "title": "while / for 迴圈",
+   "sort_order": 5
+  },
+  {
+   "code": "3-1",
+   "domain_no": 3,
+   "domain_title": "輸入與輸出",
+   "title": "檔案的讀取與寫入",
+   "sort_order": 6
+  },
+  {
+   "code": "3-2",
+   "domain_no": 3,
+   "domain_title": "輸入與輸出",
+   "title": "主控台輸入輸出與格式化",
+   "sort_order": 7
+  },
+  {
+   "code": "4-1",
+   "domain_no": 4,
+   "domain_title": "程式文件與結構",
+   "title": "註解與說明文件",
+   "sort_order": 8
+  },
+  {
+   "code": "4-2",
+   "domain_no": 4,
+   "domain_title": "程式文件與結構",
+   "title": "函式的定義與呼叫",
+   "sort_order": 9
+  },
+  {
+   "code": "5-1",
+   "domain_no": 5,
+   "domain_title": "除錯與例外處理",
+   "title": "找出並修正錯誤",
+   "sort_order": 10
+  },
+  {
+   "code": "5-2",
+   "domain_no": 5,
+   "domain_title": "除錯與例外處理",
+   "title": "例外處理 try / except",
+   "sort_order": 11
+  },
+  {
+   "code": "5-3",
+   "domain_no": 5,
+   "domain_title": "除錯與例外處理",
+   "title": "單元測試 unittest",
+   "sort_order": 12
+  },
+  {
+   "code": "6-1",
+   "domain_no": 6,
+   "domain_title": "模組與工具",
+   "title": "常用內建模組",
+   "sort_order": 13
+  },
+  {
+   "code": "6-2",
+   "domain_no": 6,
+   "domain_title": "模組與工具",
+   "title": "用模組解決問題",
+   "sort_order": 14
+  }
+ ],
+ "questions": [
+  {
+   "section_code": "1-2",
+   "code": "MTA-01",
+   "sort_order": 310,
+   "qtype": "single",
+   "stem": "執行下列程式碼的輸出是？",
+   "code_snippet": "list_1 = [1, 2, 3]\nlist_2 = [4, 5, 6]\nlist_3 = list_1 + list_2\nlist_4 = list_3 * 2\nprint(list_4)",
+   "options": [
+    "```[[1, 2, 3], [4, 5, 6], [1, 2, 3], [4, 5, 6]]```",
+    "```[4, 10, 18]```",
+    "```[1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6]```",
+    "```[[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6]]```"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "串列用 `+` 是串接、用 `* 2` 是重複兩次，不會做數值運算，也不會變成巢狀串列。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-2",
+   "code": "MTA-02-1",
+   "sort_order": 321,
+   "qtype": "single",
+   "stem": "跑步 App 要計算步速（每公里花的時間），輸出要盡可能精準。距離轉成浮點數，分、秒轉成整數。空格 (1) 應填入？",
+   "code_snippet": "# 步速計算器\ndistance = ___(1)___(input(\"請輸入以公尺為單位的行駛距離\"))\ndistance_kms = distance / 1000  # 轉換為公里\ntime_minute = ___(2)___(input(\"請輸入經過分鐘\"))\ntime_sec = ___(3)___(input(\"請輸入經過秒數\"))\ntime = time_minute*60 + time_sec\npace = time / distance_kms\nprint(\"步速是: \", str((pace//60)) + \":\" + str((pace%60)))",
+   "options": [
+    "int",
+    "string",
+    "float"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "距離可能有小數，題目要求轉成浮點數，用 `float`。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-2",
+   "code": "MTA-02-2",
+   "sort_order": 322,
+   "qtype": "single",
+   "stem": "跑步 App 要計算步速（每公里花的時間），輸出要盡可能精準。距離轉成浮點數，分、秒轉成整數。空格 (2) 應填入？",
+   "code_snippet": "# 步速計算器\ndistance = ___(1)___(input(\"請輸入以公尺為單位的行駛距離\"))\ndistance_kms = distance / 1000  # 轉換為公里\ntime_minute = ___(2)___(input(\"請輸入經過分鐘\"))\ntime_sec = ___(3)___(input(\"請輸入經過秒數\"))\ntime = time_minute*60 + time_sec\npace = time / distance_kms\nprint(\"步速是: \", str((pace//60)) + \":\" + str((pace%60)))",
+   "options": [
+    "int",
+    "string",
+    "float"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "分鐘要轉成整數，用 `int`。Python 沒有 `string()` 函式（轉字串是 `str()`）。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-2",
+   "code": "MTA-02-3",
+   "sort_order": 323,
+   "qtype": "single",
+   "stem": "跑步 App 要計算步速（每公里花的時間），輸出要盡可能精準。距離轉成浮點數，分、秒轉成整數。空格 (3) 應填入？",
+   "code_snippet": "# 步速計算器\ndistance = ___(1)___(input(\"請輸入以公尺為單位的行駛距離\"))\ndistance_kms = distance / 1000  # 轉換為公里\ntime_minute = ___(2)___(input(\"請輸入經過分鐘\"))\ntime_sec = ___(3)___(input(\"請輸入經過秒數\"))\ntime = time_minute*60 + time_sec\npace = time / distance_kms\nprint(\"步速是: \", str((pace//60)) + \":\" + str((pace%60)))",
+   "options": [
+    "int",
+    "string",
+    "float"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "秒數要轉成整數，用 `int`。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-4",
+   "code": "MTA-03",
+   "sort_order": 330,
+   "qtype": "multi",
+   "stem": "老師要算全班平均分數，並去除小數部分。下列哪兩個寫法都能完成？（選兩項）",
+   "code_snippet": null,
+   "options": [
+    "`平均分數 = float(全班總分 // 全班人數)`",
+    "`平均分數 = int(全班總分 / 全班人數)`",
+    "`平均分數 = float(全班總分 ** 全班人數)`",
+    "`平均分數 = 全班總分 // 全班人數`"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "explanation": "`int(a / b)` 會捨去小數；`//` 整數除法直接得到整數商。用 `float()` 包起來又會變回有 .0 的浮點數，`**` 是次方。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-1",
+   "code": "MTA-04-1",
+   "sort_order": 341,
+   "qtype": "single",
+   "stem": "客戶資料程式宣告了變數 `age = 12`，它的資料型別是？",
+   "code_snippet": "age = 12",
+   "options": [
+    "int",
+    "bool",
+    "str",
+    "float"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "沒有小數點的數字是 int。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-1",
+   "code": "MTA-04-2",
+   "sort_order": 342,
+   "qtype": "single",
+   "stem": "客戶資料程式宣告了變數 `minor = False`，它的資料型別是？",
+   "code_snippet": "minor = False",
+   "options": [
+    "int",
+    "bool",
+    "str",
+    "float"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "True／False 是 bool。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-1",
+   "code": "MTA-04-3",
+   "sort_order": 343,
+   "qtype": "single",
+   "stem": "客戶資料程式宣告了變數 `name = \"David\"`，它的資料型別是？",
+   "code_snippet": "name = \"David\"",
+   "options": [
+    "int",
+    "bool",
+    "str",
+    "float"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "用引號包起來的都是 str，即使內容是數字（例如郵遞區號 \"545\"）。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-1",
+   "code": "MTA-04-4",
+   "sort_order": 344,
+   "qtype": "single",
+   "stem": "客戶資料程式宣告了變數 `weight = 64.5`，它的資料型別是？",
+   "code_snippet": "weight = 64.5",
+   "options": [
+    "int",
+    "bool",
+    "str",
+    "float"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "有小數點的數字是 float。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-1",
+   "code": "MTA-04-5",
+   "sort_order": 345,
+   "qtype": "single",
+   "stem": "客戶資料程式宣告了變數 `zip = \"545\"`，它的資料型別是？",
+   "code_snippet": "zip = \"545\"",
+   "options": [
+    "int",
+    "bool",
+    "str",
+    "float"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "用引號包起來的都是 str，即使內容是數字（例如郵遞區號 \"545\"）。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-1",
+   "code": "MTA-05",
+   "sort_order": 350,
+   "qtype": "single",
+   "stem": "西元年轉民國年的程式如下，哪一個敘述正確？",
+   "code_snippet": "01 year = input(\"請輸入你出生的西元年份: \")\n02 born = eval(year) - 1911\n03 message = \"你出生在民國 \" + str(born) + \" 年\"\n04 print(message)",
+   "options": [
+    "第 01 行中 year 的資料型別是 str",
+    "第 02 行中 born 的資料型別是 float",
+    "第 03 行中 message 的資料型別是 bool"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "`input()` 一律得到字串；輸入整數年份時 `eval(year) - 1911` 是 int；字串相加得到的 message 是 str。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-1",
+   "code": "MTA-06",
+   "sort_order": 360,
+   "qtype": "multi",
+   "stem": "評估下列三個程式碼片段，哪些敘述正確？（選兩項）",
+   "code_snippet": "# 程式碼片段 1\nx1 = \"5\"\ny1 = 4\na = x1 * y1\n# 程式碼片段 2\nx2 = 10\ny2 = 4\nb = x2 / y2\n# 程式碼片段 3\nx3 = 5.5\ny3 = 1\nc = x3 / y3",
+   "options": [
+    "執行片段 1 後，變數 a 的資料型別是 str",
+    "執行片段 2 後，變數 b 的資料型別是 float",
+    "執行片段 3 後，變數 c 的資料型別是 int"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "字串乘整數是重複字串（\"5555\"），仍是 str；`/` 的結果一定是 float，所以 b 和 c 都是 float。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-1",
+   "code": "MTA-07",
+   "sort_order": 370,
+   "qtype": "single",
+   "stem": "依序用 type() 查詢下列四個值，資料型別分別是？",
+   "code_snippet": "type(+1E10)\ntype(5.0)\ntype(\"True\")\ntype(False)",
+   "options": [
+    "int, int, bool, bool",
+    "float, float, str, bool",
+    "int, float, str, bool",
+    "float, int, str, str"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "`+1E10` 是科學記號，屬於 float；`5.0` 是 float；`\"True\"` 有引號是 str；`False` 是 bool。",
+   "exam_only": true
+  },
+  {
+   "section_code": "5-1",
+   "code": "MTA-08-1",
+   "sort_order": 381,
+   "qtype": "single",
+   "stem": "用座號查詢學生姓名的程式，同事回報有時結果不正確。(1) 第 01 行的 students 裡有哪兩種資料型別？",
+   "code_snippet": "01 students = {1: 'John', 2: 'Mary'}\n02 id = input('輸入學生座號: ')\n03 if not id in students:\n04     print('該學生並不存在.')\n05 else:\n06     print(\"學生姓名為： \" + students[id])",
+   "options": [
+    "bool 與 string",
+    "float 與 bool",
+    "int 與 string",
+    "float 與 int"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "字典的鍵 1、2 是 int，值 'John'、'Mary' 是字串。",
+   "exam_only": true
+  },
+  {
+   "section_code": "5-1",
+   "code": "MTA-08-2",
+   "sort_order": 382,
+   "qtype": "single",
+   "stem": "用座號查詢學生姓名的程式，同事回報有時結果不正確。(2) 第 02 行的 id 是什麼資料型別？",
+   "code_snippet": "01 students = {1: 'John', 2: 'Mary'}\n02 id = input('輸入學生座號: ')\n03 if not id in students:\n04     print('該學生並不存在.')\n05 else:\n06     print(\"學生姓名為： \" + students[id])",
+   "options": [
+    "bool",
+    "float",
+    "int",
+    "string"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "`input()` 讀進來的一律是字串。",
+   "exam_only": true
+  },
+  {
+   "section_code": "5-1",
+   "code": "MTA-08-3",
+   "sort_order": 383,
+   "qtype": "single",
+   "stem": "用座號查詢學生姓名的程式，同事回報有時結果不正確。(3) 第 03 行為什麼會在 students 中找不到資料？",
+   "code_snippet": "01 students = {1: 'John', 2: 'Mary'}\n02 id = input('輸入學生座號: ')\n03 if not id in students:\n04     print('該學生並不存在.')\n05 else:\n06     print(\"學生姓名為： \" + students[id])",
+   "options": [
+    "語法不正確",
+    "資料類型不匹配",
+    "變數命名錯誤"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "id 是字串 \"1\"，字典的鍵是整數 1，型別不同所以找不到。應改成 `id = int(input(...))`。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-1",
+   "code": "MTA-09-1",
+   "sort_order": 391,
+   "qtype": "single",
+   "stem": "函式會回傳傳入值的資料型別。第 04 行會輸出什麼？",
+   "code_snippet": "01 def checkType(value):\n02     dataType = type(value)\n03     return dataType\n04 print(checkType(1))\n05 print(checkType(1.0))\n06 print(checkType(\"True\"))\n07 print(checkType(True))",
+   "options": [
+    "```<class 'bool'>```",
+    "```<class 'float'>```",
+    "```<class 'int'>```",
+    "```<class 'str'>```"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "1 是整數。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-1",
+   "code": "MTA-09-2",
+   "sort_order": 392,
+   "qtype": "single",
+   "stem": "函式會回傳傳入值的資料型別。第 05 行會輸出什麼？",
+   "code_snippet": "01 def checkType(value):\n02     dataType = type(value)\n03     return dataType\n04 print(checkType(1))\n05 print(checkType(1.0))\n06 print(checkType(\"True\"))\n07 print(checkType(True))",
+   "options": [
+    "```<class 'bool'>```",
+    "```<class 'float'>```",
+    "```<class 'int'>```",
+    "```<class 'str'>```"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "1.0 有小數點，是浮點數。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-1",
+   "code": "MTA-09-3",
+   "sort_order": 393,
+   "qtype": "single",
+   "stem": "函式會回傳傳入值的資料型別。第 06 行會輸出什麼？",
+   "code_snippet": "01 def checkType(value):\n02     dataType = type(value)\n03     return dataType\n04 print(checkType(1))\n05 print(checkType(1.0))\n06 print(checkType(\"True\"))\n07 print(checkType(True))",
+   "options": [
+    "```<class 'bool'>```",
+    "```<class 'float'>```",
+    "```<class 'int'>```",
+    "```<class 'str'>```"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "\"True\" 有引號，是字串。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-1",
+   "code": "MTA-09-4",
+   "sort_order": 394,
+   "qtype": "single",
+   "stem": "函式會回傳傳入值的資料型別。第 07 行會輸出什麼？",
+   "code_snippet": "01 def checkType(value):\n02     dataType = type(value)\n03     return dataType\n04 print(checkType(1))\n05 print(checkType(1.0))\n06 print(checkType(\"True\"))\n07 print(checkType(True))",
+   "options": [
+    "```<class 'bool'>```",
+    "```<class 'float'>```",
+    "```<class 'int'>```",
+    "```<class 'str'>```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "True 沒有引號，是布林值。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-2",
+   "code": "MTA-10",
+   "sort_order": 400,
+   "qtype": "single",
+   "stem": "程式要讓使用者輸入一個數值，即使輸入了小數也必須轉成整數來計算。應該使用哪個程式碼？",
+   "code_snippet": null,
+   "options": [
+    "`totalNums = input(\"總共有幾筆資料？\")`",
+    "`totalNums = int(input(\"總共有幾筆資料？\"))`",
+    "`totalNums = str(input(\"總共有幾筆資料？\"))`",
+    "`totalNums = float(input(\"總共有幾筆資料？\"))`"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "要轉成整數用 `int()`。（補充：若真的輸入 \"3.5\"，`int(\"3.5\")` 會出錯，實務上要先 `float()` 再 `int()`。）",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-2",
+   "code": "MTA-11-1",
+   "sort_order": 411,
+   "qtype": "single",
+   "stem": "產品名稱存進資料庫時字母順序被顛倒了，要寫函式把它反轉回來。空格 (1) 應填入？",
+   "code_snippet": "# 函式會反轉字串中的字元，以相反的順序返回新字串。\ndef reverse_pname(backwards_pname):\n    forward_pname = \"\"\n    for index in ___(1)___\n        forward_pname += ___(2)___\n    return forward_pname\n\nprint(reverse_pname(\"klim\"))  # 測試範例",
+   "options": [
+    "`backwards_pname`",
+    "`len(backwards_pname)`",
+    "`range(0,len(backwards_pname),-1)`",
+    "`range(len(backwards_pname)-1,-1,-1)`"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "要從最後一個索引（長度-1）倒數到 0，`range(len-1, -1, -1)`；終止值寫 -1 才會包含 0。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-2",
+   "code": "MTA-11-2",
+   "sort_order": 412,
+   "qtype": "single",
+   "stem": "產品名稱存進資料庫時字母順序被顛倒了，要寫函式把它反轉回來。空格 (2) 應填入？",
+   "code_snippet": "# 函式會反轉字串中的字元，以相反的順序返回新字串。\ndef reverse_pname(backwards_pname):\n    forward_pname = \"\"\n    for index in ___(1)___\n        forward_pname += ___(2)___\n    return forward_pname\n\nprint(reverse_pname(\"klim\"))  # 測試範例",
+   "options": [
+    "`backwards_pname[index-1]`",
+    "`backwards_pname[len(forward_pname)-1]`",
+    "`backwards_pname[len(backwards_pname)-len(forward_pname)]`",
+    "`backwards_pname[index]`"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "index 已經是由後往前的索引，直接取 `backwards_pname[index]` 接到結果後面即可。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-2",
+   "code": "MTA-12",
+   "sort_order": 420,
+   "qtype": "single",
+   "stem": "要顯示員工今天已工作的小時數，第 03 行應使用哪個程式碼？",
+   "code_snippet": "01 start = input(\"你今天幾點開始工作?\")\n02 end = input(\"現在幾點?\")\n03",
+   "options": [
+    "`print(\"你已經工作了 \" + str(int(end) - int(start)) + \" 小時!\")`",
+    "`print(\"你已經工作了 \" + (int(end) - int(start)) + \" 小時!\")`",
+    "`print(\"你已經工作了 \" + str(end - start) + \" 小時!\")`",
+    "`print(\"你已經工作了 \" + int(end - start) + \" 小時!\")`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "input 得到字串，要先 `int()` 才能相減；相減的結果是整數，要再 `str()` 才能跟字串用 + 串接。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-2",
+   "code": "MTA-13-1",
+   "sort_order": 431,
+   "qtype": "single",
+   "stem": "`alph = \"abcdefghijklmnopqrstuvwxyz\"`，`alph[3:15]` 的結果是？",
+   "code_snippet": "alph = \"abcdefghijklmnopqrstuvwxyz\"\nprint(alph[3:15])",
+   "options": [
+    "```zwtqnkheb```",
+    "```pmjg```",
+    "```defghijklmno```",
+    "```ponmlkjihgfe```",
+    "```defghijklmnop```",
+    "```dgjm```",
+    "```olif```",
+    "空字串（什麼都沒有）"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "從索引 3（d）取到索引 14（o），不含 15。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-2",
+   "code": "MTA-13-2",
+   "sort_order": 432,
+   "qtype": "single",
+   "stem": "`alph = \"abcdefghijklmnopqrstuvwxyz\"`，`alph[3:15:3]` 的結果是？",
+   "code_snippet": "alph = \"abcdefghijklmnopqrstuvwxyz\"\nprint(alph[3:15:3])",
+   "options": [
+    "```zwtqnkheb```",
+    "```pmjg```",
+    "```defghijklmno```",
+    "```ponmlkjihgfe```",
+    "```defghijklmnop```",
+    "```dgjm```",
+    "```olif```",
+    "空字串（什麼都沒有）"
+   ],
+   "answer": [
+    5
+   ],
+   "explanation": "從 d 開始每隔 3 個取一個：d、g、j、m。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-2",
+   "code": "MTA-13-3",
+   "sort_order": 433,
+   "qtype": "single",
+   "stem": "`alph = \"abcdefghijklmnopqrstuvwxyz\"`，`alph[15:3:-3]` 的結果是？",
+   "code_snippet": "alph = \"abcdefghijklmnopqrstuvwxyz\"\nprint(alph[15:3:-3])",
+   "options": [
+    "```zwtqnkheb```",
+    "```pmjg```",
+    "```defghijklmno```",
+    "```ponmlkjihgfe```",
+    "```defghijklmnop```",
+    "```dgjm```",
+    "```olif```",
+    "空字串（什麼都沒有）"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "從索引 15（p）往回每次 -3：p、m、j、g，不含索引 3。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-2",
+   "code": "MTA-13-4",
+   "sort_order": 434,
+   "qtype": "single",
+   "stem": "`alph = \"abcdefghijklmnopqrstuvwxyz\"`，`alph[::-3]` 的結果是？",
+   "code_snippet": "alph = \"abcdefghijklmnopqrstuvwxyz\"\nprint(alph[::-3])",
+   "options": [
+    "```zwtqnkheb```",
+    "```pmjg```",
+    "```defghijklmno```",
+    "```ponmlkjihgfe```",
+    "```defghijklmnop```",
+    "```dgjm```",
+    "```olif```",
+    "空字串（什麼都沒有）"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "從最後一個 z 往前每隔 3 個：z、w、t、q、n、k、h、e、b。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-2",
+   "code": "MTA-13-5",
+   "sort_order": 435,
+   "qtype": "single",
+   "stem": "`alph = \"abcdefghijklmnopqrstuvwxyz\"`，`alph[3:15:-1]` 的結果是？",
+   "code_snippet": "alph = \"abcdefghijklmnopqrstuvwxyz\"\nprint(alph[3:15:-1])",
+   "options": [
+    "```zwtqnkheb```",
+    "```pmjg```",
+    "```defghijklmno```",
+    "```ponmlkjihgfe```",
+    "```defghijklmnop```",
+    "```dgjm```",
+    "```olif```",
+    "空字串（什麼都沒有）"
+   ],
+   "answer": [
+    7
+   ],
+   "explanation": "步長是負數時要由大往小取，但起點 3 比終點 15 小，所以取不到任何字元，得到空字串。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-2",
+   "code": "MTA-14",
+   "sort_order": 440,
+   "qtype": "multi",
+   "stem": "classroom 清單有 60 位同學，最後 3 位是幹部。要取出除了幹部以外的所有同學，可以用哪兩個寫法？（選兩項）",
+   "code_snippet": null,
+   "options": [
+    "`classroom[0:-2]`",
+    "`classroom[0:-3]`",
+    "`classroom[1:-3]`",
+    "`classroom[:-3]`"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "explanation": "終止值 -3 代表到倒數第 3 個之前（不含）；起點 0 和省略起點效果相同。`[1:-3]` 會漏掉第 1 位同學。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-2",
+   "code": "MTA-15",
+   "sort_order": 450,
+   "qtype": "single",
+   "stem": "month 清單存了 12 個月份。要從第二個月份開始、每隔一個取一個，應使用哪個程式碼？",
+   "code_snippet": null,
+   "options": [
+    "`month[2:2]`",
+    "`month[::2]`",
+    "`month[1::2]`",
+    "`month[1:2]`"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "第二個月份的索引是 1，步長 2 代表每隔一個取一個。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-3",
+   "code": "MTA-16",
+   "sort_order": 460,
+   "qtype": "single",
+   "stem": "公式：b 等於 a 加上 5 之後再平方。第 02 行應如何完成？",
+   "code_snippet": "01 a = eval(input(\"輸入一個數字: \"))\n02 b =",
+   "options": [
+    "`b = (a + 5)**2`",
+    "`b = a + 5 **2`",
+    "`b = a + 5 * 2`",
+    "`b = a + (5 **2)`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "次方的優先順序比加法高，要先加再平方必須加括號。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-4",
+   "code": "MTA-17",
+   "sort_order": 470,
+   "qtype": "single",
+   "stem": "小朋友或老年人報名可享 10% 折扣（kid、senior 為布林值），其他人沒有折扣。第 03 行應加入什麼？",
+   "code_snippet": "01 def get_discount(kid, senior):\n02     discount = 0.1\n03     ________\n04         discount = 0\n05     return discount",
+   "options": [
+    "`if not (kid or senior):`",
+    "`if (not kid) or senior:`",
+    "`if not (kid and senior):`",
+    "`if (not kid) and senior:`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "「既不是小朋友也不是老年人」才把折扣改成 0，也就是 `not (kid or senior)`。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-4",
+   "code": "MTA-18",
+   "sort_order": 480,
+   "qtype": "multi",
+   "stem": "下列哪兩個運算式的值是 True？（選兩項）",
+   "code_snippet": null,
+   "options": [
+    "`0 or 5`",
+    "`bool(0)`",
+    "`None is None`",
+    "`-5 < 0 < 5`"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "explanation": "`0 or 5` 的結果是 5（不是 True）；`bool(0)` 是 False；`None is None` 是 True；連鎖比較 `-5 < 0 < 5` 成立。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-3",
+   "code": "MTA-19",
+   "sort_order": 490,
+   "qtype": "single",
+   "stem": "下列運算式的結果是？",
+   "code_snippet": "print(3 * (1 + 2) ** 2 - 2 ** 2 * 3)",
+   "options": [
+    "```3```",
+    "```13```",
+    "```15```",
+    "```69```"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "先算括號 (1+2)=3，再算次方 3**2=9、2**2=4，接著乘法 3*9=27、4*3=12，最後 27-12=15。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-4",
+   "code": "MTA-20-1",
+   "sort_order": 501,
+   "qtype": "single",
+   "stem": "執行下列程式碼，第一次 print 會顯示什麼？",
+   "code_snippet": "a = 'Test1'\nprint(a)\nb = 'Test2'\na += b\nprint(a)\nprint(b)",
+   "options": [
+    "Test1",
+    "Test1Test2",
+    "Test2"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "第一次印出時 a 還是 'Test1'。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-4",
+   "code": "MTA-20-2",
+   "sort_order": 502,
+   "qtype": "single",
+   "stem": "執行下列程式碼，第二次 print 會顯示什麼？",
+   "code_snippet": "a = 'Test1'\nprint(a)\nb = 'Test2'\na += b\nprint(a)\nprint(b)",
+   "options": [
+    "Test1",
+    "Test1Test2",
+    "Test2"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "`a += b` 把 'Test2' 接在 a 後面，a 變成 'Test1Test2'。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-4",
+   "code": "MTA-20-3",
+   "sort_order": 503,
+   "qtype": "single",
+   "stem": "執行下列程式碼，第三次 print 會顯示什麼？",
+   "code_snippet": "a = 'Test1'\nprint(a)\nb = 'Test2'\na += b\nprint(a)\nprint(b)",
+   "options": [
+    "Test1",
+    "Test1Test2",
+    "Test2"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "b 沒有被改變，仍是 'Test2'。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-3",
+   "code": "MTA-21-1",
+   "sort_order": 511,
+   "qtype": "single",
+   "stem": "運算式 `(a + b) * c - d` 中，哪個部分第一個計算？",
+   "code_snippet": "01 def test(a, b, c, d):\n02     value = (a + b) * c - d\n03     return value",
+   "options": [
+    "a+b",
+    "b*c",
+    "c-d"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "括號優先。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-3",
+   "code": "MTA-21-2",
+   "sort_order": 512,
+   "qtype": "single",
+   "stem": "運算式 `(a + b) * c - d` 中，第二個計算的是哪個運算子？",
+   "code_snippet": "01 def test(a, b, c, d):\n02     value = (a + b) * c - d\n03     return value",
+   "options": [
+    "加 (+)",
+    "減 (-)",
+    "乘 (*)"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "括號算完後，乘法優先於減法。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-3",
+   "code": "MTA-21-3",
+   "sort_order": 513,
+   "qtype": "single",
+   "stem": "哪個運算式等於 `(a + b) * c - d`？",
+   "code_snippet": "01 def test(a, b, c, d):\n02     value = (a + b) * c - d\n03     return value",
+   "options": [
+    "`(a+b) * (c-d)`",
+    "`(a + (b*c)) - d`",
+    "`((a + b) * c) - d`"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "先 (a+b)，再乘 c，最後減 d。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-3",
+   "code": "MTA-22",
+   "sort_order": 520,
+   "qtype": "single",
+   "stem": "下列六類運算，由先到後的正確計算順序是？",
+   "code_snippet": null,
+   "options": [
+    "加減 → 乘除 → 正負號與 not → 括弧 → 指數 → and",
+    "括弧 → 指數 → 正負號與 not → 乘除 → 加減 → and",
+    "指數 → 乘除 → 正負號與 not → 括弧 → and → 加減",
+    "乘除 → 括弧 → 正負號與 not → 指數 → and → 加減"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "括弧最先，接著指數、正負號，再乘除、加減，邏輯運算子 and 最後。（補充：在 Python 中 not 的優先順序其實比比較運算子低，本題依原題的分類作答。）",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-23-1",
+   "sort_order": 531,
+   "qtype": "single",
+   "stem": "出版社要計算文字清單中含有特定字母的數量。空格 (1) 應填入？",
+   "code_snippet": "def count_letter(letter, letter_list):\n    count = 0\n    for ___(1)___\n        if ___(2)___\n            count += 1\n    return count\n\nletter_list = []  # 由檔案中取得，程式碼中並未顯示\nletter = input(\"你想要計算哪個字母的數量?\")\nletter_count = count_letter(letter, letter_list)\nprint(\"一共有: \", letter_count, \" 個字母 \" + letter)",
+   "options": [
+    "`letter_list in word:`",
+    "`word in letter_list:`",
+    "`word == letter_list:`",
+    "`word is letter_list:`"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "for 迴圈的寫法是 `for 變數 in 序列:`，逐一取出清單中的每個 word。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-23-2",
+   "sort_order": 532,
+   "qtype": "single",
+   "stem": "出版社要計算文字清單中含有特定字母的數量。空格 (2) 應填入？",
+   "code_snippet": "def count_letter(letter, letter_list):\n    count = 0\n    for ___(1)___\n        if ___(2)___\n            count += 1\n    return count\n\nletter_list = []  # 由檔案中取得，程式碼中並未顯示\nletter = input(\"你想要計算哪個字母的數量?\")\nletter_count = count_letter(letter, letter_list)\nprint(\"一共有: \", letter_count, \" 個字母 \" + letter)",
+   "options": [
+    "`word is letter:`",
+    "`letter is word:`",
+    "`word in letter:`",
+    "`letter in word:`"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "要檢查「字母是否出現在這個字裡」，用成員運算子 `letter in word`。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-24-1",
+   "sort_order": 541,
+   "qtype": "single",
+   "stem": "租車費每天 100 元；晚上 11 點後才還車要多收一天；星期天租打 9 折、星期四租打 8 折。空格 (1) 應填入？",
+   "code_snippet": "# 車輛出租計算機\nontime = input(\"車子是在晚上11點前返還的嗎? y 或 n\").lower()\ndays_rented = int(input(\"車子出租了幾天?\"))\nday_rented = input(\"車子是在星期幾出租?\").capitalize()\ncost_per_day = 100\nif ontime ___(1)___\n    days_rented += 1\nif day_rented ___(2)___\n    total = (days_rented * cost_per_day) * 0.9\nelif day_rented ___(3)___\n    total = (days_rented * cost_per_day) * 0.8\nelse:\n    total = days_rented * cost_per_day\nprint(\"車輛的租借費用為 : $\", total)",
+   "options": [
+    "`!=\"n\":`",
+    "`==\"n\":`",
+    "`==\"y\":`"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "問題是「是否在 11 點前返還」，回答 n（沒有準時）才要多收一天。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-24-2",
+   "sort_order": 542,
+   "qtype": "single",
+   "stem": "租車費每天 100 元；晚上 11 點後才還車要多收一天；星期天租打 9 折、星期四租打 8 折。空格 (2) 應填入？",
+   "code_snippet": "# 車輛出租計算機\nontime = input(\"車子是在晚上11點前返還的嗎? y 或 n\").lower()\ndays_rented = int(input(\"車子出租了幾天?\"))\nday_rented = input(\"車子是在星期幾出租?\").capitalize()\ncost_per_day = 100\nif ontime ___(1)___\n    days_rented += 1\nif day_rented ___(2)___\n    total = (days_rented * cost_per_day) * 0.9\nelif day_rented ___(3)___\n    total = (days_rented * cost_per_day) * 0.8\nelse:\n    total = days_rented * cost_per_day\nprint(\"車輛的租借費用為 : $\", total)",
+   "options": [
+    "`==\"Sunday\":`",
+    "`>=\"Sunday\":`",
+    "`is \"Sunday\":`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "比較字串內容要用 `==`；`is` 比較的是是否為同一個物件。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-24-3",
+   "sort_order": 543,
+   "qtype": "single",
+   "stem": "租車費每天 100 元；晚上 11 點後才還車要多收一天；星期天租打 9 折、星期四租打 8 折。空格 (3) 應填入？",
+   "code_snippet": "# 車輛出租計算機\nontime = input(\"車子是在晚上11點前返還的嗎? y 或 n\").lower()\ndays_rented = int(input(\"車子出租了幾天?\"))\nday_rented = input(\"車子是在星期幾出租?\").capitalize()\ncost_per_day = 100\nif ontime ___(1)___\n    days_rented += 1\nif day_rented ___(2)___\n    total = (days_rented * cost_per_day) * 0.9\nelif day_rented ___(3)___\n    total = (days_rented * cost_per_day) * 0.8\nelse:\n    total = days_rented * cost_per_day\nprint(\"車輛的租借費用為 : $\", total)",
+   "options": [
+    "`==\"Thursday\":`",
+    "`<=\"Thursday\"`",
+    "`is \"Thursday\":`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "同樣用 `==` 比較字串，而且結尾要有冒號。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-25-1",
+   "sort_order": 551,
+   "qtype": "single",
+   "stem": "安全的除法函式要先檢查參數。空格 (1) 應填入？",
+   "code_snippet": "def safe_divide(numerator, denominator):\n    ___(1)___\n        print(\"你少填了被除數或除數\")\n    ___(2)___\n        print(\"除數為零會產生錯誤\")\n    else:\n        return numerator / denominator",
+   "options": [
+    "`if numerator is None or denominator is None:`",
+    "`if numerator is None and denominator is None:`",
+    "`if numerator = None or denominator = None:`",
+    "`if numerator = None and denominator = None:`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "任何一個沒填就要提示，用 or；判斷 None 用 `is`，`=` 是指定不能放在 if 裡。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-25-2",
+   "sort_order": 552,
+   "qtype": "single",
+   "stem": "安全的除法函式要先檢查參數。空格 (2) 應填入？",
+   "code_snippet": "def safe_divide(numerator, denominator):\n    ___(1)___\n        print(\"你少填了被除數或除數\")\n    ___(2)___\n        print(\"除數為零會產生錯誤\")\n    else:\n        return numerator / denominator",
+   "options": [
+    "`elif denominator == 0:`",
+    "`elif denominator = 0:`",
+    "`elif denominator != 0:`",
+    "`elif denominator in 0:`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "除數等於 0 時要提示錯誤，比較用 `==`。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-4",
+   "code": "MTA-26-1",
+   "sort_order": 561,
+   "qtype": "single",
+   "stem": "`a = 11`、`b = 5`，`print(a / b)` 的結果是？",
+   "code_snippet": "a = 11\nb = 5\nprint(a / b)",
+   "options": [
+    "```2.2```",
+    "```2```",
+    "```1```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "`/` 是真除法：11 / 5 = 2.2。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-4",
+   "code": "MTA-26-2",
+   "sort_order": 562,
+   "qtype": "single",
+   "stem": "`a = 11`、`b = 5`，`print(a // b)` 的結果是？",
+   "code_snippet": "a = 11\nb = 5\nprint(a // b)",
+   "options": [
+    "```2.2```",
+    "```2```",
+    "```1```"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "`//` 取整數商：11 // 5 = 2。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-4",
+   "code": "MTA-26-3",
+   "sort_order": 563,
+   "qtype": "single",
+   "stem": "`a = 11`、`b = 5`，`print(a % b)` 的結果是？",
+   "code_snippet": "a = 11\nb = 5\nprint(a % b)",
+   "options": [
+    "```2.2```",
+    "```2```",
+    "```1```"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "`%` 取餘數：11 % 5 = 1。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-27",
+   "sort_order": 570,
+   "qtype": "single",
+   "stem": "老闆要求你對下列程式碼除錯，執行後會印出什麼？",
+   "code_snippet": "x = 0\nwhile x < 4:\n    if x % 4 == 0:\n        print(\"party\")\n    elif x - 2 < 0:\n        print(\"cake\")\n    elif x / 3 == 0:\n        print(\"greeting\")\n    else:\n        print(\"birthday\")\n    x = x + 1",
+   "options": [
+    "```party\ngreeting\nbirthday\ncake```",
+    "```party\ncake\nbirthday\nbirthday```",
+    "```birthday\nparty\ngreeting\ncake```",
+    "```birthday\ngreeting\nparty\ncake```"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "x=0：0%4==0 印 party；x=1：1-2<0 印 cake；x=2、3：前兩個條件都不成立，2/3、3/3 也不等於 0，印 birthday。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-4",
+   "code": "MTA-28",
+   "sort_order": 580,
+   "qtype": "single",
+   "stem": "下列程式碼會印出什麼？",
+   "code_snippet": "aList = [0, 1, 2, 3, 4]\nprint(4 in aList)",
+   "options": [
+    "```4```",
+    "```5```",
+    "```True```",
+    "```False```"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "`in` 檢查元素是否在串列中，回傳布林值；4 在串列裡，所以是 True。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-4",
+   "code": "MTA-29-1",
+   "sort_order": 591,
+   "qtype": "single",
+   "stem": "執行下列程式碼，第一次 print 會顯示什麼？",
+   "code_snippet": "aList = [\"a\", \"b\", \"c\", \"d\", \"e\"]\nbList = [1, 2, 3, 4, 5]\nprint(aList is bList)\nprint(aList == bList)\naList = bList\nprint(aList is bList)\nprint(aList == bList)",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "兩個不同的串列物件，`is` 為 False。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-4",
+   "code": "MTA-29-2",
+   "sort_order": 592,
+   "qtype": "single",
+   "stem": "執行下列程式碼，第二次 print 會顯示什麼？",
+   "code_snippet": "aList = [\"a\", \"b\", \"c\", \"d\", \"e\"]\nbList = [1, 2, 3, 4, 5]\nprint(aList is bList)\nprint(aList == bList)\naList = bList\nprint(aList is bList)\nprint(aList == bList)",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "內容不同，`==` 為 False。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-4",
+   "code": "MTA-29-3",
+   "sort_order": 593,
+   "qtype": "single",
+   "stem": "執行下列程式碼，第三次 print 會顯示什麼？",
+   "code_snippet": "aList = [\"a\", \"b\", \"c\", \"d\", \"e\"]\nbList = [1, 2, 3, 4, 5]\nprint(aList is bList)\nprint(aList == bList)\naList = bList\nprint(aList is bList)\nprint(aList == bList)",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "`aList = bList` 讓兩個名字指向同一個物件，`is` 為 True。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-4",
+   "code": "MTA-29-4",
+   "sort_order": 594,
+   "qtype": "single",
+   "stem": "執行下列程式碼，第四次 print 會顯示什麼？",
+   "code_snippet": "aList = [\"a\", \"b\", \"c\", \"d\", \"e\"]\nbList = [1, 2, 3, 4, 5]\nprint(aList is bList)\nprint(aList == bList)\naList = bList\nprint(aList is bList)\nprint(aList == bList)",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "同一個物件，內容當然相等。",
+   "exam_only": true
+  },
+  {
+   "section_code": "1-4",
+   "code": "MTA-30",
+   "sort_order": 600,
+   "qtype": "multi",
+   "stem": "比較數字的程式如下，哪些敘述正確？（選三項）",
+   "code_snippet": "01 n1 = eval(input(\"請輸入第一個數字: \"))\n02 n2 = eval(input(\"請輸入第二個數字: \"))\n03 if n1 = n2:\n04     print(\"這二個數字是相等的.\")\n05 if n1 <= n2:\n06     print(\"數字1 小於 數字2.\")\n07 if n1 > n2:\n08     print(\"數字1 大於 數字2.\")\n09 if n2 <> n1:\n10     print(\"這二個數字是不相同的.\")",
+   "options": [
+    "第 03 行的語法是不正確的比較",
+    "第 06 行只有 n1 小於 n2 時才會印出",
+    "第 08 行只有 n1 大於 n2 時才會印出",
+    "第 09 行的語法是不正確的比較"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "explanation": "第 03 行比較要用 `==`；第 05 行是 `<=`，相等時第 06 行也會印出；第 09 行 `<>` 在 Python 3 已不存在，要用 `!=`。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-31-1",
+   "sort_order": 611,
+   "qtype": "single",
+   "stem": "依分數顯示等級（輸入 90 是甲等、89 是乙等）。空格 (1) 應填入？",
+   "code_snippet": "# 成績等級轉換器（90 以上甲等、80 以上乙等、70 以上丙等、60 以上丁等，其餘不及格）\ngrade = int(input(\"請輸入數字等級\"))\n___(1)___\n    letter_grade = '甲等'\n___(2)___\n    letter_grade = '乙等'\n___(3)___\n    letter_grade = '丙等'\n___(4)___\n    letter_grade = '丁等'\nelse:\n    letter_grade = '不及格'\nprint(\"你的成績為 :\", letter_grade)",
+   "options": [
+    "`if grade <= 90:`",
+    "`if grade >= 90:`",
+    "`elif grade > 90:`",
+    "`elif grade >= 90:`"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "第一個條件要用 if，90 分也算甲等所以用 `>=`。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-31-2",
+   "sort_order": 612,
+   "qtype": "single",
+   "stem": "依分數顯示等級（輸入 90 是甲等、89 是乙等）。空格 (2) 應填入？",
+   "code_snippet": "# 成績等級轉換器（90 以上甲等、80 以上乙等、70 以上丙等、60 以上丁等，其餘不及格）\ngrade = int(input(\"請輸入數字等級\"))\n___(1)___\n    letter_grade = '甲等'\n___(2)___\n    letter_grade = '乙等'\n___(3)___\n    letter_grade = '丙等'\n___(4)___\n    letter_grade = '丁等'\nelse:\n    letter_grade = '不及格'\nprint(\"你的成績為 :\", letter_grade)",
+   "options": [
+    "`if grade > 80:`",
+    "`if grade >= 80:`",
+    "`elif grade > 80:`",
+    "`elif grade >= 80:`"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "接續前面的條件要用 elif（用 if 會重新判斷、覆蓋結果），80 分本身也要包含，所以用 `>=`。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-31-3",
+   "sort_order": 613,
+   "qtype": "single",
+   "stem": "依分數顯示等級（輸入 90 是甲等、89 是乙等）。空格 (3) 應填入？",
+   "code_snippet": "# 成績等級轉換器（90 以上甲等、80 以上乙等、70 以上丙等、60 以上丁等，其餘不及格）\ngrade = int(input(\"請輸入數字等級\"))\n___(1)___\n    letter_grade = '甲等'\n___(2)___\n    letter_grade = '乙等'\n___(3)___\n    letter_grade = '丙等'\n___(4)___\n    letter_grade = '丁等'\nelse:\n    letter_grade = '不及格'\nprint(\"你的成績為 :\", letter_grade)",
+   "options": [
+    "`if grade > 70:`",
+    "`if grade >= 70:`",
+    "`elif grade > 70:`",
+    "`elif grade >= 70:`"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "接續前面的條件要用 elif（用 if 會重新判斷、覆蓋結果），70 分本身也要包含，所以用 `>=`。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-31-4",
+   "sort_order": 614,
+   "qtype": "single",
+   "stem": "依分數顯示等級（輸入 90 是甲等、89 是乙等）。空格 (4) 應填入？",
+   "code_snippet": "# 成績等級轉換器（90 以上甲等、80 以上乙等、70 以上丙等、60 以上丁等，其餘不及格）\ngrade = int(input(\"請輸入數字等級\"))\n___(1)___\n    letter_grade = '甲等'\n___(2)___\n    letter_grade = '乙等'\n___(3)___\n    letter_grade = '丙等'\n___(4)___\n    letter_grade = '丁等'\nelse:\n    letter_grade = '不及格'\nprint(\"你的成績為 :\", letter_grade)",
+   "options": [
+    "`if grade > 60:`",
+    "`if grade >= 60:`",
+    "`elif grade > 60:`",
+    "`elif grade >= 60:`"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "接續前面的條件要用 elif（用 if 會重新判斷、覆蓋結果），60 分本身也要包含，所以用 `>=`。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-32-1",
+   "sort_order": 621,
+   "qtype": "single",
+   "stem": "電影分級：18 歲以上限制級、13～17 歲輔導級、12 歲以下普通級、年齡未知顯示未知。空格 (1) 應填入？",
+   "code_snippet": "def get_rating(age):\n    rating = \"\"\n    if ___(1)___\n    elif ___(2)___\n    elif ___(3)___\n    else ___(4)___\n    return rating",
+   "options": [
+    "`age < 13: rating = \"普通級\"`",
+    "`age < 18: rating = \"輔導級\"`",
+    "`: rating = \"限制級\"`",
+    "`age == None: rating = \"未知\"`"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "要先判斷年齡未知（None），否則拿 None 和數字比大小會出錯。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-32-2",
+   "sort_order": 622,
+   "qtype": "single",
+   "stem": "電影分級：18 歲以上限制級、13～17 歲輔導級、12 歲以下普通級、年齡未知顯示未知。空格 (2) 應填入？",
+   "code_snippet": "def get_rating(age):\n    rating = \"\"\n    if ___(1)___\n    elif ___(2)___\n    elif ___(3)___\n    else ___(4)___\n    return rating",
+   "options": [
+    "`age < 13: rating = \"普通級\"`",
+    "`age < 18: rating = \"輔導級\"`",
+    "`: rating = \"限制級\"`",
+    "`age == None: rating = \"未知\"`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "接著由小到大判斷，先判斷 13 歲以下。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-32-3",
+   "sort_order": 623,
+   "qtype": "single",
+   "stem": "電影分級：18 歲以上限制級、13～17 歲輔導級、12 歲以下普通級、年齡未知顯示未知。空格 (3) 應填入？",
+   "code_snippet": "def get_rating(age):\n    rating = \"\"\n    if ___(1)___\n    elif ___(2)___\n    elif ___(3)___\n    else ___(4)___\n    return rating",
+   "options": [
+    "`age < 13: rating = \"普通級\"`",
+    "`age < 18: rating = \"輔導級\"`",
+    "`: rating = \"限制級\"`",
+    "`age == None: rating = \"未知\"`"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "已排除 13 歲以下，剩下小於 18 的就是輔導級。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-32-4",
+   "sort_order": 624,
+   "qtype": "single",
+   "stem": "電影分級：18 歲以上限制級、13～17 歲輔導級、12 歲以下普通級、年齡未知顯示未知。空格 (4) 應填入？",
+   "code_snippet": "def get_rating(age):\n    rating = \"\"\n    if ___(1)___\n    elif ___(2)___\n    elif ___(3)___\n    else ___(4)___\n    return rating",
+   "options": [
+    "`age < 13: rating = \"普通級\"`",
+    "`age < 18: rating = \"輔導級\"`",
+    "`: rating = \"限制級\"`",
+    "`age == None: rating = \"未知\"`"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "其餘（18 歲以上）放在 else，else 後面直接接冒號。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-33-1",
+   "sort_order": 631,
+   "qtype": "single",
+   "stem": "判斷負數、正數、零的函式（巢狀 if）。空格 (1) 應填入？",
+   "code_snippet": "def reResult(a):\n    ___(1)___\n        answer = \"值是負數\"\n    ___(2)___\n        ___(3)___\n            answer = \"值是正數\"\n        ___(4)___\n            answer = \"值是零\"\n    return answer",
+   "options": [
+    "`if a < 0:`",
+    "`if a > 0:`",
+    "`else:`",
+    "`elif:`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "先判斷是否為負數。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-33-2",
+   "sort_order": 632,
+   "qtype": "single",
+   "stem": "判斷負數、正數、零的函式（巢狀 if）。空格 (2) 應填入？",
+   "code_snippet": "def reResult(a):\n    ___(1)___\n        answer = \"值是負數\"\n    ___(2)___\n        ___(3)___\n            answer = \"值是正數\"\n        ___(4)___\n            answer = \"值是零\"\n    return answer",
+   "options": [
+    "`if a < 0:`",
+    "`if a > 0:`",
+    "`else:`",
+    "`elif:`"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "不是負數的情況放在外層 else。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-33-3",
+   "sort_order": 633,
+   "qtype": "single",
+   "stem": "判斷負數、正數、零的函式（巢狀 if）。空格 (3) 應填入？",
+   "code_snippet": "def reResult(a):\n    ___(1)___\n        answer = \"值是負數\"\n    ___(2)___\n        ___(3)___\n            answer = \"值是正數\"\n        ___(4)___\n            answer = \"值是零\"\n    return answer",
+   "options": [
+    "`if a < 0:`",
+    "`if a > 0:`",
+    "`else:`",
+    "`elif:`"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "在 else 裡再判斷是否大於 0（巢狀判斷）。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-33-4",
+   "sort_order": 634,
+   "qtype": "single",
+   "stem": "判斷負數、正數、零的函式（巢狀 if）。空格 (4) 應填入？",
+   "code_snippet": "def reResult(a):\n    ___(1)___\n        answer = \"值是負數\"\n    ___(2)___\n        ___(3)___\n            answer = \"值是正數\"\n        ___(4)___\n            answer = \"值是零\"\n    return answer",
+   "options": [
+    "`if a < 0:`",
+    "`if a > 0:`",
+    "`else:`",
+    "`elif:`"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "其餘就是 0；`elif` 後面一定要有條件，不能單獨寫。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-34-1",
+   "sort_order": 641,
+   "qtype": "single",
+   "stem": "電影票：5 歲以下免費；5 歲以上學生 60 元；5～17 歲非學生 120 元；17 歲以上非學生 180 元。空格 (1) 應填入？",
+   "code_snippet": "def ticket_fee(age, school):\n    fee = 0\n    ___(1)___\n        fee = 60\n    ___(2)___\n        ___(3)___\n            fee = 120\n        else:\n            fee = 180\n    return fee",
+   "options": [
+    "`if age >= 5 and school == True:`",
+    "`if age >= 5 and school == False:`",
+    "`if age <= 17:`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "先處理 5 歲以上的學生。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-34-2",
+   "sort_order": 642,
+   "qtype": "single",
+   "stem": "電影票：5 歲以下免費；5 歲以上學生 60 元；5～17 歲非學生 120 元；17 歲以上非學生 180 元。空格 (2) 應填入？",
+   "code_snippet": "def ticket_fee(age, school):\n    fee = 0\n    ___(1)___\n        fee = 60\n    ___(2)___\n        ___(3)___\n            fee = 120\n        else:\n            fee = 180\n    return fee",
+   "options": [
+    "`if age >= 5 and school == True:`",
+    "`if age >= 5 and school == False:`",
+    "`if age <= 17:`"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "再處理 5 歲以上的非學生（5 歲以下都不符合，fee 維持 0）。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-34-3",
+   "sort_order": 643,
+   "qtype": "single",
+   "stem": "電影票：5 歲以下免費；5 歲以上學生 60 元；5～17 歲非學生 120 元；17 歲以上非學生 180 元。空格 (3) 應填入？",
+   "code_snippet": "def ticket_fee(age, school):\n    fee = 0\n    ___(1)___\n        fee = 60\n    ___(2)___\n        ___(3)___\n            fee = 120\n        else:\n            fee = 180\n    return fee",
+   "options": [
+    "`if age >= 5 and school == True:`",
+    "`if age >= 5 and school == False:`",
+    "`if age <= 17:`"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "非學生中 17 歲以下是 120 元，其餘 180 元。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-35-1",
+   "sort_order": 651,
+   "qtype": "single",
+   "stem": "判斷正整數是 1 位數、2 位數或 2 位數以上。空格 (1) 應填入？",
+   "code_snippet": "num = int(input(\"請輸入一個正整數:\"))\ndigits = \"0\"\nif num > 0:\n    ___(1)___\n        digits = \"1\"\n    ___(2)___\n        digits = \"2\"\n    ___(3)___\n        digits = \">2\"\n    print(digits + \" 位數.\")\nelse:\n    print(\"輸入值並不是正整數\")",
+   "options": [
+    "`if num < 10:`",
+    "`if num < 10`",
+    "`if num > -10 and num < 10:`",
+    "`if num > -100 and num < 100:`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "已經確定 num > 0，只要判斷小於 10；if 後面要有冒號。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-35-2",
+   "sort_order": 652,
+   "qtype": "single",
+   "stem": "判斷正整數是 1 位數、2 位數或 2 位數以上。空格 (2) 應填入？",
+   "code_snippet": "num = int(input(\"請輸入一個正整數:\"))\ndigits = \"0\"\nif num > 0:\n    ___(1)___\n        digits = \"1\"\n    ___(2)___\n        digits = \"2\"\n    ___(3)___\n        digits = \">2\"\n    print(digits + \" 位數.\")\nelse:\n    print(\"輸入值並不是正整數\")",
+   "options": [
+    "`if num < 100:`",
+    "`if num < 100`",
+    "`elif num < 100:`",
+    "`elif num > -100 and num < 100:`"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "接續前一個條件用 elif；用 if 的話 5 也會被改成 2 位數。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-35-3",
+   "sort_order": 653,
+   "qtype": "single",
+   "stem": "判斷正整數是 1 位數、2 位數或 2 位數以上。空格 (3) 應填入？",
+   "code_snippet": "num = int(input(\"請輸入一個正整數:\"))\ndigits = \"0\"\nif num > 0:\n    ___(1)___\n        digits = \"1\"\n    ___(2)___\n        digits = \"2\"\n    ___(3)___\n        digits = \">2\"\n    print(digits + \" 位數.\")\nelse:\n    print(\"輸入值並不是正整數\")",
+   "options": [
+    "`elif num > 100`",
+    "`if:`",
+    "`else:`",
+    "`elif:`"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "其餘情況用 else（`elif num > 100` 會漏掉剛好 100，也沒有冒號）。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-36-1",
+   "sort_order": 661,
+   "qtype": "single",
+   "stem": "猜 1～100 的數字，最多猜三次，猜對就停止。第 05 行應使用哪個程式碼？",
+   "code_snippet": "01 from random import randint\n02 target = randint(1, 100)\n03 chance = 1\n04 print(\"猜一個從1到100的整數. 你將有3機會.\")\n05 ________\n06     guess = int(input(\"請輸入一個整數:\"))\n07     if guess > target:\n08         print(\"數字太大了，猜低一點\")\n09     elif guess < target:\n10         print(\"數字太小了，猜高一點\")\n11     else:\n12         print(\"猜對了!\")\n13         ________\n14     ________",
+   "options": [
+    "`while chance <= 3:`",
+    "`while chance < 3:`",
+    "`break`",
+    "`pass`",
+    "`chance += 1`",
+    "`while chance < 3`",
+    "`chance = 2`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "chance 從 1 開始，要能猜 1、2、3 次，條件是 `chance <= 3`。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-36-2",
+   "sort_order": 662,
+   "qtype": "single",
+   "stem": "猜 1～100 的數字，最多猜三次，猜對就停止。第 13 行應使用哪個程式碼？",
+   "code_snippet": "01 from random import randint\n02 target = randint(1, 100)\n03 chance = 1\n04 print(\"猜一個從1到100的整數. 你將有3機會.\")\n05 ________\n06     guess = int(input(\"請輸入一個整數:\"))\n07     if guess > target:\n08         print(\"數字太大了，猜低一點\")\n09     elif guess < target:\n10         print(\"數字太小了，猜高一點\")\n11     else:\n12         print(\"猜對了!\")\n13         ________\n14     ________",
+   "options": [
+    "`while chance <= 3:`",
+    "`while chance < 3:`",
+    "`break`",
+    "`pass`",
+    "`chance += 1`",
+    "`while chance < 3`",
+    "`chance = 2`"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "猜對了要離開迴圈，用 break。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-36-3",
+   "sort_order": 663,
+   "qtype": "single",
+   "stem": "猜 1～100 的數字，最多猜三次，猜對就停止。第 14 行應使用哪個程式碼？",
+   "code_snippet": "01 from random import randint\n02 target = randint(1, 100)\n03 chance = 1\n04 print(\"猜一個從1到100的整數. 你將有3機會.\")\n05 ________\n06     guess = int(input(\"請輸入一個整數:\"))\n07     if guess > target:\n08         print(\"數字太大了，猜低一點\")\n09     elif guess < target:\n10         print(\"數字太小了，猜高一點\")\n11     else:\n12         print(\"猜對了!\")\n13         ________\n14     ________",
+   "options": [
+    "`while chance <= 3:`",
+    "`while chance < 3:`",
+    "`break`",
+    "`pass`",
+    "`chance += 1`",
+    "`while chance < 3`",
+    "`chance = 2`"
+   ],
+   "answer": [
+    4
+   ],
+   "explanation": "每猜一次要把次數加 1（這行和 if 同一層縮排）。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-37-1",
+   "sort_order": 671,
+   "qtype": "single",
+   "stem": "要讓下列 print 語法正確執行，空格 (1) 應填入？",
+   "code_snippet": "aList = [1, 2, 3]\nbList = [\"a\", \"b\", \"c\"]\n___(1)___\n    print(\"aList 中的值等於 bList\")\n___(2)___\n    print(\"aList 中的值不等於 bList\")",
+   "options": [
+    "`if aList == bList :`",
+    "`if aList == bList`",
+    "`else :`",
+    "`else`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "if 條件後面一定要有冒號。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-37-2",
+   "sort_order": 672,
+   "qtype": "single",
+   "stem": "要讓下列 print 語法正確執行，空格 (2) 應填入？",
+   "code_snippet": "aList = [1, 2, 3]\nbList = [\"a\", \"b\", \"c\"]\n___(1)___\n    print(\"aList 中的值等於 bList\")\n___(2)___\n    print(\"aList 中的值不等於 bList\")",
+   "options": [
+    "`if aList == bList :`",
+    "`if aList == bList`",
+    "`else :`",
+    "`else`"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "否則的情況用 else，後面同樣要有冒號。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-1",
+   "code": "MTA-38",
+   "sort_order": 680,
+   "qtype": "single",
+   "stem": "要檢查輸入的英文姓名是全部大寫、全部小寫或大小寫混合，應該用哪四段程式碼、依什麼順序排列？",
+   "code_snippet": "A. name = input(\"輸入你的英文姓名: \")\nB. elif name.lower() == name:\n       print(name, \"是全部小寫.\")\nC. else:\n       print(name, \"是大寫.\")\nD. else:\n       print(name, \"是大小寫混合.\")\nE. if name.upper() == name:\n       print(name, \"是全部大寫.\")\nF. else:\n       print(name, \"是小寫.\")",
+   "options": [
+    "A、E、B、D",
+    "A、E、F、C",
+    "A、B、E、D",
+    "E、A、B、C"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "先輸入（A），再判斷全大寫（E）、全小寫（B），其餘是大小寫混合（D）。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-39-1",
+   "sort_order": 691,
+   "qtype": "single",
+   "stem": "幫年薪不到 50 萬的員工加薪。空格 (1) 應填入？",
+   "code_snippet": "# 年薪 50 萬元以上的員工不加薪；其他人：新工資 = 目前工資 × 105% + 10000\n# salary_list 由員工資料庫中取得，程式碼不會顯示\n___(1)___\n    if salary_list[index] >= 500000:\n        ___(2)___\n    salary_list[index] = (salary_list[index] * 1.05) + 10000",
+   "options": [
+    "`for index in range(len(salary_list)+1):`",
+    "`for index in range(len(salary_list)-1):`",
+    "`for index in range(len(salary_list)):`",
+    "`for index in salary_list:`"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "要用索引修改清單，索引範圍是 0 到長度-1，也就是 `range(len(salary_list))`。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-39-2",
+   "sort_order": 692,
+   "qtype": "single",
+   "stem": "幫年薪不到 50 萬的員工加薪。空格 (2) 應填入？",
+   "code_snippet": "# 年薪 50 萬元以上的員工不加薪；其他人：新工資 = 目前工資 × 105% + 10000\n# salary_list 由員工資料庫中取得，程式碼不會顯示\n___(1)___\n    if salary_list[index] >= 500000:\n        ___(2)___\n    salary_list[index] = (salary_list[index] * 1.05) + 10000",
+   "options": [
+    "`exit()`",
+    "`continue`",
+    "`break`",
+    "`end`"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "年薪 50 萬以上的人跳過這一圈、繼續處理下一位，用 continue；break 會讓後面的人都不處理。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-40-1",
+   "sort_order": 701,
+   "qtype": "single",
+   "stem": "顯示 2 到 9 所有乘法組合的九九乘法表。空格 (1) 應填入？",
+   "code_snippet": "# 九九乘法表函式\ndef times_tables():\n    ___(1)___\n        ___(2)___\n            print(col * row, end = \" \")\n        print()\n\n# 呼叫九九乘法表\ntimes_tables()",
+   "options": [
+    "`for col in range(9):`",
+    "`for col in range(2,10):`",
+    "`for col in range(2,9,1):`",
+    "`for col in range(10):`"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "要產生 2～9，`range(2, 10)`（不含 10）。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-40-2",
+   "sort_order": 702,
+   "qtype": "single",
+   "stem": "顯示 2 到 9 所有乘法組合的九九乘法表。空格 (2) 應填入？",
+   "code_snippet": "# 九九乘法表函式\ndef times_tables():\n    ___(1)___\n        ___(2)___\n            print(col * row, end = \" \")\n        print()\n\n# 呼叫九九乘法表\ntimes_tables()",
+   "options": [
+    "`for row in range(9):`",
+    "`for row in range(2,9,1):`",
+    "`for row in range(2,10):`",
+    "`for row in range(10):`"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "內層同樣是 2～9。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-41",
+   "sort_order": 710,
+   "qtype": "single",
+   "stem": "要顯示 2 到 100 的所有質數。程式中 [1]～[4] 的位置依序應放哪些程式碼片段？",
+   "code_snippet": "[1]\n    [2]\n            [3]\n    if is_prime == True:\n        print(n)\n    [4]\n\n程式碼片段：\nA. n = 2\n   is_prime = True\n   while n <= 100:\nB. n = 2\n   while n <= 100:\n       is_prime = True\nC. break\nD. continue\nE. n += 1\nF. for i in range(2, n):\n       if n / i == 0:\n           is_prime = False\nG. for i in range(2, n):\n       if n % i == 0:\n           is_prime = False",
+   "options": [
+    "B、G、C、E",
+    "A、G、C、E",
+    "B、F、C、E",
+    "B、G、D、E"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "每個 n 都要重設 is_prime（所以 is_prime = True 要放在 while 裡面，選 B）；整除判斷用 `%`（G）；找到因數就 break（C）；最後 n += 1（E）。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-42",
+   "sort_order": 720,
+   "qtype": "single",
+   "stem": "search(nums, num) 要在清單中找出比 num 大的整數：找到就印出訊息並停止，找不到也要印出訊息。程式碼片段的正確順序是？",
+   "code_snippet": "A. for i in range(len(nums)):\nB.     if nums[i] > num:\n           print(\"{0}清單中找到比{1}的大值\".format(nums, num))\nC. else:\n       print(\"{0}清單中找不到比{1}的大值\".format(nums, num))\nD.         break\nE. def search(nums, num):",
+   "options": [
+    "E、A、B、D、C",
+    "E、A、B、C、D",
+    "A、E、B、D、C",
+    "E、B、A、D、C"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "先定義函式（E），用迴圈逐一比較（A、B），找到就 break（D）；for 迴圈的 else（C）只有在沒有 break、正常跑完時才執行，剛好代表「找不到」。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-43-1",
+   "sort_order": 731,
+   "qtype": "single",
+   "stem": "驗證產品編號格式 dd-dddd（只能有數字和破折號），正確印 True、錯誤印 False，直接按 Enter 結束。空格 (1) 應填入？",
+   "code_snippet": "___(1)___\nparts = \"\"\n___(2)___\n    ___(3)___\n    product_no = input(\"輸入產品編號 (dd-dddd): \")\n    parts = product_no.split('-')\n    if len(parts) == 2:\n        if len(parts[0]) == 2 and len(parts[1]) == 4:\n            if parts[0].isdigit() and parts[1].isdigit():\n                ___(4)___\n    print(valid)",
+   "options": [
+    "`product_no = \"\"`",
+    "`product_no = \"sentinel\"`"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "先給一個非空字串的「哨兵值」，while 迴圈才會開始執行。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-43-2",
+   "sort_order": 732,
+   "qtype": "single",
+   "stem": "驗證產品編號格式 dd-dddd（只能有數字和破折號），正確印 True、錯誤印 False，直接按 Enter 結束。空格 (2) 應填入？",
+   "code_snippet": "___(1)___\nparts = \"\"\n___(2)___\n    ___(3)___\n    product_no = input(\"輸入產品編號 (dd-dddd): \")\n    parts = product_no.split('-')\n    if len(parts) == 2:\n        if len(parts[0]) == 2 and len(parts[1]) == 4:\n            if parts[0].isdigit() and parts[1].isdigit():\n                ___(4)___\n    print(valid)",
+   "options": [
+    "`while product_no != \"\":`",
+    "`while product_no != \"sentinel\":`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "使用者輸入空字串（直接按 Enter）時才結束迴圈。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-43-3",
+   "sort_order": 733,
+   "qtype": "single",
+   "stem": "驗證產品編號格式 dd-dddd（只能有數字和破折號），正確印 True、錯誤印 False，直接按 Enter 結束。空格 (3) 應填入？",
+   "code_snippet": "___(1)___\nparts = \"\"\n___(2)___\n    ___(3)___\n    product_no = input(\"輸入產品編號 (dd-dddd): \")\n    parts = product_no.split('-')\n    if len(parts) == 2:\n        if len(parts[0]) == 2 and len(parts[1]) == 4:\n            if parts[0].isdigit() and parts[1].isdigit():\n                ___(4)___\n    print(valid)",
+   "options": [
+    "`valid = False`",
+    "`valid = True`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "每一輪先假設格式錯誤，全部檢查都通過才改成 True。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-43-4",
+   "sort_order": 734,
+   "qtype": "single",
+   "stem": "驗證產品編號格式 dd-dddd（只能有數字和破折號），正確印 True、錯誤印 False，直接按 Enter 結束。空格 (4) 應填入？",
+   "code_snippet": "___(1)___\nparts = \"\"\n___(2)___\n    ___(3)___\n    product_no = input(\"輸入產品編號 (dd-dddd): \")\n    parts = product_no.split('-')\n    if len(parts) == 2:\n        if len(parts[0]) == 2 and len(parts[1]) == 4:\n            if parts[0].isdigit() and parts[1].isdigit():\n                ___(4)___\n    print(valid)",
+   "options": [
+    "`valid = False`",
+    "`valid = True`"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "三層檢查都通過，格式正確。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-44-1",
+   "sort_order": 741,
+   "qtype": "single",
+   "stem": "逐一查看數字清單，找到 4 時跳出。空格 (1) 應填入？",
+   "code_snippet": "nList = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\nindex = 0\n___(1)___ (index < 10):\n    print(nList[index])\n    if nList[index] == 4:\n        ___(2)___\n    else:\n        ___(3)___",
+   "options": [
+    "while",
+    "for",
+    "if",
+    "break"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "依條件重複執行用 while。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-44-2",
+   "sort_order": 742,
+   "qtype": "single",
+   "stem": "逐一查看數字清單，找到 4 時跳出。空格 (2) 應填入？",
+   "code_snippet": "nList = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\nindex = 0\n___(1)___ (index < 10):\n    print(nList[index])\n    if nList[index] == 4:\n        ___(2)___\n    else:\n        ___(3)___",
+   "options": [
+    "while",
+    "for",
+    "if",
+    "break"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "找到 4 用 break 跳出迴圈。",
+   "exam_only": true
+  },
+  {
+   "section_code": "2-2",
+   "code": "MTA-44-3",
+   "sort_order": 743,
+   "qtype": "single",
+   "stem": "逐一查看數字清單，找到 4 時跳出。空格 (3) 應填入？",
+   "code_snippet": "nList = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\nindex = 0\n___(1)___ (index < 10):\n    print(nList[index])\n    if nList[index] == 4:\n        ___(2)___\n    else:\n        ___(3)___",
+   "options": [
+    "`continue`",
+    "`break`",
+    "`index += 1`",
+    "`index = 1`"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "沒找到就把索引加 1，否則會無窮迴圈。",
+   "exam_only": true
+  },
+  {
+   "section_code": "3-1",
+   "code": "MTA-45-1",
+   "sort_order": 751,
+   "qtype": "single",
+   "stem": "檢查檔案是否存在：存在就顯示內容；不存在就建立；最後在檔案結尾加上「這是檔案結尾」。空格 (1) 應填入？",
+   "code_snippet": "import os\nif ___(1)___:\n    file = open('theFile.txt')\n    ___(2)___\n    file.close()\nfile = ___(3)___\n___(4)___(\"這是檔案結尾\")\nfile.close()",
+   "options": [
+    "`isfile('theFile.txt')`",
+    "`os.exist('theFile.txt')`",
+    "`os.find('theFile.txt')`",
+    "`os.path.isfile('theFile.txt')`"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "檢查檔案是否存在用 `os.path.isfile()`。",
+   "exam_only": true
+  },
+  {
+   "section_code": "3-1",
+   "code": "MTA-45-2",
+   "sort_order": 752,
+   "qtype": "single",
+   "stem": "檢查檔案是否存在：存在就顯示內容；不存在就建立；最後在檔案結尾加上「這是檔案結尾」。空格 (2) 應填入？",
+   "code_snippet": "import os\nif ___(1)___:\n    file = open('theFile.txt')\n    ___(2)___\n    file.close()\nfile = ___(3)___\n___(4)___(\"這是檔案結尾\")\nfile.close()",
+   "options": [
+    "`output('theFile.txt')`",
+    "`print(file.get('theFile.txt'))`",
+    "`print(file.read())`",
+    "`print('theFile.txt')`"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "`file.read()` 讀出全部內容再 print。",
+   "exam_only": true
+  },
+  {
+   "section_code": "3-1",
+   "code": "MTA-45-3",
+   "sort_order": 753,
+   "qtype": "single",
+   "stem": "檢查檔案是否存在：存在就顯示內容；不存在就建立；最後在檔案結尾加上「這是檔案結尾」。空格 (3) 應填入？",
+   "code_snippet": "import os\nif ___(1)___:\n    file = open('theFile.txt')\n    ___(2)___\n    file.close()\nfile = ___(3)___\n___(4)___(\"這是檔案結尾\")\nfile.close()",
+   "options": [
+    "`open('theFile.txt', 'a')`",
+    "`open('theFile.txt', 'a+')`",
+    "`open('theFile.txt', 'w')`",
+    "`open('theFile.txt', 'w+')`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "a 模式：檔案不存在會建立，存在就從結尾接著寫；w 會清空原內容。這裡只需要寫入，用 a 即可。",
+   "exam_only": true
+  },
+  {
+   "section_code": "3-1",
+   "code": "MTA-45-4",
+   "sort_order": 754,
+   "qtype": "single",
+   "stem": "檢查檔案是否存在：存在就顯示內容；不存在就建立；最後在檔案結尾加上「這是檔案結尾」。空格 (4) 應填入？",
+   "code_snippet": "import os\nif ___(1)___:\n    file = open('theFile.txt')\n    ___(2)___\n    file.close()\nfile = ___(3)___\n___(4)___(\"這是檔案結尾\")\nfile.close()",
+   "options": [
+    "`Append`",
+    "`file.add`",
+    "`file.write`",
+    "`write`"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "寫入檔案用檔案物件的 `write()` 方法。",
+   "exam_only": true
+  },
+  {
+   "section_code": "3-1",
+   "code": "MTA-46",
+   "sort_order": 760,
+   "qtype": "single",
+   "stem": "函式 get_file_message(file)：檔案不存在就回傳「檔案不存在」，存在就回傳第一行。程式碼片段的正確順序是？",
+   "code_snippet": "import os\ndef get_file_message(file):\n    # 依序放入下列程式碼片段\n\nA. with open(file, 'r') as file:\nB. return \"檔案不存在\"\nC. return file.readline()\nD. if os.path.isfile(file):\nE. else:",
+   "options": [
+    "D、A、C、E、B",
+    "A、D、C、E、B",
+    "D、C、A、E、B",
+    "D、A、C、B、E"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "先判斷存在（D），開檔（A）並回傳第一行（C）；否則（E）回傳「檔案不存在」（B）。",
+   "exam_only": true
+  },
+  {
+   "section_code": "3-1",
+   "code": "MTA-47",
+   "sort_order": 770,
+   "qtype": "single",
+   "stem": "程式要讀寫文字檔：檔案不存在就建立；已有內容就把文字加到最後。應使用哪個程式碼？",
+   "code_snippet": null,
+   "options": [
+    "`open(\"file_data\", \"a+\")`",
+    "`open(\"file_data\", \"w+\")`",
+    "`open(\"file_data\", \"r+\")`",
+    "`open(\"file_data\", \"r\")`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "a+ 可讀可寫、不存在會建立、寫入接在結尾；w+ 會清空，r+ 和 r 在檔案不存在時會出錯。",
+   "exam_only": true
+  },
+  {
+   "section_code": "3-1",
+   "code": "MTA-48",
+   "sort_order": 780,
+   "qtype": "single",
+   "stem": "逐行讀取並印出學生資料檔，遇到空行要忽略，讀完要關閉檔案。第 05、06 行應寫什麼？",
+   "code_snippet": "01 students = open(\"students.txt\", 'r')\n02 eof = False\n03 while eof == False:\n04     line = students.readline()\n05\n06\n07             print(line.strip())\n08     else:\n09         print(\"檔案結束\")\n10         eof = True\n11 students.close()",
+   "options": [
+    "```05     if line != '':\n06         if line != \"\\n\":```",
+    "```05     if line != '\\n':\n06         if line != \"\":```",
+    "```05     if line != '\\n':\n06         if line != None:```",
+    "```05     if line != '':\n06         if line != \"\":```"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "readline() 讀到檔尾會回傳空字串 ''（這時要結束，走 else）；空行讀到的是 \"\\n\"（要略過不印）。所以外層判斷不是 ''、內層判斷不是 \"\\n\"。",
+   "exam_only": true
+  },
+  {
+   "section_code": "3-2",
+   "code": "MTA-49-1",
+   "sort_order": 791,
+   "qtype": "single",
+   "stem": "輸入飯店評等（1～5，輸入 -1 結束），輸出平均星級並四捨五入到小數第二位。空格 (1) 應填入？",
+   "code_snippet": "sum = count = done = 0\naverage = 0.0\nwhile (done != -1):\n    rating = ___(1)___\n    if rating == -1:\n        break\n    sum += rating\n    count += 1\naverage = float(sum / count)\n___(2)___ + ___(3)___",
+   "options": [
+    "`print(\"請輸入評等 (1-5), 完成請輸入-1\")`",
+    "`float(input(\"請輸入評等 (1-5), 完成請輸入-1\"))`",
+    "`input(\"請輸入評等 (1-5), 完成請輸入-1\")`",
+    "`input \"請輸入評等 (1-5), 完成請輸入-1\")`"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "要讀入並轉成數字才能和 -1 比較、相加，用 `float(input(...))`。",
+   "exam_only": true
+  },
+  {
+   "section_code": "3-2",
+   "code": "MTA-49-2",
+   "sort_order": 792,
+   "qtype": "single",
+   "stem": "輸入飯店評等（1～5，輸入 -1 結束），輸出平均星級並四捨五入到小數第二位。空格 (2) 應填入？",
+   "code_snippet": "sum = count = done = 0\naverage = 0.0\nwhile (done != -1):\n    rating = ___(1)___\n    if rating == -1:\n        break\n    sum += rating\n    count += 1\naverage = float(sum / count)\n___(2)___ + ___(3)___",
+   "options": [
+    "`output(\"飯店的平均星級評等是:\"`",
+    "`console.input(\"飯店的平均星級評等是: \"`",
+    "`printline(\"飯店的平均星級評等是: \"`",
+    "`print(\"飯店的平均星級評等是: \"`"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Python 輸出用 print。",
+   "exam_only": true
+  },
+  {
+   "section_code": "3-2",
+   "code": "MTA-49-3",
+   "sort_order": 793,
+   "qtype": "single",
+   "stem": "輸入飯店評等（1～5，輸入 -1 結束），輸出平均星級並四捨五入到小數第二位。空格 (3) 應填入？",
+   "code_snippet": "sum = count = done = 0\naverage = 0.0\nwhile (done != -1):\n    rating = ___(1)___\n    if rating == -1:\n        break\n    sum += rating\n    count += 1\naverage = float(sum / count)\n___(2)___ + ___(3)___",
+   "options": [
+    "`format(average, '.2f'))`",
+    "`format(average, '.2d'))`",
+    "`{average, '.2f'}`",
+    "`format.average.{2d}`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "`format(數值, '.2f')` 會得到小數兩位的字串，可以和前面的字串用 + 串接。",
+   "exam_only": true
+  },
+  {
+   "section_code": "3-2",
+   "code": "MTA-50",
+   "sort_order": 800,
+   "qtype": "single",
+   "stem": "執行下列程式碼，輸出是什麼？",
+   "code_snippet": "import datetime\nd = datetime.datetime(2018, 5, 16)\nprint('{:%m-%d-%y}'.format(d))\nnum = 1234567.89\nprint('{:,.2f}'.format(num))",
+   "options": [
+    "```05-16-18\n1234567.89```",
+    "```05-16-2018\n1,234,567.8900```",
+    "```05-16-18\n1,234,567.89```",
+    "```May-16-18\n1,234,567.89```"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "%m 月、%d 日、%y 兩位數年份；`,` 千分位、`.2f` 小數兩位。",
+   "exam_only": true
+  },
+  {
+   "section_code": "3-2",
+   "code": "MTA-51-1",
+   "sort_order": 811,
+   "qtype": "single",
+   "stem": "輸出姓名與平均分數：姓名靠左對齊、不足 20 字元右側補空白；平均分數格式為 XXX.XX。空格 (1) 應填入？",
+   "code_snippet": "name = input(\"請輸入姓名\")\nscore = count = sum = 0\nwhile (score != -1):\n    score = int(input(\"輸入你的分數: (輸入-1結束程式)\"))\n    if score == -1:\n        break\n    sum += score\n    count += 1\naverage = sum / count\nprint(\"___(1)___, 你的平均分數是: ___(2)___ \" % (name, average))",
+   "options": [
+    "`%-20i`",
+    "`%-20d`",
+    "`%-20f`",
+    "`%-20s`"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "姓名是字串用 `%s`，`-20` 代表寬度 20、靠左對齊。",
+   "exam_only": true
+  },
+  {
+   "section_code": "3-2",
+   "code": "MTA-51-2",
+   "sort_order": 812,
+   "qtype": "single",
+   "stem": "輸出姓名與平均分數：姓名靠左對齊、不足 20 字元右側補空白；平均分數格式為 XXX.XX。空格 (2) 應填入？",
+   "code_snippet": "name = input(\"請輸入姓名\")\nscore = count = sum = 0\nwhile (score != -1):\n    score = int(input(\"輸入你的分數: (輸入-1結束程式)\"))\n    if score == -1:\n        break\n    sum += score\n    count += 1\naverage = sum / count\nprint(\"___(1)___, 你的平均分數是: ___(2)___ \" % (name, average))",
+   "options": [
+    "`%1.6s`",
+    "`%6.2f`",
+    "`%6.2d`",
+    "`%2.6f`"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "總寬度 6（3 位整數 + 小數點 + 2 位小數）、小數 2 位：`%6.2f`。",
+   "exam_only": true
+  },
+  {
+   "section_code": "3-2",
+   "code": "MTA-52",
+   "sort_order": 820,
+   "qtype": "single",
+   "stem": "要把蔬菜資料印成表格：名稱 10 格靠左；重量 5 格靠右、小數 1 位；價格 7 格靠右、小數 2 位。第 05 行應寫什麼？",
+   "code_snippet": "01 def print_table(file):\n02     data = open(file, 'r')\n03     for record in data:\n04         fields = record.split(\",\")\n05         ________\n\n輸出範例：\nPotatos     5.4   2.33\nCarrots     2.5   1.50\nCorns       5.2   5.96",
+   "options": [
+    "`print(\"{0:10s}{1:5.1f}{2:7.2f}\".format(fields[0], eval(fields[1]), eval(fields[2])))`",
+    "`print(\"{10:0}{5:1f}{7:2f}\".format(fields[0], eval(fields[1]), eval(fields[2])))`",
+    "`print(\"{0:5.1f}{1:10s}{2:7.2f}\".format(fields[0], eval(fields[1]), eval(fields[2])))`",
+    "`print(\"{0:10s}{1:7.2f}{2:5.1f}\".format(fields[0], eval(fields[1]), eval(fields[2])))`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "大括號裡冒號前是第幾個參數（0、1、2），冒號後是格式：`10s` 字串寬 10（字串預設靠左）、`5.1f`、`7.2f`（數字預設靠右）。已修正原解答的錯誤：原題片段 `{0:-10s}` 在 Python 3 會出現 ValueError（字串不能指定正負號），改用 `{0:10s}`。",
+   "exam_only": true
+  },
+  {
+   "section_code": "3-2",
+   "code": "MTA-53",
+   "sort_order": 830,
+   "qtype": "multi",
+   "stem": "電商程式要以逗號分隔輸出：字串用雙引號括起來、數字不加引號。下列哪三個寫法正確？（選三項）",
+   "code_snippet": "product = input(\"輸入產品名稱: \")\nqty = input(\"輸入數量: \")",
+   "options": [
+    "`print('\"{0}\",{1}'.format(product, qty))`",
+    "`print('\"' + product + '\",' + qty)`",
+    "`print('\"%s\",%s' % (product, qty))`",
+    "`print(\"{0},{1}\".format(product, qty))`",
+    "`print(product + ',' + qty)`"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "前三個都會在產品名稱外加上雙引號，後面接逗號和數量；後兩個沒有加雙引號。（qty 是 input 得到的字串，所以可以直接用 + 串接。）",
+   "exam_only": true
+  },
+  {
+   "section_code": "3-2",
+   "code": "MTA-54",
+   "sort_order": 840,
+   "qtype": "single",
+   "stem": "要接受使用者輸入並印到螢幕上，第 02 行應寫什麼？",
+   "code_snippet": "01 print(\"請輸入產品名稱:\")\n02\n03 print(product_name)",
+   "options": [
+    "`product_name = input()`",
+    "`input(product_name)`",
+    "`input(\"product_name\")`",
+    "`name = product_input`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "把 input() 的結果指定給 product_name，第 03 行才能印出。",
+   "exam_only": true
+  },
+  {
+   "section_code": "4-1",
+   "code": "MTA-55",
+   "sort_order": 850,
+   "qtype": "single",
+   "stem": "把舊程式碼轉移到 Python，哪個加註解的寫法正確？",
+   "code_snippet": null,
+   "options": [
+    "```// 返回公司帳戶的目前營業額\ndef get_saletotal():\n    return saletotal```",
+    "```def get_saletotal():\n    /* 返回公司帳戶的目前營業額 */\n    return saletotal```",
+    "```' 返回公司帳戶的目前營業額\ndef get_saletotal():\n    return saletotal```",
+    "```def get_saletotal():\n    # 返回公司帳戶的目前營業額\n    return saletotal```"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Python 的單行註解用 `#`；`//`、`/* */` 是其他語言（C、Java）的寫法，`'` 是 VB 的寫法。",
+   "exam_only": true
+  },
+  {
+   "section_code": "4-1",
+   "code": "MTA-56",
+   "sort_order": 860,
+   "qtype": "single",
+   "stem": "開發 Python 程式時，如何在程式碼中加入註解？",
+   "code_snippet": null,
+   "options": [
+    "把註解放在最後一行程式碼之後，用空行隔開",
+    "把註解放在第一行程式碼之前，用空白行隔開",
+    "把註解放在任何一行的 ' 符號之後",
+    "把註解放在任何一行的 # 符號之後"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "`#` 之後到行尾都是註解，可以單獨一行，也可以接在程式碼後面。",
+   "exam_only": true
+  },
+  {
+   "section_code": "4-1",
+   "code": "MTA-57",
+   "sort_order": 870,
+   "qtype": "multi",
+   "stem": "計算矩形面積的函式加了下列註解，哪些敘述正確？（選兩項）",
+   "code_snippet": "01 # area_rectangle 函式計算矩形面積\n02 # x 是長\n03 # y 是寬\n04 # 返回 x*y 的值\n05 def area_rectangle(x, y):\n06     comment = \"# 返回值\"\n07     return x*y  # x*y",
+   "options": [
+    "01 到 04 行在語法檢查時會被忽略",
+    "02 和 03 行中的 # 可以省略",
+    "06 行中的字串會被當成註解",
+    "07 行包含行內註解"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "explanation": "# 開頭的行會被忽略；拿掉 # 那兩行就變成錯誤的程式碼；06 行是用引號包起來指定給變數的字串，不是註解；07 行 return 後面的 `# x*y` 是行內註解。",
+   "exam_only": true
+  },
+  {
+   "section_code": "4-2",
+   "code": "MTA-58",
+   "sort_order": 880,
+   "qtype": "multi",
+   "stem": "記錄跑步距離的程式需要兩個函式，第 01 行和第 04 行應分別使用哪個寫法？（選兩項）",
+   "code_snippet": "01\n02     name = input(\"請輸入你的姓名。\")\n03     return name\n04\n05     calories = kms * calories_per_km\n06     return calories\n07 distance = int(input(\"你這週跑了幾公里?\"))\n08 burn_rate = 80\n09 runner = get_name()\n10 calories_burned = calc_calories(distance, burn_rate)\n11 print(runner, \", 你燃燒了大約 \", calories_burned, \" 卡路里.\")",
+   "options": [
+    "`01 def get_name():`",
+    "`01 def get_name(runner):`",
+    "`01 def get_name(name):`",
+    "`04 def calc_calories():`",
+    "`04 def calc_calories(kms, burn_rate):`",
+    "`04 def calc_calories(kms, calories_per_km):`"
+   ],
+   "answer": [
+    0,
+    5
+   ],
+   "explanation": "第 10 行呼叫 get_name() 沒有傳參數；函式內用到的變數是 kms 和 calories_per_km，所以參數要叫這兩個名字。",
+   "exam_only": true
+  },
+  {
+   "section_code": "4-2",
+   "code": "MTA-59",
+   "sort_order": 890,
+   "qtype": "multi",
+   "stem": "遊戲加分函式的要求：沒有指定 points 時 points 等於 1；plus 為 True 時 points 加倍。下列哪些敘述正確？（選兩項）",
+   "code_snippet": "01 def add_score(score, plus, points):\n02     if plus == True:\n03         points = points * 2\n04     score = score + points\n05     return score\n06 points = 5\n07 score = 10\n08 new_score = add_score(score, True, points)",
+   "options": [
+    "為了符合要求，必須把 01 行改成 `def add_score(score, plus, points = 1):`",
+    "一旦某個參數定義了預設值，它右側的參數也都必須定義預設值",
+    "如果只用兩個參數呼叫函式，第三個參數的值會是 None",
+    "03 行的結果會改變 06 行變數 points 的值"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "要有預設值就得寫 `points = 1`；有預設值的參數必須放在沒有預設值的參數後面；少傳參數又沒預設值會出現 TypeError；函式內的 points 是區域變數，不影響外面的 points。",
+   "exam_only": true
+  },
+  {
+   "section_code": "4-2",
+   "code": "MTA-60-1",
+   "sort_order": 901,
+   "qtype": "single",
+   "stem": "函式名為 calc_score，接收目前分數與一個值，把值加到目前分數上並回傳新分數。空格 (1) 應填入？",
+   "code_snippet": "___(1)___ ___(2)___\n    current += value\n    ___(3)___",
+   "options": [
+    "`calc_score`",
+    "`def calc_score`",
+    "`return calc_score`"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "定義函式用 def。",
+   "exam_only": true
+  },
+  {
+   "section_code": "4-2",
+   "code": "MTA-60-2",
+   "sort_order": 902,
+   "qtype": "single",
+   "stem": "函式名為 calc_score，接收目前分數與一個值，把值加到目前分數上並回傳新分數。空格 (2) 應填入？",
+   "code_snippet": "___(1)___ ___(2)___\n    current += value\n    ___(3)___",
+   "options": [
+    "`(current, value):`",
+    "`():`",
+    "`(current, value)`",
+    "`()`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "要接收兩個參數，結尾要有冒號。",
+   "exam_only": true
+  },
+  {
+   "section_code": "4-2",
+   "code": "MTA-60-3",
+   "sort_order": 903,
+   "qtype": "single",
+   "stem": "函式名為 calc_score，接收目前分數與一個值，把值加到目前分數上並回傳新分數。空格 (3) 應填入？",
+   "code_snippet": "___(1)___ ___(2)___\n    current += value\n    ___(3)___",
+   "options": [
+    "`pass current`",
+    "`return current`",
+    "`return`",
+    "`pass`"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "用 return 回傳新分數。",
+   "exam_only": true
+  },
+  {
+   "section_code": "5-2",
+   "code": "MTA-61",
+   "sort_order": 910,
+   "qtype": "single",
+   "stem": "評估這段敘述：「fileIn.txt 檔不存在。在執行時這個程式碼將執行而不出錯。」若正確請選「不需要改變」，否則選出正確的說法。",
+   "code_snippet": "try:\n    file1 = open(\"fileIn.txt\", 'r')\n    file2 = open(\"fileOut.txt\", 'w+')\nexcept IOError:\n    print('檔案不存在')\nelse:\n    i = 1\n    for line in file1:\n        print(line.rstrip())\n        file2.write(\"line \" + str(i) + \": \" + line)\n        i = i + 1\n    file1.close()\n    file2.close()",
+   "options": [
+    "不需要改變",
+    "程式碼執行，但產生邏輯錯誤",
+    "程式碼將產生執行階段錯誤",
+    "程式碼將產生語法錯誤"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "開檔失敗引發的 IOError 被 except 接住，只會印出「檔案不存在」，程式不會出錯中止。",
+   "exam_only": true
+  },
+  {
+   "section_code": "5-1",
+   "code": "MTA-62",
+   "sort_order": 920,
+   "qtype": "single",
+   "stem": "玩具機器車的程式讓車子沿著圓圈不停的跑。程式碼中存在哪個錯誤？",
+   "code_snippet": "01 import math\n02 # default motion for robot car\n03 fire = True\n04 move = 0\n05 while(fire):\n06     if move == 0:\n07         turnValue = math.pi / move\n08         move += 5\n09     else:\n10         turnValue = 0\n11         move = 0",
+   "options": [
+    "05 行導致執行階段錯誤，因為運算式不完整",
+    "05 行有語法錯誤，因為條件式應該為 (fire == True)",
+    "07 行因為除以零引起執行階段錯誤",
+    "08 行有語法錯誤，因為 += 是無效語法"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "第 06 行判斷 move == 0 成立後，第 07 行就用 move（0）當除數，產生 ZeroDivisionError。",
+   "exam_only": true
+  },
+  {
+   "section_code": "5-1",
+   "code": "MTA-63-1",
+   "sort_order": 931,
+   "qtype": "single",
+   "stem": "計算總分與平均的程式有兩個錯誤，空格 (1) 應填入？",
+   "code_snippet": "scores = [80, 90, 75, 85]\ncount = 0\nsum = 0\n# 原本有兩個錯誤的程式：\n# for index in range(0, len(scores) - 1)):\n#     ...\n#     average = sum // count\nfor index in range ___(1)___\n    count += 1\n    sum += scores[index]\naverage = ___(2)___\nprint(\"總計分數是:\", sum)\nprint(\"平均分數是:\", average)",
+   "options": [
+    "`(size(scores)):`",
+    "`(size(scores)-1):`",
+    "`(len(scores)+1):`",
+    "`(len(scores)):`"
+   ],
+   "answer": [
+    3
+   ],
+   "explanation": "Python 沒有 size()；索引範圍是 0～長度-1，用 `range(len(scores))` 才不會漏掉最後一個。",
+   "exam_only": true
+  },
+  {
+   "section_code": "5-1",
+   "code": "MTA-63-2",
+   "sort_order": 932,
+   "qtype": "single",
+   "stem": "計算總分與平均的程式有兩個錯誤，空格 (2) 應填入？",
+   "code_snippet": "scores = [80, 90, 75, 85]\ncount = 0\nsum = 0\n# 原本有兩個錯誤的程式：\n# for index in range(0, len(scores) - 1)):\n#     ...\n#     average = sum // count\nfor index in range ___(1)___\n    count += 1\n    sum += scores[index]\naverage = ___(2)___\nprint(\"總計分數是:\", sum)\nprint(\"平均分數是:\", average)",
+   "options": [
+    "`sum/count`",
+    "`sum**count`",
+    "`sum*count`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "平均要保留小數用 `/`；原本的 `//` 會捨去小數。",
+   "exam_only": true
+  },
+  {
+   "section_code": "5-1",
+   "code": "MTA-64",
+   "sort_order": 940,
+   "qtype": "multi",
+   "stem": "讀取並列印檔案每一行的函式有縮排問題，是哪三行？（選三項）",
+   "code_snippet": "01 import os\n02 def read_file(filename):\n03   line = None\n04   if os.path.isfile(filename):\n05     datafile = open(filename, 'r')\n06   while line != '':\n07     line = datafile.readline()\n08     print(line)",
+   "options": [
+    "Line 01",
+    "Line 02",
+    "Line 03",
+    "Line 04",
+    "Line 05",
+    "Line 06",
+    "Line 07",
+    "Line 08"
+   ],
+   "answer": [
+    5,
+    6,
+    7
+   ],
+   "explanation": "while 迴圈要在檔案存在（if）的區塊裡才能讀檔，所以 06 行要再縮排一層，07、08 行也要跟著再縮排。",
+   "exam_only": true
+  },
+  {
+   "section_code": "5-1",
+   "code": "MTA-65-1",
+   "sort_order": 951,
+   "qtype": "single",
+   "stem": "測試時發現錯誤，第 03 行應改成？",
+   "code_snippet": "01 numList = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n02 i = 0\n03 while (i < 10)\n04     print(numList[i])\n05\n06     if numList(i) = 6\n07         break\n08     else:\n09         i += 1",
+   "options": [
+    "`while (i < 10) :`",
+    "`while [i < 10]`",
+    "`while (i < 5) :`",
+    "`while [i < 5]`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "while 條件後面少了冒號。",
+   "exam_only": true
+  },
+  {
+   "section_code": "5-1",
+   "code": "MTA-65-2",
+   "sort_order": 952,
+   "qtype": "single",
+   "stem": "測試時發現錯誤，第 06 行應改成？",
+   "code_snippet": "01 numList = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n02 i = 0\n03 while (i < 10)\n04     print(numList[i])\n05\n06     if numList(i) = 6\n07         break\n08     else:\n09         i += 1",
+   "options": [
+    "`if numList[i] == 6`",
+    "`if numList[i] == 6 :`",
+    "`if numList(i) = 6 :`",
+    "`if numList(i) != 6`"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "取串列元素用中括號、比較用 `==`，而且要有冒號。",
+   "exam_only": true
+  },
+  {
+   "section_code": "5-2",
+   "code": "MTA-66",
+   "sort_order": 960,
+   "qtype": "multi",
+   "stem": "關於 try 敘述，下列哪些正確？（選三項）",
+   "code_snippet": null,
+   "options": [
+    "try 中可以有一個或多個 except 子句",
+    "try 中可以有一個沒有 except 子句的 finally 子句",
+    "try 中可以同時有 finally 子句與 except 子句",
+    "try 中可以有一個或多個 finally 子句"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "except 可以有多個；`try…finally` 不寫 except 是合法的；except 與 finally 可以同時存在；finally 最多只能有一個。已修正原解答的錯誤：原解答認為「沒有 except 的 finally」不正確，但 Python 允許 try/finally 的寫法。",
+   "exam_only": true
+  },
+  {
+   "section_code": "5-2",
+   "code": "MTA-67-1",
+   "sort_order": 971,
+   "qtype": "single",
+   "stem": "輸入值無法轉成整數時要正確處理錯誤。空格 (1) 應填入？",
+   "code_snippet": "while True:\n    ___(1)___\n        x = int(input(\"請輸入一個數字: \"))\n        break\n    ___(2)___ ValueError:\n        print(\"這不是一個有效的數字. 再試一次...\")",
+   "options": [
+    "`try:`",
+    "`else:`",
+    "`except:`",
+    "`raise:`",
+    "`finally:`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "可能出錯的程式放在 try 區塊。",
+   "exam_only": true
+  },
+  {
+   "section_code": "5-2",
+   "code": "MTA-67-2",
+   "sort_order": 972,
+   "qtype": "single",
+   "stem": "輸入值無法轉成整數時要正確處理錯誤。空格 (2) 應填入？",
+   "code_snippet": "while True:\n    ___(1)___\n        x = int(input(\"請輸入一個數字: \"))\n        break\n    ___(2)___ ValueError:\n        print(\"這不是一個有效的數字. 再試一次...\")",
+   "options": [
+    "`try`",
+    "`else`",
+    "`except`",
+    "`raise`",
+    "`finally`"
+   ],
+   "answer": [
+    2
+   ],
+   "explanation": "`except ValueError:` 接住轉換失敗的錯誤。",
+   "exam_only": true
+  },
+  {
+   "section_code": "6-1",
+   "code": "MTA-68",
+   "sort_order": 980,
+   "qtype": "single",
+   "stem": "要使用 datetime 模組中的 datetime，並設定替代名稱 dt，應使用哪個寫法？",
+   "code_snippet": null,
+   "options": [
+    "`from datetime as dt`",
+    "`from datetime import datetime as dt`",
+    "`import datetime from datetime as dt`",
+    "`import datetime.datetime as dt`"
+   ],
+   "answer": [
+    1
+   ],
+   "explanation": "語法是 `from 模組 import 名稱 as 別名`。",
+   "exam_only": true
+  },
+  {
+   "section_code": "6-1",
+   "code": "MTA-69",
+   "sort_order": 990,
+   "qtype": "single",
+   "stem": "執行下列程式時第 03 行出錯，原因是什麼？",
+   "code_snippet": "01 def print_file(filename):\n02     line = None\n03     if os.path.isfile(filename):\n04         data = open(filename, 'r')\n05         for line in data:\n06             print(line)",
+   "options": [
+    "你需要匯入 os 模組",
+    "path 方法並不存在 os 模組中",
+    "path 物件中不存在 isfile 方法",
+    "isfile 方法不接受一個參數"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "程式用到 os.path.isfile，但沒有先 `import os`，會出現 NameError。",
+   "exam_only": true
+  },
+  {
+   "section_code": "6-1",
+   "code": "MTA-70",
+   "sort_order": 1000,
+   "qtype": "multi",
+   "stem": "要產生最小 11、最大 20 的隨機整數，應使用哪兩種寫法？（選兩項）",
+   "code_snippet": null,
+   "options": [
+    "`random.randrange(11, 21, 1)`",
+    "`random.randrange(11, 20, 1)`",
+    "`random.randint(11, 20)`",
+    "`random.randint(11, 21)`"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explanation": "randrange 不包含終止值，要寫 21；randint 包含兩端，寫 20。",
+   "exam_only": true
+  },
+  {
+   "section_code": "6-1",
+   "code": "MTA-71",
+   "sort_order": 1010,
+   "qtype": "single",
+   "stem": "要產生 0.0 到 1.0 之間的隨機浮點數，應使用哪個寫法？",
+   "code_snippet": null,
+   "options": [
+    "`random.random()`",
+    "`random.randrange(0.0, 1.0)`",
+    "`random.randrange()`",
+    "`random.randint(0, 1)`"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "random() 回傳 0.0 ≤ x < 1.0 的浮點數；randrange 只能用整數，randint(0, 1) 只會得到 0 或 1。",
+   "exam_only": true
+  },
+  {
+   "section_code": "6-2",
+   "code": "MTA-72",
+   "sort_order": 1020,
+   "qtype": "multi",
+   "stem": "要產生 2 的倍數、最小 2、最大 50 的隨機數，哪兩個寫法符合要求？（選兩項）",
+   "code_snippet": null,
+   "options": [
+    "```from random import randint\nprint(randint(1, 25) * 2)```",
+    "```from random import randint\nprint(randint(1, 50))```",
+    "```from random import randrange\nprint(randrange(2, 51, 2))```",
+    "```from random import randrange\nprint(randrange(2, 51, 1))```"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explanation": "1～25 乘以 2 得到 2～50 的偶數；randrange(2, 51, 2) 從 2 開始每次加 2，到 50 為止。",
+   "exam_only": true
+  },
+  {
+   "section_code": "6-2",
+   "code": "MTA-73",
+   "sort_order": 1030,
+   "qtype": "multi",
+   "stem": "函式要把傳入的浮點數取絕對值，再無條件進位成整數，應使用哪兩個數學函式？（選兩項）",
+   "code_snippet": null,
+   "options": [
+    "`math.fabs(x)`",
+    "`math.floor(x)`",
+    "`math.fmod(x)`",
+    "`math.ceil(x)`",
+    "`math.frexp(x)`"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "explanation": "fabs 取絕對值（浮點數）；ceil 無條件進位；floor 是無條件捨去。",
+   "exam_only": true
+  }
+ ],
+ "exams": [
+  {
+   "code": "MTA1",
+   "title": "MTA 模擬題 1",
+   "sort_order": 11,
+   "time_limit_min": 0,
+   "description": "MTA 98-381 模擬題第 1～40 題（填空題的每個空格各算一題）。",
+   "question_codes": [
+    "MTA-01",
+    "MTA-02-1",
+    "MTA-02-2",
+    "MTA-02-3",
+    "MTA-03",
+    "MTA-04-1",
+    "MTA-04-2",
+    "MTA-04-3",
+    "MTA-04-4",
+    "MTA-04-5",
+    "MTA-05",
+    "MTA-06",
+    "MTA-07",
+    "MTA-08-1",
+    "MTA-08-2",
+    "MTA-08-3",
+    "MTA-09-1",
+    "MTA-09-2",
+    "MTA-09-3",
+    "MTA-09-4",
+    "MTA-10",
+    "MTA-11-1",
+    "MTA-11-2",
+    "MTA-12",
+    "MTA-13-1",
+    "MTA-13-2",
+    "MTA-13-3",
+    "MTA-13-4",
+    "MTA-13-5",
+    "MTA-14",
+    "MTA-15",
+    "MTA-16",
+    "MTA-17",
+    "MTA-18",
+    "MTA-19",
+    "MTA-20-1",
+    "MTA-20-2",
+    "MTA-20-3",
+    "MTA-21-1",
+    "MTA-21-2",
+    "MTA-21-3",
+    "MTA-22",
+    "MTA-23-1",
+    "MTA-23-2",
+    "MTA-24-1",
+    "MTA-24-2",
+    "MTA-24-3",
+    "MTA-25-1",
+    "MTA-25-2",
+    "MTA-26-1",
+    "MTA-26-2",
+    "MTA-26-3",
+    "MTA-27",
+    "MTA-28",
+    "MTA-29-1",
+    "MTA-29-2",
+    "MTA-29-3",
+    "MTA-29-4",
+    "MTA-30",
+    "MTA-31-1",
+    "MTA-31-2",
+    "MTA-31-3",
+    "MTA-31-4",
+    "MTA-32-1",
+    "MTA-32-2",
+    "MTA-32-3",
+    "MTA-32-4",
+    "MTA-33-1",
+    "MTA-33-2",
+    "MTA-33-3",
+    "MTA-33-4",
+    "MTA-34-1",
+    "MTA-34-2",
+    "MTA-34-3",
+    "MTA-35-1",
+    "MTA-35-2",
+    "MTA-35-3",
+    "MTA-36-1",
+    "MTA-36-2",
+    "MTA-36-3",
+    "MTA-37-1",
+    "MTA-37-2",
+    "MTA-38",
+    "MTA-39-1",
+    "MTA-39-2",
+    "MTA-40-1",
+    "MTA-40-2"
+   ]
+  },
+  {
+   "code": "MTA2",
+   "title": "MTA 模擬題 2",
+   "sort_order": 12,
+   "time_limit_min": 0,
+   "description": "MTA 98-381 模擬題第 41～73 題（填空題的每個空格各算一題）。",
+   "question_codes": [
+    "MTA-41",
+    "MTA-42",
+    "MTA-43-1",
+    "MTA-43-2",
+    "MTA-43-3",
+    "MTA-43-4",
+    "MTA-44-1",
+    "MTA-44-2",
+    "MTA-44-3",
+    "MTA-45-1",
+    "MTA-45-2",
+    "MTA-45-3",
+    "MTA-45-4",
+    "MTA-46",
+    "MTA-47",
+    "MTA-48",
+    "MTA-49-1",
+    "MTA-49-2",
+    "MTA-49-3",
+    "MTA-50",
+    "MTA-51-1",
+    "MTA-51-2",
+    "MTA-52",
+    "MTA-53",
+    "MTA-54",
+    "MTA-55",
+    "MTA-56",
+    "MTA-57",
+    "MTA-58",
+    "MTA-59",
+    "MTA-60-1",
+    "MTA-60-2",
+    "MTA-60-3",
+    "MTA-61",
+    "MTA-62",
+    "MTA-63-1",
+    "MTA-63-2",
+    "MTA-64",
+    "MTA-65-1",
+    "MTA-65-2",
+    "MTA-66",
+    "MTA-67-1",
+    "MTA-67-2",
+    "MTA-68",
+    "MTA-69",
+    "MTA-70",
+    "MTA-71",
+    "MTA-72",
+    "MTA-73"
+   ]
+  },
+  {
+   "code": "U1",
+   "title": "MTA 單元一：資料類型和運算子",
+   "sort_order": 21,
+   "time_limit_min": 0,
+   "description": "MTA 模擬題中屬於「資料類型和運算子」的題目，共 59 題。",
+   "question_codes": [
+    "MTA-01",
+    "MTA-02-1",
+    "MTA-02-2",
+    "MTA-02-3",
+    "MTA-03",
+    "MTA-04-1",
+    "MTA-04-2",
+    "MTA-04-3",
+    "MTA-04-4",
+    "MTA-04-5",
+    "MTA-05",
+    "MTA-06",
+    "MTA-07",
+    "MTA-08-1",
+    "MTA-08-2",
+    "MTA-08-3",
+    "MTA-09-1",
+    "MTA-09-2",
+    "MTA-09-3",
+    "MTA-09-4",
+    "MTA-10",
+    "MTA-11-1",
+    "MTA-11-2",
+    "MTA-12",
+    "MTA-13-1",
+    "MTA-13-2",
+    "MTA-13-3",
+    "MTA-13-4",
+    "MTA-13-5",
+    "MTA-14",
+    "MTA-15",
+    "MTA-16",
+    "MTA-17",
+    "MTA-18",
+    "MTA-19",
+    "MTA-20-1",
+    "MTA-20-2",
+    "MTA-20-3",
+    "MTA-21-1",
+    "MTA-21-2",
+    "MTA-21-3",
+    "MTA-22",
+    "MTA-23-1",
+    "MTA-23-2",
+    "MTA-24-1",
+    "MTA-24-2",
+    "MTA-24-3",
+    "MTA-25-1",
+    "MTA-25-2",
+    "MTA-26-1",
+    "MTA-26-2",
+    "MTA-26-3",
+    "MTA-27",
+    "MTA-28",
+    "MTA-29-1",
+    "MTA-29-2",
+    "MTA-29-3",
+    "MTA-29-4",
+    "MTA-30"
+   ]
+  },
+  {
+   "code": "U2",
+   "title": "MTA 單元二：決策和迴圈",
+   "sort_order": 22,
+   "time_limit_min": 0,
+   "description": "MTA 模擬題中屬於「決策和迴圈」的題目，共 37 題。",
+   "question_codes": [
+    "MTA-31-1",
+    "MTA-31-2",
+    "MTA-31-3",
+    "MTA-31-4",
+    "MTA-32-1",
+    "MTA-32-2",
+    "MTA-32-3",
+    "MTA-32-4",
+    "MTA-33-1",
+    "MTA-33-2",
+    "MTA-33-3",
+    "MTA-33-4",
+    "MTA-34-1",
+    "MTA-34-2",
+    "MTA-34-3",
+    "MTA-35-1",
+    "MTA-35-2",
+    "MTA-35-3",
+    "MTA-36-1",
+    "MTA-36-2",
+    "MTA-36-3",
+    "MTA-37-1",
+    "MTA-37-2",
+    "MTA-38",
+    "MTA-39-1",
+    "MTA-39-2",
+    "MTA-40-1",
+    "MTA-40-2",
+    "MTA-41",
+    "MTA-42",
+    "MTA-43-1",
+    "MTA-43-2",
+    "MTA-43-3",
+    "MTA-43-4",
+    "MTA-44-1",
+    "MTA-44-2",
+    "MTA-44-3"
+   ]
+  },
+  {
+   "code": "U3",
+   "title": "MTA 單元三：輸入和輸出",
+   "sort_order": 23,
+   "time_limit_min": 0,
+   "description": "MTA 模擬題中屬於「輸入和輸出」的題目，共 16 題。",
+   "question_codes": [
+    "MTA-45-1",
+    "MTA-45-2",
+    "MTA-45-3",
+    "MTA-45-4",
+    "MTA-46",
+    "MTA-47",
+    "MTA-48",
+    "MTA-49-1",
+    "MTA-49-2",
+    "MTA-49-3",
+    "MTA-50",
+    "MTA-51-1",
+    "MTA-51-2",
+    "MTA-52",
+    "MTA-53",
+    "MTA-54"
+   ]
+  },
+  {
+   "code": "U4",
+   "title": "MTA 單元四：文件和結構",
+   "sort_order": 24,
+   "time_limit_min": 0,
+   "description": "MTA 模擬題中屬於「文件和結構」的題目，共 8 題。",
+   "question_codes": [
+    "MTA-55",
+    "MTA-56",
+    "MTA-57",
+    "MTA-58",
+    "MTA-59",
+    "MTA-60-1",
+    "MTA-60-2",
+    "MTA-60-3"
+   ]
+  },
+  {
+   "code": "U5",
+   "title": "MTA 單元五：疑難排解和錯誤處理",
+   "sort_order": 25,
+   "time_limit_min": 0,
+   "description": "MTA 模擬題中屬於「疑難排解和錯誤處理」的題目，共 10 題。",
+   "question_codes": [
+    "MTA-61",
+    "MTA-62",
+    "MTA-63-1",
+    "MTA-63-2",
+    "MTA-64",
+    "MTA-65-1",
+    "MTA-65-2",
+    "MTA-66",
+    "MTA-67-1",
+    "MTA-67-2"
+   ]
+  },
+  {
+   "code": "U6",
+   "title": "MTA 單元六：模組和工具",
+   "sort_order": 26,
+   "time_limit_min": 0,
+   "description": "MTA 模擬題中屬於「模組和工具」的題目，共 6 題。",
+   "question_codes": [
+    "MTA-68",
+    "MTA-69",
+    "MTA-70",
+    "MTA-71",
+    "MTA-72",
+    "MTA-73"
+   ]
+  }
+ ]
+}
