@@ -76,7 +76,7 @@ export default function UsersPage() {
 
   return (
     <div className="page">
-      <h2>{isAdmin ? '帳號與群組' : '學生與群組'}</h2>
+      <h2>👥 {isAdmin ? '帳號與群組' : '學生與群組'}</h2>
       {msg && <p className={msg.ok ? 'success' : 'error'}>{msg.text}</p>}
 
       {isAdmin && (

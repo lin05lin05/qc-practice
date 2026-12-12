@@ -83,7 +83,7 @@ export default function AdminImportPage() {
 
   return (
     <div className="page narrow">
-      <h2>匯入題庫</h2>
+      <h2>📦 匯入題庫</h2>
       <p className="muted">
         以題目代碼（例如 PY101）比對：已存在的題目會更新內容，該題的測資會整批換新；不存在的會新增。學生的提交紀錄不受影響。
       </p>

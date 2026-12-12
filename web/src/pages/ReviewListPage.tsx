@@ -58,7 +58,7 @@ export default function ReviewListPage() {
   return (
     <div className="page narrow">
       <div className="tasks-head">
-        <h2>批改</h2>
+        <h2>✏️ 批改</h2>
         <div className="seg">
           <button className={filter === 'pending' ? 'on' : ''} onClick={() => setFilter('pending')}>待批改（{lists.pending.length}）</button>
           <button className={filter === 'needs_revision' ? 'on' : ''} onClick={() => setFilter('needs_revision')}>需修改（{lists.needs_revision.length}）</button>

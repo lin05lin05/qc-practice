@@ -184,7 +184,7 @@ export default function AssignPage() {
 
   return (
     <div className="page">
-      <h2>指派題目</h2>
+      <h2>📮 指派題目</h2>
       {msg && <p className={msg.ok ? 'success' : 'error'}>{msg.text}</p>}
 
       <section className="card assign-form">

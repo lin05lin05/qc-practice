@@ -60,6 +60,7 @@ export default function QuestionPage() {
   const [submitResult, setSubmitResult] = useState<(SubmitResult & { flags: HardcodeCheck[] }) | null>(null)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const lastSavedDraft = useRef<string | null>(null)
+  const [thumb, setThumb] = useState(false)
 
   useEffect(() => {
     const off = runner.onStatus(setRunnerStatus)
@@ -207,7 +208,11 @@ export default function QuestionPage() {
       const r = res as SubmitResult & { status?: ProgressStatus }
       setSubmitResult({ ...r, flags })
       setProgressStatus(r.status ?? (r.io_passed ? 'completed' : 'in_progress'))
-      if (r.io_passed) setReview(null) // 重新提交通過後，等待老師重新批改
+      if (r.io_passed) {
+        setReview(null) // 重新提交通過後，等待老師重新批改
+        setThumb(true)
+        setTimeout(() => setThumb(false), 1700)
+      }
       lastSavedDraft.current = src
     } catch (e) {
       setSubmitError(errText(e as { message?: string }))
@@ -238,6 +243,12 @@ export default function QuestionPage() {
 
   return (
     <div className="q-page">
+      {thumb && (
+        <div className="thumbs-pop" aria-hidden="true">
+          <span className="thumb">👍</span>
+          <span className="thumb-text">答對了！全部測資通過</span>
+        </div>
+      )}
       {/* ── 左：題目 ── */}
       <aside className="q-left">
         <Link to="/" className="back">← {isStaff ? '回題庫' : '回我的任務'}</Link>

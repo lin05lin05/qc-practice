@@ -50,7 +50,7 @@ export default function BankPage() {
 
   return (
     <div className="page">
-      <h2>{isStaff ? '題庫' : '我的題目'}</h2>
+      <h2>{isStaff ? '📖 題庫' : '我的題目'}</h2>
       {visibleUnits.map((u) => {
         const qs = questions.filter((q) => q.unit_id === u.id)
         const isOpen = open[u.id] ?? visibleUnits.length === 1

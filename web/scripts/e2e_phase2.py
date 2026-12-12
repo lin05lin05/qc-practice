@@ -160,6 +160,8 @@ with sync_playwright() as p:
     page.click("text=⬆ 提交")
     try:
         page.wait_for_selector(".submit-box.ok", timeout=30000)
+        check("提交通過跳出 👍 動畫", page.locator(".thumbs-pop").count() == 1)
+        page.screenshot(path=f"{SHOTS}/p4_03_thumb.png")
     except Exception:
         print("DEBUG:", page.inner_text(".tests")[:800]); print(backend.calls[-5:]); raise
     check("正確程式提交通過（含隱藏測資）", "已完成：全部測資通過" in page.inner_text(".submit-box"))
@@ -280,10 +282,16 @@ with sync_playwright() as p:
     cards = page.inner_text(".stat-cards")
     check("統計總覽：3 位學生、11 題有指派", "3\n位學生" in cards and "11\n題有指派" in cards)
     check("最多人卡住的題目包含 PY102", "PY102" in page.inner_text("section.card:has-text('最多人卡住')"))
-    page.select_option(".inline-form select >> nth=1", label="PY2 第2類：選擇結構")
+    check("誰卡在哪一題：列出陳小明卡在 PY102", page.locator("section.card:has-text('誰卡在哪一題') tr:has-text('陳小明'):has-text('PY102')").count() == 1)
+    page.select_option(".inline-form select >> nth=1", label="陳小明（s001）")
+    page.wait_for_selector("text=陳小明 的各題狀況", timeout=10000)
+    check("選學生後顯示該學生各題狀況（10 題）", page.locator("section.card:has-text('的各題狀況') tbody tr").count() == 10)
+    page.screenshot(path=f"{SHOTS}/p4_02_student.png", full_page=True)
+    page.select_option(".inline-form select >> nth=1", label="全部學生")
+    page.select_option(".inline-form select >> nth=2", label="PY2 第2類：選擇結構")
     page.wait_for_function("document.querySelectorAll('.stats-table tbody tr').length === 1", timeout=10000)
     check("篩選單元後只剩 PY201", page.locator(".stats-table tbody tr").count() == 1)
-    page.select_option(".inline-form select >> nth=1", label="全部單元")
+    page.select_option(".inline-form select >> nth=2", label="全部單元")
     page.screenshot(path=f"{SHOTS}/p4_01_stats.png", full_page=True)
     with page.expect_download(timeout=30000) as dl:
         page.click("text=⬇ 匯出 Excel")

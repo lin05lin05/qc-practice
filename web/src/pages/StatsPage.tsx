@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { errText, fmtDate } from '../lib/format'
 import type { Assignment, AssignmentRecipient, Group, GroupMember, Question, StudentProfile, Unit } from '../lib/types'
-import { assignedMap, buildStats, pct, type ProgressLite, type SubStat } from '../lib/stats'
+import { assignedMap, buildStats, CELL_LABEL, pct, type CellState, type ProgressLite, type SubStat } from '../lib/stats'
 import { exportWorkbook } from '../lib/exportExcel'
 
 // 統計：各題完成率、最多人卡住的題目、每位學生進度，並可匯出 Excel
@@ -19,6 +19,7 @@ export default function StatsPage() {
   const [error, setError] = useState<string | null>(null)
   const [groupId, setGroupId] = useState('')
   const [unitId, setUnitId] = useState('')
+  const [studentId, setStudentId] = useState('')
   const [sortBy, setSortBy] = useState<'code' | 'stuck' | 'rate'>('code')
   const [exporting, setExporting] = useState(false)
 
@@ -53,19 +54,37 @@ export default function StatsPage() {
     const myGroupIds = new Set(myGroups.map((g) => g.id))
     let students = data.students.filter((s) => isAdmin || s.created_by === profile?.id || data.members.some((m) => m.student_id === s.id && myGroupIds.has(m.group_id)))
     if (groupId) students = students.filter((s) => data.members.some((m) => m.group_id === groupId && m.student_id === s.id))
+    const studentOptions = students
+    if (studentId) students = students.filter((s) => s.id === studentId)
     const myAssignments = data.assignments.filter((a) => isAdmin || a.teacher_id === profile?.id)
     const assigned = assignedMap(myAssignments, data.recipients, data.members, data.questions)
     // 依單元順序、再依題目順序排列（Excel 欄位也照這個順序）
     const unitOrder = new Map(data.units.map((u) => [u.id, u.sort_order]))
     const ordered = [...data.questions].sort((a, b) => (unitOrder.get(a.unit_id) ?? 0) - (unitOrder.get(b.unit_id) ?? 0) || a.sort_order - b.sort_order)
     const questions = unitId ? ordered.filter((q) => q.unit_id === unitId) : ordered
-    return { students, ...buildStats({ students, questions, units: data.units, assigned, progress: data.progress, subs: data.subs }) }
-  }, [data, myGroups, groupId, unitId, isAdmin, profile])
+    return { students, studentOptions, ...buildStats({ students, questions, units: data.units, assigned, progress: data.progress, subs: data.subs }) }
+  }, [data, myGroups, groupId, unitId, studentId, isAdmin, profile])
 
   if (error) return <div className="center-msg error">{error}</div>
   if (!data || !computed) return <div className="center-msg">計算中…</div>
 
-  const { students, questions, questionStats, studentStats } = computed
+  const { students, studentOptions, questions, questionStats, studentStats, cell, subKey, progKey } = computed
+
+  // 卡住清單：每一組「學生 × 題目」中，已開始但未完成（進行中、需修改）
+  const stuckPairs: { sid: string; name: string; username: string; qcode: string; qtitle: string; state: CellState; attempts: number; last: string | null }[] = []
+  for (const st of students) {
+    for (const q of questions) {
+      const c = cell(st.id, q.id)
+      if (c !== 'in_progress' && c !== 'needs_revision') continue
+      const sub = subKey.get(`${st.id}|${q.id}`)
+      stuckPairs.push({
+        sid: st.id, name: st.display_name, username: st.username, qcode: q.code, qtitle: q.title, state: c,
+        attempts: sub?.attempts ?? 0, last: sub?.last_submitted ?? progKey.get(`${st.id}|${q.id}`)?.updated_at ?? null,
+      })
+    }
+  }
+  stuckPairs.sort((a, b) => b.attempts - a.attempts || a.name.localeCompare(b.name))
+  const oneStudent = studentId ? students[0] : null
   const totalAssigned = questionStats.reduce((a, x) => a + x.assigned, 0)
   const totalDone = questionStats.reduce((a, x) => a + x.completed, 0)
   const pending = data.progress.filter((p) =>
@@ -79,7 +98,7 @@ export default function StatsPage() {
         : questions.indexOf(a.question) - questions.indexOf(b.question))
 
   const scopeLabel = [
-    groupId ? myGroups.find((g) => g.id === groupId)?.name : '全部學生',
+    studentId ? students[0]?.display_name : groupId ? myGroups.find((g) => g.id === groupId)?.name : '全部學生',
     unitId ? data.units.find((u) => u.id === unitId)?.code : null,
   ].filter(Boolean).join('_')
 
@@ -95,15 +114,19 @@ export default function StatsPage() {
   return (
     <div className="page">
       <div className="tasks-head">
-        <h2>統計</h2>
+        <h2>📊 統計</h2>
         <button className="btn primary" onClick={doExport} disabled={exporting || !questions.length}>
           {exporting ? '產生中…' : '⬇ 匯出 Excel'}
         </button>
       </div>
       <div className="inline-form">
-        <select value={groupId} onChange={(e) => setGroupId(e.target.value)}>
-          <option value="">全部學生</option>
+        <select value={groupId} onChange={(e) => { setGroupId(e.target.value); setStudentId('') }}>
+          <option value="">全部群組</option>
           {myGroups.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+        </select>
+        <select value={studentId} onChange={(e) => setStudentId(e.target.value)}>
+          <option value="">全部學生</option>
+          {studentOptions.map((st) => <option key={st.id} value={st.id}>{st.display_name}（{st.username}）</option>)}
         </select>
         <select value={unitId} onChange={(e) => setUnitId(e.target.value)}>
           <option value="">全部單元</option>
@@ -122,7 +145,52 @@ export default function StatsPage() {
             <div className="card stat clickable-card" onClick={() => nav('/review')}><div className="stat-num">{pending}</div><div className="muted small">題待批改 →</div></div>
           </div>
 
-          {stuckTop.length > 0 && (
+          {oneStudent && (
+            <section className="card">
+              <h3 style={{ marginTop: 0 }}>🧸 {oneStudent.display_name} 的各題狀況</h3>
+              <table className="data-table">
+                <thead><tr><th>題目</th><th>狀態</th><th className="num">提交次數</th><th>最後提交</th></tr></thead>
+                <tbody>
+                  {questions.filter((q) => cell(oneStudent.id, q.id) !== null).map((q) => {
+                    const c = cell(oneStudent.id, q.id)!
+                    const sub = subKey.get(`${oneStudent.id}|${q.id}`)
+                    return (
+                      <tr key={q.id} className={c !== 'not_started' ? 'clickable' : ''} onClick={() => c !== 'not_started' && nav(`/review/${oneStudent.id}/${q.code}`)}>
+                        <td><code>{q.code}</code> {q.title}</td>
+                        <td><span className={`status cell-${c}`}>{CELL_LABEL[c]}</span></td>
+                        <td className="num">{sub?.attempts ?? 0}</td>
+                        <td className="muted small">{sub ? fmtDate(sub.last_submitted) : ''}</td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </section>
+          )}
+
+          <section className="card">
+            <h3 style={{ marginTop: 0 }}>🐢 誰卡在哪一題（{stuckPairs.length}）</h3>
+            <p className="muted small">已經開始作答但還沒完成，或被退回需修改的題目。提交次數多的排前面，點一列可以看程式碼。</p>
+            {!stuckPairs.length && <p className="muted">目前沒有人卡住 🎉</p>}
+            {stuckPairs.length > 0 && (
+              <table className="data-table">
+                <thead><tr><th>學生</th><th>題目</th><th>狀態</th><th className="num">提交次數</th><th>最後活動</th></tr></thead>
+                <tbody>
+                  {stuckPairs.map((x) => (
+                    <tr key={`${x.sid}-${x.qcode}`} className="clickable" onClick={() => nav(`/review/${x.sid}/${x.qcode}`)}>
+                      <td>{x.name} <span className="muted small">{x.username}</span></td>
+                      <td><code>{x.qcode}</code> {x.qtitle}</td>
+                      <td><span className={`status cell-${x.state}`}>{CELL_LABEL[x.state]}</span></td>
+                      <td className="num">{x.attempts}</td>
+                      <td className="muted small">{x.last ? fmtDate(x.last) : ''}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </section>
+
+          {!oneStudent && stuckTop.length > 0 && (
             <section className="card">
               <h3 style={{ marginTop: 0 }}>最多人卡住的題目</h3>
               <p className="muted small">卡住＝已經開始作答（存過草稿或提交過）但還沒完成。</p>
@@ -171,7 +239,7 @@ export default function StatsPage() {
             </table>
           </section>
 
-          <section className="card">
+          {!oneStudent && <section className="card">
             <h3 style={{ marginTop: 0 }}>學生進度</h3>
             <table className="data-table">
               <thead>
@@ -193,7 +261,7 @@ export default function StatsPage() {
                 ))}
               </tbody>
             </table>
-          </section>
+          </section>}
         </>
       )}
     </div>
