@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { errText, fmtDate, isOverdue } from '../lib/format'
-import type { ProgressStatus, TaskRow } from '../lib/types'
+import type { ProgressStatus, ReviewStatus, TaskRow } from '../lib/types'
 import StatusBadge from '../components/StatusBadge'
 
 interface TaskQuestion {
@@ -11,6 +11,7 @@ interface TaskQuestion {
   title: string
   sort: number
   status: ProgressStatus
+  review: ReviewStatus
   due_at: string | null // 多個指派時取最早的截止時間
 }
 
@@ -42,7 +43,10 @@ export default function TasksPage() {
       const u = map.get(r.unit_code)!
       const q = u.questions.find((x) => x.id === r.question_id)
       if (!q) {
-        u.questions.push({ id: r.question_id, code: r.question_code, title: r.question_title, sort: r.question_sort, status: r.status, due_at: r.due_at })
+        u.questions.push({
+          id: r.question_id, code: r.question_code, title: r.question_title, sort: r.question_sort,
+          status: r.status, review: r.review ?? 'unreviewed', due_at: r.due_at,
+        })
       } else if (r.due_at && (!q.due_at || r.due_at < q.due_at)) {
         q.due_at = r.due_at
       }
@@ -58,6 +62,7 @@ export default function TasksPage() {
 
   const all = units.flatMap((u) => u.questions)
   const done = all.filter((q) => q.status === 'completed').length
+  const needFix = all.filter((q) => q.review === 'needs_revision').length
 
   return (
     <div className="page narrow">
@@ -65,6 +70,7 @@ export default function TasksPage() {
         <h2>我的任務</h2>
         <span className="muted">已完成 <strong className="ok-text">{done}</strong> / {all.length} 題</span>
       </div>
+      {needFix > 0 && <p className="comment-box needs">老師退回了 {needFix} 題要你修改，點進去可以看到評語。</p>}
 
       {units.map((u) => {
         const uDone = u.questions.filter((q) => q.status === 'completed').length
@@ -91,7 +97,7 @@ export default function TasksPage() {
                         {q.due_at && q.status !== 'completed' && (
                           <span className={`small ${late ? 'bad-text' : 'muted'}`}>{late ? '已過期 ' : '截止 '}{fmtDate(q.due_at)}</span>
                         )}
-                        <StatusBadge status={q.status} />
+                        <StatusBadge status={q.status} review={q.review} />
                       </Link>
                     </li>
                   )

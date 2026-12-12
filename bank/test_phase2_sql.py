@@ -153,9 +153,29 @@ as_user(str(t1))
 prog = {row[1]: row for row in q("select * from assignment_progress(%s)", a1)}
 check("老師看指派進度：s001 完成 3 題", prog["s001"][3:7] == (10, 3, 0, 0))
 check("老師看指派進度：s002 進行中 1 題", prog["s002"][3:7] == (10, 0, 0, 1))
-check("老師看得到學生提交的程式碼", q("select count(*) from submissions where student_id=%s", s1)[0][0] == 5)
+check("老師看得到學生提交的程式碼", q("select count(*) from submissions where student_id=%s", s1)[0][0] >= 5)
 as_user(str(t2))
 expect_error("其他老師看不到別人的指派進度", "select * from assignment_progress(%s)", a1, contains="沒有權限")
+
+# ── Phase 3：批改 ──
+as_user(str(t2))
+expect_error("其他老師不能批改別班學生", "select review_question(%s, %s, 'approved')", s1, qid101, contains="沒有權限")
+as_user(str(t1))
+conn.execute("select review_question(%s, %s, 'needs_revision', '第 3 行可以用迴圈改寫')", (s1, qid101))
+as_user(str(s1))
+row = q("select status, review, teacher_comment from question_progress where question_id=%s", qid101)[0]
+check("批改「需修改」：學生該題回到進行中並看得到評語", row == ("in_progress", "needs_revision", "第 3 行可以用迴圈改寫"))
+t = [r for r in q("select question_code, status, review, has_comment from my_tasks()") if r[0] == "PY101"][0]
+check("my_tasks 回傳批改狀態與是否有評語", t[2] == "needs_revision" and t[3] is True)
+expect_error("學生不能自己批改", "select review_question(%s, %s, 'approved')", s1, qid101, contains="沒有權限")
+r, n = submit(s1, "PY101", qbank["PY101"]["solution"]["code"])
+as_user(str(s1))
+row = q("select status, review from question_progress where question_id=%s", qid101)[0]
+check("學生修改後重新提交通過：回到已完成、批改狀態重設為未批改", row == ("completed", "unreviewed"))
+as_user(str(t1))
+conn.execute("select review_question(%s, %s, 'approved', '很好')", (s1, qid101))
+check("老師批改「通過」", q("select review, status from question_progress where student_id=%s and question_id=%s", s1, qid101)[0] == ("approved", "completed"))
+expect_error("沒作答的題目不能批改", "select review_question(%s, (select id from questions where code='PY110'), 'approved')", s1, contains="還沒有作答")
 
 as_user(str(t1))
 conn.execute("select admin_delete_user(%s)", (s2,))

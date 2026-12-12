@@ -5,7 +5,7 @@ import { python } from '@codemirror/lang-python'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { errText } from '../lib/format'
-import type { ProgressStatus, Question, Solution, SubmitResult, TestCase, Unit } from '../lib/types'
+import type { ProgressStatus, Question, ReviewStatus, Solution, SubmitResult, TestCase, Unit } from '../lib/types'
 import { runner, type RunResult, type RunnerStatus } from '../runner/runnerClient'
 import { outputsMatch } from '../runner/compare'
 import { detectHardcode, type HardcodeCheck } from '../runner/hardcode'
@@ -36,6 +36,7 @@ export default function QuestionPage() {
   const [solution, setSolution] = useState<Solution | null>(null)
   const [notFound, setNotFound] = useState(false)
   const [status, setProgressStatus] = useState<ProgressStatus>('not_started')
+  const [review, setReview] = useState<{ review: ReviewStatus; comment: string | null; at: string | null } | null>(null)
 
   const [src, setSrc] = useState(STARTER)
   // 從外部換掉程式碼（重設、載入解答、讀草稿）時重新掛載編輯器，確保畫面與實際執行的程式一致
@@ -83,7 +84,7 @@ export default function QuestionPage() {
         isStaff
           ? supabase.from('question_solutions').select('*').eq('question_id', q.id).maybeSingle()
           : Promise.resolve({ data: null }),
-        supabase.from('question_progress').select('status, draft_code').eq('question_id', q.id).eq('student_id', profile.id).maybeSingle(),
+        supabase.from('question_progress').select('status, draft_code, review, teacher_comment, reviewed_at').eq('question_id', q.id).eq('student_id', profile.id).maybeSingle(),
       ])
       if (!alive) return
       setUnit(u.data as Unit)
@@ -92,8 +93,11 @@ export default function QuestionPage() {
       setShownCases(tcs)
       setCustomInput(tcs[0]?.input ?? '')
       setSolution((s.data as Solution) ?? null)
-      const prog = p.data as { status: ProgressStatus; draft_code: string | null } | null
+      const prog = p.data as {
+        status: ProgressStatus; draft_code: string | null; review: ReviewStatus; teacher_comment: string | null; reviewed_at: string | null
+      } | null
       if (prog) setProgressStatus(prog.status === 'io_passed' ? 'completed' : prog.status)
+      if (prog && prog.review !== 'unreviewed') setReview({ review: prog.review, comment: prog.teacher_comment, at: prog.reviewed_at })
       const draft = prog?.draft_code ?? localStorage.getItem(draftKey(profile.id, code)) ?? STARTER
       lastSavedDraft.current = prog?.draft_code ?? null
       replaceSrc(draft)
@@ -203,6 +207,7 @@ export default function QuestionPage() {
       const r = res as SubmitResult & { status?: ProgressStatus }
       setSubmitResult({ ...r, flags })
       setProgressStatus(r.status ?? (r.io_passed ? 'completed' : 'in_progress'))
+      if (r.io_passed) setReview(null) // 重新提交通過後，等待老師重新批改
       lastSavedDraft.current = src
     } catch (e) {
       setSubmitError(errText(e as { message?: string }))
@@ -239,11 +244,18 @@ export default function QuestionPage() {
         <div className="q-meta">
           <span className="unit-code">{unit?.code}</span>
           <span className="muted">{unit?.title}</span>
-          {!isStaff && <StatusBadge status={status} />}
+          {!isStaff && <StatusBadge status={status} review={review?.review} />}
         </div>
         <h2>
           <span className="q-code">{question.code}</span> {question.title}
         </h2>
+        {!isStaff && review && (
+          <div className={`comment-box ${review.review === 'needs_revision' ? 'needs' : 'approved'}`}>
+            <strong>{review.review === 'needs_revision' ? '老師批改：需修改' : '老師批改：通過 ✓'}</strong>
+            {review.comment && <div>{review.comment}</div>}
+            {review.review === 'needs_revision' && <div className="small muted">修改後重新提交，老師會再批改一次。</div>}
+          </div>
+        )}
         <div className="q-desc">
           {descriptionParas.map((p, i) => (
             <p key={i}>{p}</p>

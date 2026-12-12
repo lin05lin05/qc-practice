@@ -40,6 +40,9 @@ class MockBackend:
             if op == "eq":
                 where.append(f'"{k}" = %s')
                 args.append(unquote(val))
+            elif op == "neq":
+                where.append(f'"{k}" <> %s')
+                args.append(unquote(val))
             elif op == "is" and val == "null":
                 where.append(f'"{k}" is null')
             elif op == "in":

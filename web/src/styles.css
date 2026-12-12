@@ -267,3 +267,31 @@ label.pick { flex-direction: row; align-items: center; gap: 6px; }
 .data-table .right { text-align: right; }
 details.history summary { cursor: pointer; }
 details.history[open] summary { margin-bottom: 8px; }
+
+/* ───────── Phase 3 批改 ───────── */
+.status-needs { background: var(--bad-soft); color: var(--bad); }
+.status-approved { background: #d9f2e4; color: #13774a; font-weight: 600; }
+.review-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.review-top h2 { margin: 0; }
+.sub-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.sub-btn { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 0.85rem; cursor: pointer; text-align: left; }
+.sub-btn.on { border-color: var(--primary); background: var(--primary-soft); }
+.sub-btn .ok-text, .sub-btn .bad-text { font-weight: 600; }
+.review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.code-view { background: var(--code-bg); color: #e6edf3; border-radius: 8px; font-family: var(--mono); font-size: 0.85rem; overflow-x: auto; padding: 10px 0; margin: 0; }
+.code-view .ln-row { display: flex; }
+.code-view .ln-no { width: 36px; text-align: right; padding-right: 12px; color: #6e7681; user-select: none; flex: none; }
+.code-view .ln-src { white-space: pre; padding-right: 12px; }
+.review-form textarea { width: 100%; min-height: 80px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; margin: 8px 0; }
+.review-form .radio { font-size: 0.95rem; }
+.comment-box { border-radius: 8px; padding: 10px 14px; margin: 12px 0; font-size: 0.92rem; line-height: 1.6; }
+.comment-box.needs { background: var(--bad-soft); border: 1px solid #f3c6c6; }
+.comment-box.approved { background: var(--ok-soft); border: 1px solid #bfe5d0; }
+.comment-box .small { margin-top: 2px; }
+.flag-chip { font-size: 0.75rem; background: var(--warn-soft); color: #9a6b00; border-radius: 99px; padding: 1px 8px; margin-left: 6px; }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover td { background: #fafbfc; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: none; background: #fff; padding: 6px 12px; font: inherit; font-size: 0.88rem; cursor: pointer; color: var(--muted); }
+.seg button.on { background: var(--primary); color: #fff; }
+@media (max-width: 860px) { .review-grid { grid-template-columns: 1fr; } }

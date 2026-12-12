@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { errText, fmtDate, isOverdue } from '../lib/format'
 import type {
-  Assignment, AssignmentRecipient, Group, GroupMember, ProgressStatus, Question, StudentProfile, Unit,
+  Assignment, AssignmentRecipient, Group, GroupMember, ProgressStatus, Question, ReviewStatus, StudentProfile, Unit,
 } from '../lib/types'
 import StatusBadge from '../components/StatusBadge'
 
@@ -13,11 +14,13 @@ interface ProgressLite {
   student_id: string
   question_id: string
   status: ProgressStatus
+  review: ReviewStatus
   updated_at: string
 }
 
 export default function AssignPage() {
   const { profile } = useAuth()
+  const nav = useNavigate()
   const isAdmin = profile?.role === 'admin'
   const [units, setUnits] = useState<Unit[]>([])
   const [questions, setQuestions] = useState<Question[]>([])
@@ -52,7 +55,7 @@ export default function AssignPage() {
       supabase.from('profiles').select('id, username, display_name, role, created_by, created_at').eq('role', 'student').order('username'),
       supabase.from('assignments').select('*').order('created_at', { ascending: false }),
       supabase.from('assignment_recipients').select('*'),
-      supabase.from('question_progress').select('student_id, question_id, status, updated_at'),
+      supabase.from('question_progress').select('student_id, question_id, status, review, updated_at'),
     ])
     setUnits((u.data as Unit[]) ?? [])
     setQuestions((q.data as Question[]) ?? [])
@@ -147,15 +150,18 @@ export default function AssignPage() {
   const view = useMemo(() => {
     if (!viewStudent) return null
     const { qids, dueByQ } = assignedFor(viewStudent)
+    const progOf = (qid: string) => progress.find((x) => x.student_id === viewStudent && x.question_id === qid)
     const statusOf = (qid: string): ProgressStatus => {
-      const p = progress.find((x) => x.student_id === viewStudent && x.question_id === qid)
+      const p = progOf(qid)
       return p ? (p.status === 'io_passed' ? 'completed' : p.status) : 'not_started'
     }
     return units
       .filter((u) => !viewUnit || u.id === viewUnit)
       .map((u) => ({
         unit: u,
-        qs: questions.filter((q) => q.unit_id === u.id && qids.has(q.id)).map((q) => ({ q, status: statusOf(q.id), due: dueByQ.get(q.id) ?? null })),
+        qs: questions.filter((q) => q.unit_id === u.id && qids.has(q.id)).map((q) => ({
+          q, status: statusOf(q.id), review: progOf(q.id)?.review ?? ('unreviewed' as ReviewStatus), due: dueByQ.get(q.id) ?? null,
+        })),
       }))
       .filter((x) => x.qs.length > 0)
   }, [viewStudent, viewUnit, assignedFor, progress, units, questions])
@@ -259,7 +265,7 @@ export default function AssignPage() {
           </select>
           <button className="btn small" onClick={load}>重新整理</button>
         </div>
-        {!viewStudent && <p className="muted">選擇一位學生，查看他每個單元、每一題的完成狀態。</p>}
+        {!viewStudent && <p className="muted">選擇一位學生，查看他每個單元、每一題的完成狀態；點題目可以看程式碼並批改。</p>}
         {view && !view.length && <p className="muted">{viewUnit ? '這個單元沒有指派給這位學生。' : '這位學生還沒有被指派題目。'}</p>}
         {view?.map(({ unit, qs }) => {
           const done = qs.filter((x) => x.status === 'completed').length
@@ -273,12 +279,17 @@ export default function AssignPage() {
               </div>
               <table className="data-table">
                 <tbody>
-                  {qs.map(({ q, status, due }) => (
-                    <tr key={q.id}>
+                  {qs.map(({ q, status, review, due }) => (
+                    <tr
+                      key={q.id}
+                      className={status !== 'not_started' ? 'clickable' : ''}
+                      title={status !== 'not_started' ? '點一下查看程式碼並批改' : ''}
+                      onClick={() => status !== 'not_started' && nav(`/review/${viewStudent}/${q.code}`)}
+                    >
                       <td className="w-code"><code>{q.code}</code></td>
                       <td>{q.title}</td>
                       <td className="muted small">{due && status !== 'completed' ? <span className={isOverdue(due) ? 'bad-text' : ''}>截止 {fmtDate(due)}</span> : ''}</td>
-                      <td className="right"><StatusBadge status={status} /></td>
+                      <td className="right"><StatusBadge status={status} review={review} /></td>
                     </tr>
                   ))}
                 </tbody>

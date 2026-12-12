@@ -113,8 +113,8 @@ with sync_playwright() as p:
     time.sleep(0.3)
     check("載入解答後編輯器畫面同步更新", "{:<5s}" in page.inner_text(".cm-content"))
     page.click("text=✔ 執行範例測資")
-    page.wait_for_selector(".pass-box", timeout=20000)
-    check("正確程式通過並顯示 I/O 提醒", "仍需確認程式碼邏輯是否嚴謹" in page.inner_text(".pass-box"))
+    page.wait_for_selector(".pass-line", timeout=20000)
+    check("正確程式通過並顯示通過訊息", "範例測資通過" in page.inner_text(".pass-line"))
     page.screenshot(path=f"{SHOTS}/03_pass.png")
 
     # 自訂輸入
@@ -145,7 +145,7 @@ with sync_playwright() as p:
     page.wait_for_selector("text=Python 已就緒", timeout=60000)
     set_code("t=eval(input())\ny=eval(input())\nm=eval(input())\nprint('Month    Amount')\nfor i in range(1,m+1):\n    t+=t*y/1200\n    print('%3d     %.2f'%(i,t))\n")
     page.click("text=✔ 執行範例測資")
-    page.wait_for_selector(".pass-box", timeout=20000)
+    page.wait_for_selector(".pass-line", timeout=20000)
     check("PY309 用空白取代 Tab 也能通過（忽略空白比對）", True)
 
     # 互動式題目：用參考解答跑 PY609、PY610
@@ -156,7 +156,7 @@ with sync_playwright() as p:
         page.click("text=參考解答（老師專用）")
         page.click("text=載入到編輯器試跑")
         page.click("text=✔ 執行範例測資")
-        page.wait_for_selector(".pass-box", timeout=20000)
+        page.wait_for_selector(".pass-line", timeout=20000)
         check(f"{code} 參考解答通過（提示字＋輸入回顯）", True)
     page.screenshot(path=f"{SHOTS}/05_interactive.png")
 

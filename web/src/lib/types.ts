@@ -124,6 +124,8 @@ export interface TaskRow {
   question_sort: number
   status: ProgressStatus
   completed_at: string | null
+  review?: ReviewStatus
+  has_comment?: boolean
 }
 
 export interface ProgressRow {
@@ -143,4 +145,44 @@ export interface SubmitResult {
   total_count: number
   io_passed: boolean
   results: { test_case_id: string; is_sample: boolean; passed: boolean }[]
+}
+
+// ───────── Phase 3 ─────────
+export type ReviewStatus = 'unreviewed' | 'approved' | 'needs_revision'
+
+export interface Submission {
+  id: string
+  student_id: string
+  question_id: string
+  code: string
+  results: {
+    test_case_id: string
+    is_sample: boolean
+    passed: boolean
+    actual_output: string
+    stderr: string
+    error_type: string | null
+    time_ms: number | null
+  }[]
+  passed_count: number
+  total_count: number
+  io_passed: boolean
+  hardcode_flags: string[]
+  created_at: string
+}
+
+export interface QuestionProgress {
+  student_id: string
+  question_id: string
+  status: ProgressStatus
+  completed_at: string | null
+  review: ReviewStatus
+  teacher_comment: string | null
+  reviewed_at: string | null
+  updated_at: string
+}
+
+export const HARDCODE_LABEL: Record<string, string> = {
+  no_input: '沒有讀取輸入',
+  contains_expected_output: '程式碼含範例輸出字串',
 }

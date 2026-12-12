@@ -23,6 +23,7 @@ export default function Layout() {
             {isStaff ? '題庫' : '我的任務'}
           </NavLink>
           {isStaff && <NavLink to="/assign">指派</NavLink>}
+          {isStaff && <NavLink to="/review">批改</NavLink>}
           {isStaff && <NavLink to="/users">{profile.role === 'admin' ? '帳號與群組' : '學生與群組'}</NavLink>}
           {profile.role === 'admin' && <NavLink to="/admin/import">匯入題庫</NavLink>}
           <button className="link-btn" onClick={signOut}>
