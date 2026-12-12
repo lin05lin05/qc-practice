@@ -83,6 +83,7 @@ export default function ItsHomePage() {
           <h2>ITS 觀念挑戰題</h2>
           <p className="muted">老師指派的小節會列在下面，每個小節 6～9 題，全部選完一次送出，馬上看到解答和解析。答錯的題目會收進「錯題本」，可以再考一次；想測實力可以挑戰「模擬試題」。</p>
           {!isStudent && <p className="warn-text small">老師／管理員是預覽模式：可以作答看解析，但不會留下紀錄。</p>}
+          {profile?.role === 'admin' && <p className="small"><Link className="btn small" to="/admin/its">✏️ 修改題目／上下架</Link></p>}
         </div>
         {isStudent && (
           <div className="its-hero-stats">

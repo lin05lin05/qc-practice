@@ -32,7 +32,9 @@ function menu(role: 'student' | 'teacher' | 'admin', openReports: number): Group
     ]
   return [
     { items: [{ to: '/', label: '總覽', exact: true }] },
-    { title: '題庫', items: [{ to: '/bank', label: 'TQC 題庫' }, { to: '/admin/its', label: 'ITS 題庫' }, { to: '/admin/import', label: '匯入題庫' }] },
+    { title: 'TQC 實戰題', items: [{ to: '/bank', label: '題庫' }] },
+    { title: 'ITS 觀念題', items: [{ to: '/its', label: '題目預覽', exact: true }, { to: '/its/exams', label: '模擬試題' }] },
+    { title: '題庫管理', items: [{ to: '/admin/import', label: '匯入題庫' }, { to: '/admin/its', label: '修改 ITS 題目' }] },
     { title: '管理', items: [{ to: '/admin/reports', label: '問題回報', badge: openReports }, { to: '/users', label: '帳號管理' }] },
   ]
 }
