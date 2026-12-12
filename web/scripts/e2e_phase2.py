@@ -138,8 +138,8 @@ with sync_playwright() as p:
 
     # ── 學生 s001 ──
     login("s001", "stud01")
-    page.wait_for_selector("text=我的任務")
-    check("學生登入後首頁是「我的任務」，依單元分類", page.locator(".unit-card >> text=第1類：基本程式設計").count() == 1)
+    page.wait_for_selector("h2:has-text('TQC 實戰工坊')")
+    check("學生登入後首頁是「TQC 實戰工坊」，依單元分類", page.locator(".unit-card >> text=第1類：基本程式設計").count() == 1)
     check("任務顯示已完成 0 / 10 題", "已完成 0 / 10 題" in page.inner_text(".tasks-head"))
     check("學生看不到指派給別人的 PY201", page.locator("text=PY201").count() == 0)
     check("學生選單沒有指派、帳號管理", page.locator("nav >> text=指派").count() == 0)
@@ -163,7 +163,7 @@ with sync_playwright() as p:
     page.click("text=⬆ 提交")
     try:
         page.wait_for_selector(".submit-box.ok", timeout=30000)
-        check("提交通過跳出 👍 動畫", page.locator(".thumbs-pop").count() == 1)
+        check("提交通過跳出糰糰動畫（沒有讚）", page.locator(".thumbs-pop .mascot").count() == 1 and "👍" not in page.inner_text(".thumbs-pop"))
         page.screenshot(path=f"{SHOTS}/p4_03_thumb.png")
     except Exception:
         print("DEBUG:", page.inner_text(".tests")[:800]); print(backend.calls[-5:]); raise
@@ -179,7 +179,7 @@ with sync_playwright() as p:
     set_code("a = float(input())\n")
     time.sleep(4)  # 等草稿同步到資料庫
     page.goto(SITE + "#/")
-    page.wait_for_selector("text=我的任務")
+    page.wait_for_selector("h2:has-text('TQC 實戰工坊')")
     page.wait_for_function("document.body.innerText.includes('已完成 1 / 10 題')", timeout=10000)
     tasks_text = page.inner_text("body")
     check("任務頁：1 / 10 題已完成，PY102 顯示進行中", "進行中" in tasks_text)
@@ -195,7 +195,7 @@ with sync_playwright() as p:
 
     # ── 學生 s003：只有 PY201 + 第一週作業 ──
     login("s003", "stud03")
-    page.wait_for_selector("text=我的任務")
+    page.wait_for_selector("h2:has-text('TQC 實戰工坊')")
     check("s003 看到兩個單元（第 1 類 10 題 + 第 2 類 PY201）", "已完成 0 / 11 題" in page.inner_text(".tasks-head") and page.locator(".unit-card").count() == 2)
     page.screenshot(path=f"{SHOTS}/p2_02_tasks.png", full_page=True)
     logout()
@@ -243,7 +243,7 @@ with sync_playwright() as p:
     logout()
 
     login("s001", "stud01")
-    page.wait_for_selector("text=我的任務")
+    page.wait_for_selector("h2:has-text('TQC 實戰工坊')")
     check("學生任務頁出現「老師退回 1 題」提醒與「需修改」標籤", "老師退回了 1 題" in page.inner_text("body") and page.locator("text=需修改").count() >= 1)
     check("被退回後完成數變回 0", "已完成 0 / 10 題" in page.inner_text(".tasks-head"))
     page.click("text=整數格式化輸出")
@@ -273,7 +273,7 @@ with sync_playwright() as p:
     logout()
 
     login("s001", "stud01")
-    page.wait_for_selector("text=我的任務")
+    page.wait_for_selector("h2:has-text('TQC 實戰工坊')")
     check("學生看到「✓ 老師已確認」", page.locator("text=✓ 老師已確認").count() == 1)
     logout()
     login("teacher01", "teach123")
@@ -375,7 +375,7 @@ with sync_playwright() as p:
     # ── 管理員總覽 ──
     login("admin", "adminpw")
     page.wait_for_selector("text=各位老師", timeout=15000)
-    check("管理員首頁是總覽，選單是總覽／題庫／問題回報／帳號管理／匯入題庫",
+    check("管理員首頁是總覽，選單是總覽／TQC 題庫／ITS 題庫／問題回報／帳號管理／匯入題庫",
           page.locator("nav >> text=總覽").count() == 1 and page.locator("nav >> text=批改").count() == 0 and page.locator("nav >> text=指派").count() == 0)
     check("總覽列出王老師", page.locator("tr:has-text('王老師')").count() == 1)
     page.screenshot(path=f"{SHOTS}/p5_01_admin_all.png", full_page=True)

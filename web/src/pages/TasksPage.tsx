@@ -74,7 +74,7 @@ export default function TasksPage() {
   return (
     <div className="page narrow">
       <div className="tasks-head">
-        <h2>📚 我的任務</h2>
+        <h2>🔨 TQC 實戰工坊 <span className="muted small">老師指派的上機題</span></h2>
         <span className="muted">已完成 <strong className="ok-text">{done}</strong> / {all.length} 題</span>
       </div>
       {needFix > 0 && <p className="comment-box needs">老師退回了 {needFix} 題要你修改，點進去可以看到評語。</p>}

@@ -31,6 +31,27 @@ export default function ReportButton() {
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [mine, setMine] = useState<MyReport[]>([])
+  const [itsCode, setItsCode] = useState('')
+  const onIts = loc.pathname.startsWith('/its')
+
+  // ITS 題目卡上的「回報這題」會發出 open-report 事件並帶題號
+  useEffect(() => {
+    const h = (e: Event) => {
+      setItsCode((e as CustomEvent<{ itsCode?: string }>).detail?.itsCode ?? '')
+      setTab('new')
+      setOpen(true)
+    }
+    window.addEventListener('open-report', h)
+    return () => window.removeEventListener('open-report', h)
+  }, [])
+
+  // 按 Esc 關閉
+  useEffect(() => {
+    if (!open) return
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [open])
 
   // 目前頁面若是某一題，自動帶入題號
   const m = loc.pathname.match(/^\/(?:q|review\/[^/]+)\/([A-Za-z0-9]+)$/)
@@ -60,9 +81,9 @@ export default function ReportButton() {
   useEffect(() => {
     if (open) {
       setMsg(null)
-      setCategory(questionCode ? '題目內容' : '網站操作')
+      setCategory(questionCode || onIts ? '題目內容' : '網站操作')
     }
-  }, [open, questionCode])
+  }, [open, questionCode, onIts])
 
   if (!profile || profile.role === 'admin') return null
 
@@ -74,13 +95,23 @@ export default function ReportButton() {
       const { data } = await supabase.from('questions').select('id').eq('code', questionCode).maybeSingle()
       questionId = (data as { id: string } | null)?.id ?? null
     }
+    let itsId: string | null = null
+    if (onIts && itsCode.trim()) {
+      const { data } = await supabase.from('its_questions').select('id').eq('code', itsCode.trim()).maybeSingle()
+      itsId = (data as { id: string } | null)?.id ?? null
+      if (!itsId) {
+        setBusy(false)
+        return setMsg({ ok: false, text: `找不到 ITS 題號 ${itsCode.trim()}（題號在每題左上角，例如 1-2-03）` })
+      }
+    }
     const { error } = await supabase.from('reports').insert({
-      reporter_id: profile.id, question_id: questionId, category, message: message.trim(),
+      reporter_id: profile.id, question_id: questionId, its_question_id: itsId, category, message: message.trim(),
       page: `#${loc.pathname}`,
     })
     setBusy(false)
     if (error) return setMsg({ ok: false, text: errText(error) })
     setMessage('')
+    setItsCode('')
     setMsg({ ok: true, text: '已送出，管理員會盡快處理，可以在「我的回報」看到回覆。' })
   }
 
@@ -104,6 +135,11 @@ export default function ReportButton() {
             {tab === 'new' ? (
               <div className="report-form">
                 {questionCode && <p className="muted small">會一併附上目前的題目：<code>{questionCode}</code></p>}
+                {onIts && (
+                  <label className="field">ITS 題號（可空，題號在每題左上角，例如 1-2-03）
+                    <input value={itsCode} onChange={(e) => setItsCode(e.target.value)} placeholder="1-2-03" />
+                  </label>
+                )}
                 <label className="field">
                   問題類型
                   <select value={category} onChange={(e) => setCategory(e.target.value)}>

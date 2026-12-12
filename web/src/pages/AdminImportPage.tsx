@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import type { BankFile } from '../lib/types'
+import { validateItsBank, type ItsBankFile } from '../lib/its'
 
 // 網站內建的題庫檔（public/bank/），之後每轉錄完一批就加進來
 const BUILTIN = [
@@ -84,6 +85,8 @@ export default function AdminImportPage() {
   return (
     <div className="page narrow">
       <h2>📦 匯入題庫</h2>
+      <ItsImport />
+      <h3 className="section-title">🔨 TQC 實戰題</h3>
       <p className="muted">
         以題目代碼（例如 PY101）比對：已存在的題目會更新內容，該題的測資會整批換新；不存在的會新增。學生的提交紀錄不受影響。
       </p>
@@ -122,6 +125,70 @@ export default function AdminImportPage() {
           <button className="btn primary" onClick={doImport} disabled={busy}>
             {busy ? '匯入中…' : '確認匯入'}
           </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+// ITS 觀念選擇題匯入（以題號比對：已存在就更新題目、選項、答案與解析）
+function ItsImport() {
+  const [data, setData] = useState<ItsBankFile | null>(null)
+  const [info, setInfo] = useState<{ newQ: number; upd: number } | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [result, setResult] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+
+  const prepare = async (text: string) => {
+    setError(null)
+    setResult(null)
+    setData(null)
+    let d: ItsBankFile
+    try {
+      d = JSON.parse(text)
+    } catch {
+      return setError('不是有效的 JSON 檔案')
+    }
+    const problem = validateItsBank(d)
+    if (problem) return setError(problem)
+    const { data: ex } = await supabase.from('its_questions').select('code')
+    const have = new Set((ex ?? []).map((r) => r.code))
+    setInfo({ newQ: d.questions.filter((q) => !have.has(q.code)).length, upd: d.questions.filter((q) => have.has(q.code)).length })
+    setData(d)
+  }
+  const loadBuiltin = async () => {
+    const res = await fetch('./bank/its.json')
+    if (!res.ok) return setError(`讀取內建題庫失敗（${res.status}）`)
+    prepare(await res.text())
+  }
+  const doImport = async () => {
+    if (!data) return
+    setBusy(true)
+    const { data: r, error } = await supabase.rpc('its_import', { payload: data })
+    setBusy(false)
+    if (error) return setError(`匯入失敗：${error.message}`)
+    setResult(`ITS 匯入完成：${r.sections} 個小節、${r.questions} 題。`)
+    setData(null)
+  }
+
+  return (
+    <div className="card">
+      <h3>🍡 ITS 觀念選擇題</h3>
+      <p className="muted small">內建 105 題原創觀念題，依 ITS Python 官方考試目標分成 6 個單元、15 個小節（每節 6～9 題），每題都有解析。</p>
+      <button className="btn" onClick={loadBuiltin}>載入 ITS 觀念題（15 小節）</button>
+      <label className="btn small file-btn">上傳 ITS JSON
+        <input type="file" accept="application/json,.json" hidden onChange={async (e) => {
+          const f = e.target.files?.[0]
+          if (f) prepare(await f.text())
+          e.target.value = ''
+        }} />
+      </label>
+      {error && <p className="error">{error}</p>}
+      {result && <p className="success">{result}</p>}
+      {data && info && (
+        <div className="its-import-preview">
+          <p>ITS 匯入前預覽：{data.sections.length} 個小節、{data.questions.length} 題（新增 {info.newQ}、更新 {info.upd}）</p>
+          <button className="btn primary" onClick={doImport} disabled={busy}>{busy ? '匯入中…' : '確認匯入 ITS 題目'}</button>
         </div>
       )}
     </div>

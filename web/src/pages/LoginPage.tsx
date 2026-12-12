@@ -23,8 +23,8 @@ export default function LoginPage() {
     <div className="login-wrap">
       <form className="card login-card" onSubmit={submit}>
         <Mascot size={110} mood={error ? 'think' : 'normal'} className="login-mascot" />
-        <div className="logo big">TQC</div>
-        <h1>程式練習平台</h1>
+        <h1 className="site-title">糰糰程式島</h1>
+        <p className="muted site-sub">TQC 實戰工坊 ・ ITS 觀念糰子鋪</p>
         <label>
           帳號
           <input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" required />

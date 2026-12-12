@@ -85,6 +85,8 @@ class MockBackend:
             return v.isoformat()
         if v.__class__.__name__ == "UUID":
             return str(v)
+        if isinstance(v, list):
+            return [MockBackend._json(x) for x in v]
         return v
 
     # ---------- main entry (Playwright route handler) ----------
@@ -143,8 +145,15 @@ class MockBackend:
         val = cur.fetchone()[0]
         return route.fulfill(json=self._json(val))
 
+    def _coltypes(self, table):
+        self.conn.execute("reset role")
+        return dict(self.conn.execute(
+            "select column_name, data_type from information_schema.columns where table_schema = 'public' and table_name = %s", (table,)).fetchall())
+
     def _table(self, route, table, req, qs, uid):
         assert IDENT.match(table)
+        types = self._coltypes(table)
+        self._val = lambda v, _t=None: Jsonb(v) if isinstance(v, (dict, list)) and (types.get(_t) == "jsonb" if _t else not (isinstance(v, list) and all(isinstance(x, str) for x in v))) else v
         self._as(uid)
         single = "vnd.pgrst.object" in (req.headers.get("accept") or "")
         sel = self._select(qs)
@@ -175,7 +184,7 @@ class MockBackend:
                     tail = f" on conflict ({', '.join(kc)}) do update set " + ", ".join(f'"{c}" = excluded."{c}"' for c in upd)
                 cur = self.conn.execute(
                     f"insert into {table} ({', '.join(cols)}) values ({', '.join(['%s'] * len(cols))}){tail} returning {sel}",
-                    [self._val(it[c]) for c in cols])
+                    [self._val(it[c], c) for c in cols])
                 rows += self._rows(cur)
             if "return=representation" not in (req.headers.get("prefer") or ""):
                 return route.fulfill(status=201, body="")
@@ -183,7 +192,7 @@ class MockBackend:
             body = json.loads(req.post_data or "{}")
             cols = list(body.keys())
             sets = ", ".join(f'"{c}" = %s' for c in cols)
-            rows = self._rows(self.conn.execute(f"update {table} set {sets}{where} returning {sel}", [self._val(body[c]) for c in cols] + args))
+            rows = self._rows(self.conn.execute(f"update {table} set {sets}{where} returning {sel}", [self._val(body[c], c) for c in cols] + args))
             if "return=representation" not in (req.headers.get("prefer") or ""):
                 return route.fulfill(status=204, body="")
         elif m == "DELETE":

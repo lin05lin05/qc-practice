@@ -24,7 +24,7 @@ export async function exportWorkbook(opts: {
 }) {
   const ExcelJS = (await import('exceljs')).default
   const wb = new ExcelJS.Workbook()
-  wb.creator = 'TQC 程式練習平台'
+  wb.creator = '糰糰程式島'
   wb.created = new Date()
   const { students, questions, units, cell, progKey, subKey, questionStats, studentStats } = opts
   const header = (ws: import('exceljs').Worksheet) => {

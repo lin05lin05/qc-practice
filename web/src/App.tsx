@@ -17,6 +17,11 @@ import StatsPage from './pages/StatsPage'
 import AdminOverviewPage from './pages/AdminOverviewPage'
 import AdminReportsPage from './pages/AdminReportsPage'
 import AdminQuestionEditPage from './pages/AdminQuestionEditPage'
+import ItsHomePage from './pages/ItsHomePage'
+import ItsQuizPage from './pages/ItsQuizPage'
+import ItsAttemptPage from './pages/ItsAttemptPage'
+import ItsResultsPage from './pages/ItsResultsPage'
+import ItsAdminPage from './pages/ItsAdminPage'
 
 function RequireAuth({ roles, children }: { roles?: Role[]; children: ReactNode }) {
   const { session, profile, profileError, loading, signOut } = useAuth()
@@ -38,6 +43,11 @@ function RequireAuth({ roles, children }: { roles?: Role[]; children: ReactNode 
 function QuestionRoute() {
   const { code } = useParams()
   return <QuestionPage key={code} />
+}
+
+function ItsQuizRoute() {
+  const { code } = useParams()
+  return <ItsQuizPage key={code} />
 }
 
 // 首頁依角色不同：學生看自己的任務，老師／管理員看題庫
@@ -112,6 +122,12 @@ export default function App() {
               }
             />
             <Route path="/q/:code" element={<QuestionRoute />} />
+            <Route path="/its" element={<ItsHomePage />} />
+            <Route path="/its/s/:code" element={<ItsQuizRoute />} />
+            <Route path="/its/retry" element={<RequireAuth roles={['student']}><ItsQuizPage retry /></RequireAuth>} />
+            <Route path="/its/a/:id" element={<ItsAttemptPage />} />
+            <Route path="/its/results" element={<RequireAuth roles={['teacher', 'admin']}><ItsResultsPage /></RequireAuth>} />
+            <Route path="/admin/its" element={<RequireAuth roles={['admin']}><ItsAdminPage /></RequireAuth>} />
             <Route
               path="/admin/reports"
               element={

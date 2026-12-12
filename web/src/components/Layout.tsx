@@ -22,28 +22,34 @@ export default function Layout() {
       <header className="topbar">
         <div className="brand">
           <Mascot size={36} mood="happy" />
-          <span className="logo">TQC</span>
-          <span className="brand-name">程式練習平台</span>
+          <span className="brand-name">糰糰程式島</span>
           <span className="who">
             {profile.display_name}
             <span className={`role-tag role-${profile.role}`}>{ROLE_LABEL[profile.role]}</span>
           </span>
         </div>
         <nav>
-          {profile.role === 'student' && <NavLink to="/" end>我的任務</NavLink>}
+          {profile.role === 'student' && (
+            <>
+              <NavLink to="/" end>🔨 TQC 實戰工坊</NavLink>
+              <NavLink to="/its">🍡 ITS 觀念糰子鋪</NavLink>
+            </>
+          )}
           {profile.role === 'teacher' && (
             <>
-              <NavLink to="/" end>題庫</NavLink>
+              <NavLink to="/" end>TQC 題庫</NavLink>
               <NavLink to="/assign">指派</NavLink>
               <NavLink to="/review">批改</NavLink>
               <NavLink to="/stats">統計</NavLink>
+              <NavLink to="/its/results">🍡 ITS 成績</NavLink>
               <NavLink to="/users">學生與群組</NavLink>
             </>
           )}
           {profile.role === 'admin' && (
             <>
               <NavLink to="/" end>總覽</NavLink>
-              <NavLink to="/bank">題庫</NavLink>
+              <NavLink to="/bank">TQC 題庫</NavLink>
+              <NavLink to="/admin/its">ITS 題庫</NavLink>
               <NavLink to="/admin/reports">問題回報{openReports > 0 && <span className="nav-badge">{openReports}</span>}</NavLink>
               <NavLink to="/users">帳號管理</NavLink>
               <NavLink to="/admin/import">匯入題庫</NavLink>

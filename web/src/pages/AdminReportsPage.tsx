@@ -13,6 +13,7 @@ interface Report {
   id: string
   reporter_id: string
   question_id: string | null
+  its_question_id: string | null
   category: string
   message: string
   page: string | null
@@ -28,20 +29,23 @@ export default function AdminReportsPage() {
   const [reports, setReports] = useState<Report[]>([])
   const [people, setPeople] = useState<Profile[]>([])
   const [codes, setCodes] = useState<Map<string, string>>(new Map())
+  const [itsCodes, setItsCodes] = useState<Map<string, string>>(new Map())
   const [filter, setFilter] = useState<Status | 'all'>('open')
   const [openId, setOpenId] = useState<string | null>(null)
   const [reply, setReply] = useState('')
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
 
   const load = useCallback(async () => {
-    const [r, p, q] = await Promise.all([
+    const [r, p, q, iq] = await Promise.all([
       supabase.from('reports').select('*').order('created_at', { ascending: false }),
       supabase.from('profiles').select('id, username, display_name, role'),
       supabase.from('questions').select('id, code'),
+      supabase.from('its_questions').select('id, code'),
     ])
     setReports((r.data as Report[]) ?? [])
     setPeople((p.data as Profile[]) ?? [])
     setCodes(new Map(((q.data as { id: string; code: string }[]) ?? []).map((x) => [x.id, x.code])))
+    setItsCodes(new Map(((iq.data as { id: string; code: string }[]) ?? []).map((x) => [x.id, x.code])))
   }, [])
 
   useEffect(() => {
@@ -89,6 +93,7 @@ export default function AdminReportsPage() {
       {shown.map((r) => {
         const who = people.find((p) => p.id === r.reporter_id)
         const code = r.question_id ? codes.get(r.question_id) : null
+        const itsCode = r.its_question_id ? itsCodes.get(r.its_question_id) : null
         const isOpen = openId === r.id
         return (
           <section key={r.id} className="card report-card">
@@ -96,6 +101,7 @@ export default function AdminReportsPage() {
               <span className={`status rs-${r.status}`}>{REPORT_STATUS_LABEL[r.status]}</span>
               <strong>{r.category}</strong>
               {code && <code>{code}</code>}
+              {itsCode && <code>ITS {itsCode}</code>}
               <span className="muted small">{who ? `${who.display_name}（${roleLabel[who.role]}）` : '（帳號已刪除）'} · {fmtDate(r.created_at)}</span>
             </div>
             <p className="report-msg">{r.message}</p>
@@ -105,6 +111,7 @@ export default function AdminReportsPage() {
                 <div className="inline-form">
                   {code && <Link className="btn small" to={`/admin/q/${code}`}>✏️ 修改題目 {code}</Link>}
                   {code && <Link className="btn small" to={`/q/${code}`}>👀 查看題目頁</Link>}
+                  {itsCode && <Link className="btn small" to={`/admin/its?q=${itsCode}`}>✏️ 修改 ITS 題目 {itsCode}</Link>}
                   {r.page && <span className="muted small">回報頁面：{r.page}</span>}
                 </div>
                 <textarea placeholder="回覆給回報者（例如：已修正範例輸出，謝謝回報！）" value={reply} onChange={(e) => setReply(e.target.value)} />
