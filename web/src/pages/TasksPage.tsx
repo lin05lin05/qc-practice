@@ -35,7 +35,9 @@ export default function TasksPage() {
 
   const units = useMemo(() => {
     const map = new Map<string, UnitGroup>()
-    for (const r of rows ?? []) {
+    for (const raw of rows ?? []) {
+      // 舊流程留下的「通過測資」也算已完成
+      const r = raw.status === 'io_passed' ? { ...raw, status: 'completed' as ProgressStatus } : raw
       if (!map.has(r.unit_code)) map.set(r.unit_code, { code: r.unit_code, title: r.unit_title, questions: [] })
       const u = map.get(r.unit_code)!
       const q = u.questions.find((x) => x.id === r.question_id)

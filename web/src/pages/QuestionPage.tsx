@@ -93,7 +93,7 @@ export default function QuestionPage() {
       setCustomInput(tcs[0]?.input ?? '')
       setSolution((s.data as Solution) ?? null)
       const prog = p.data as { status: ProgressStatus; draft_code: string | null } | null
-      if (prog) setProgressStatus(prog.status)
+      if (prog) setProgressStatus(prog.status === 'io_passed' ? 'completed' : prog.status)
       const draft = prog?.draft_code ?? localStorage.getItem(draftKey(profile.id, code)) ?? STARTER
       lastSavedDraft.current = prog?.draft_code ?? null
       replaceSrc(draft)

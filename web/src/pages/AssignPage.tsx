@@ -3,10 +3,19 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { errText, fmtDate, isOverdue } from '../lib/format'
 import type {
-  Assignment, AssignmentRecipient, Group, GroupMember, ProgressRow, Question, StudentProfile, Unit,
+  Assignment, AssignmentRecipient, Group, GroupMember, ProgressStatus, Question, StudentProfile, Unit,
 } from '../lib/types'
+import StatusBadge from '../components/StatusBadge'
 
-// 指派：選單元（可再挑題）→ 選學生（群組可一鍵全選）→ 確認
+type Target = 'unit' | 'questions'
+
+interface ProgressLite {
+  student_id: string
+  question_id: string
+  status: ProgressStatus
+  updated_at: string
+}
+
 export default function AssignPage() {
   const { profile } = useAuth()
   const isAdmin = profile?.role === 'admin'
@@ -17,18 +26,25 @@ export default function AssignPage() {
   const [students, setStudents] = useState<StudentProfile[]>([])
   const [assignments, setAssignments] = useState<Assignment[]>([])
   const [recipients, setRecipients] = useState<AssignmentRecipient[]>([])
+  const [progress, setProgress] = useState<ProgressLite[]>([])
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
 
-  // 表單：unitId -> 勾選的題目 id（空集合以外 = 只指派部分題目）
-  const [pickedUnits, setPickedUnits] = useState<Set<string>>(new Set())
-  const [pickedQs, setPickedQs] = useState<Record<string, Set<string>>>({})
-  const [expandUnit, setExpandUnit] = useState<string | null>(null)
+  // 新增指派表單
+  const [target, setTarget] = useState<Target>('unit')
+  const [unitId, setUnitId] = useState('')
+  const [pickedQs, setPickedQs] = useState<Set<string>>(new Set())
+  const [pickedGroups, setPickedGroups] = useState<Set<string>>(new Set())
   const [pickedStudents, setPickedStudents] = useState<Set<string>>(new Set())
+  const [title, setTitle] = useState('')
   const [due, setDue] = useState('')
   const [busy, setBusy] = useState(false)
 
+  // 進度查看
+  const [viewStudent, setViewStudent] = useState('')
+  const [viewUnit, setViewUnit] = useState('')
+
   const load = useCallback(async () => {
-    const [u, q, g, m, s, a, r] = await Promise.all([
+    const [u, q, g, m, s, a, r, p] = await Promise.all([
       supabase.from('units').select('*').order('sort_order'),
       supabase.from('questions').select('id, unit_id, code, title, sort_order').order('sort_order'),
       supabase.from('groups').select('*').order('created_at'),
@@ -36,6 +52,7 @@ export default function AssignPage() {
       supabase.from('profiles').select('id, username, display_name, role, created_by, created_at').eq('role', 'student').order('username'),
       supabase.from('assignments').select('*').order('created_at', { ascending: false }),
       supabase.from('assignment_recipients').select('*'),
+      supabase.from('question_progress').select('student_id, question_id, status, updated_at'),
     ])
     setUnits((u.data as Unit[]) ?? [])
     setQuestions((q.data as Question[]) ?? [])
@@ -44,6 +61,7 @@ export default function AssignPage() {
     setStudents((s.data as StudentProfile[]) ?? [])
     setAssignments((a.data as Assignment[]) ?? [])
     setRecipients((r.data as AssignmentRecipient[]) ?? [])
+    setProgress((p.data as ProgressLite[]) ?? [])
   }, [])
 
   useEffect(() => {
@@ -57,61 +75,43 @@ export default function AssignPage() {
     [students, members, myGroupIds, isAdmin, profile],
   )
   const myAssignments = useMemo(() => (isAdmin ? assignments : assignments.filter((a) => a.teacher_id === profile?.id)), [assignments, isAdmin, profile])
+  const unitQs = questions.filter((q) => q.unit_id === unitId)
 
-  const toggleSet = (set: Set<string>, id: string) => {
+  const toggle = (set: Set<string>, id: string, setter: (s: Set<string>) => void) => {
     const next = new Set(set)
     if (next.has(id)) next.delete(id)
     else next.add(id)
-    return next
-  }
-  const toggleUnit = (id: string) => {
-    setPickedUnits(toggleSet(pickedUnits, id))
-    if (pickedUnits.has(id) && expandUnit === id) setExpandUnit(null)
-  }
-  const toggleQ = (uid: string, qid: string) => {
-    const unitQs = questions.filter((q) => q.unit_id === uid).map((q) => q.id)
-    const cur = pickedQs[uid] ?? new Set(unitQs) // 預設整個單元全選
-    setPickedQs({ ...pickedQs, [uid]: toggleSet(cur, qid) })
-  }
-  const selectGroup = (gid: string) => {
-    const ids = members.filter((m) => m.group_id === gid).map((m) => m.student_id)
-    const allIn = ids.every((id) => pickedStudents.has(id))
-    const next = new Set(pickedStudents)
-    ids.forEach((id) => (allIn ? next.delete(id) : next.add(id)))
-    setPickedStudents(next)
+    setter(next)
   }
 
   const create = async () => {
     setMsg(null)
-    if (!pickedUnits.size) return setMsg({ ok: false, text: '請選擇至少一個單元' })
-    if (!pickedStudents.size) return setMsg({ ok: false, text: '請選擇至少一位學生' })
+    if (!unitId) return setMsg({ ok: false, text: '請先選擇單元' })
+    if (target === 'questions' && !pickedQs.size) return setMsg({ ok: false, text: '請至少勾選一題' })
+    if (!pickedGroups.size && !pickedStudents.size) return setMsg({ ok: false, text: '請選擇要指派給哪些群組或學生' })
     setBusy(true)
-    const base = { teacher_id: profile!.id, title: null, due_at: due ? new Date(due).toISOString() : null }
-    const rows: { teacher_id: string; title: null; due_at: string | null; unit_id: string | null; question_id: string | null }[] = []
-    for (const uid of pickedUnits) {
-      const unitQs = questions.filter((q) => q.unit_id === uid)
-      const sel = pickedQs[uid]
-      if (!sel || sel.size === unitQs.length) rows.push({ ...base, unit_id: uid, question_id: null })
-      else unitQs.filter((q) => sel.has(q.id)).forEach((q) => rows.push({ ...base, unit_id: null, question_id: q.id }))
-    }
-    if (!rows.length) {
-      setBusy(false)
-      return setMsg({ ok: false, text: '選擇的單元裡沒有勾選任何題目' })
-    }
+    const base = { teacher_id: profile!.id, title: title.trim() || null, due_at: due ? new Date(due).toISOString() : null }
+    const rows: { teacher_id: string; title: string | null; due_at: string | null; unit_id: string | null; question_id: string | null }[] =
+      target === 'unit'
+        ? [{ ...base, unit_id: unitId, question_id: null }]
+        : [...pickedQs].map((qid) => ({ ...base, unit_id: null, question_id: qid }))
     const { data, error } = await supabase.from('assignments').insert(rows).select('id')
     if (error || !data) {
       setBusy(false)
       return setMsg({ ok: false, text: errText(error) })
     }
-    const recs = data.flatMap((a) => [...pickedStudents].map((sid) => ({ assignment_id: a.id, student_id: sid })))
+    const recs = data.flatMap((a) => [
+      ...[...pickedGroups].map((gid) => ({ assignment_id: a.id, group_id: gid })),
+      ...[...pickedStudents].map((sid) => ({ assignment_id: a.id, student_id: sid })),
+    ])
     const { error: e2 } = await supabase.from('assignment_recipients').insert(recs)
     setBusy(false)
     if (e2) return setMsg({ ok: false, text: errText(e2) })
-    setMsg({ ok: true, text: `已指派給 ${pickedStudents.size} 位學生` })
-    setPickedUnits(new Set())
-    setPickedQs({})
-    setExpandUnit(null)
+    setMsg({ ok: true, text: `指派完成（${rows.length} 項）` })
+    setPickedQs(new Set())
+    setPickedGroups(new Set())
     setPickedStudents(new Set())
+    setTitle('')
     setDue('')
     load()
   }
@@ -123,7 +123,44 @@ export default function AssignPage() {
     load()
   }
 
-  const label = (a: Assignment) => {
+  // ── 進度查看：某位學生被指派了哪些題目（依單元分組） ──
+  const assignedFor = useCallback(
+    (sid: string) => {
+      const groupIds = new Set(members.filter((m) => m.student_id === sid).map((m) => m.group_id))
+      const mine = myAssignments.filter((a) =>
+        recipients.some((r) => r.assignment_id === a.id && (r.student_id === sid || (r.group_id && groupIds.has(r.group_id)))),
+      )
+      const qids = new Set<string>()
+      const dueByQ = new Map<string, string>()
+      for (const a of mine) {
+        const qs = a.unit_id ? questions.filter((q) => q.unit_id === a.unit_id) : questions.filter((q) => q.id === a.question_id)
+        for (const q of qs) {
+          qids.add(q.id)
+          if (a.due_at && (!dueByQ.has(q.id) || a.due_at < dueByQ.get(q.id)!)) dueByQ.set(q.id, a.due_at)
+        }
+      }
+      return { qids, dueByQ }
+    },
+    [members, myAssignments, recipients, questions],
+  )
+
+  const view = useMemo(() => {
+    if (!viewStudent) return null
+    const { qids, dueByQ } = assignedFor(viewStudent)
+    const statusOf = (qid: string): ProgressStatus => {
+      const p = progress.find((x) => x.student_id === viewStudent && x.question_id === qid)
+      return p ? (p.status === 'io_passed' ? 'completed' : p.status) : 'not_started'
+    }
+    return units
+      .filter((u) => !viewUnit || u.id === viewUnit)
+      .map((u) => ({
+        unit: u,
+        qs: questions.filter((q) => q.unit_id === u.id && qids.has(q.id)).map((q) => ({ q, status: statusOf(q.id), due: dueByQ.get(q.id) ?? null })),
+      }))
+      .filter((x) => x.qs.length > 0)
+  }, [viewStudent, viewUnit, assignedFor, progress, units, questions])
+
+  const targetLabel = (a: Assignment) => {
     if (a.unit_id) {
       const u = units.find((x) => x.id === a.unit_id)
       return u ? `${u.code} ${u.title}` : '（單元已刪除）'
@@ -131,145 +168,147 @@ export default function AssignPage() {
     const q = questions.find((x) => x.id === a.question_id)
     return q ? `${q.code} ${q.title}` : '（題目已刪除）'
   }
-  const recipientCount = (a: Assignment) => {
-    const ids = new Set<string>()
-    recipients.filter((r) => r.assignment_id === a.id).forEach((r) => {
-      if (r.student_id) ids.add(r.student_id)
-      if (r.group_id) members.filter((m) => m.group_id === r.group_id).forEach((m) => ids.add(m.student_id))
-    })
-    return ids.size
-  }
+  const recipientLabel = (a: Assignment) =>
+    recipients
+      .filter((r) => r.assignment_id === a.id)
+      .map((r) => r.group_id
+        ? `👥 ${groups.find((g) => g.id === r.group_id)?.name ?? '（群組已刪除）'}`
+        : students.find((s) => s.id === r.student_id)?.display_name ?? '（學生已刪除）')
+      .join('、')
 
   return (
-    <div className="page narrow">
-      <h2>指派</h2>
+    <div className="page">
+      <h2>指派題目</h2>
       {msg && <p className={msg.ok ? 'success' : 'error'}>{msg.text}</p>}
 
       <section className="card assign-form">
-        <div className="step-title">選擇單元</div>
-        <div className="pick-grid">
-          {units.map((u) => {
-            const on = pickedUnits.has(u.id)
-            const total = questions.filter((q) => q.unit_id === u.id).length
-            const sel = pickedQs[u.id]
-            return (
-              <div key={u.id} className={`pick ${on ? 'on' : ''}`}>
-                <label>
-                  <input type="checkbox" checked={on} onChange={() => toggleUnit(u.id)} />
-                  <span className="unit-code">{u.code}</span> {u.title.replace(/^第\d+類：/, '')}
-                </label>
-                {on && (
-                  <button className="link-btn small" onClick={() => setExpandUnit(expandUnit === u.id ? null : u.id)}>
-                    {sel && sel.size !== total ? `已選 ${sel.size}/${total} 題` : `全部 ${total} 題`} ▾
-                  </button>
-                )}
+        <h3>新增指派</h3>
+        <div className="form-row">
+          <label className="field-label">1. 指派內容</label>
+          <div>
+            <label className="radio"><input type="radio" checked={target === 'unit'} onChange={() => setTarget('unit')} /> 整個單元</label>
+            <label className="radio"><input type="radio" checked={target === 'questions'} onChange={() => setTarget('questions')} /> 指定題目</label>
+            <select value={unitId} onChange={(e) => { setUnitId(e.target.value); setPickedQs(new Set()) }}>
+              <option value="">選擇單元…</option>
+              {units.map((u) => <option key={u.id} value={u.id}>{u.code} {u.title}</option>)}
+            </select>
+            {target === 'questions' && unitId && (
+              <div className="check-grid">
+                {unitQs.map((q) => (
+                  <label key={q.id} className="check">
+                    <input type="checkbox" checked={pickedQs.has(q.id)} onChange={() => toggle(pickedQs, q.id, setPickedQs)} />
+                    <code>{q.code}</code> {q.title}
+                  </label>
+                ))}
               </div>
-            )
-          })}
-        </div>
-        {expandUnit && pickedUnits.has(expandUnit) && (
-          <div className="q-picker">
-            {questions.filter((q) => q.unit_id === expandUnit).map((q) => {
-              const sel = pickedQs[expandUnit]
-              return (
-                <label key={q.id} className="check">
-                  <input type="checkbox" checked={!sel || sel.has(q.id)} onChange={() => toggleQ(expandUnit, q.id)} />
-                  <code>{q.code}</code> {q.title}
-                </label>
-              )
-            })}
+            )}
           </div>
-        )}
-
-        <div className="step-title">選擇學生 <span className="muted small">已選 {pickedStudents.size} 位</span></div>
-        {!myStudents.length && <p className="muted">還沒有學生，請先到「學生與群組」建立。</p>}
-        {myStudents.length > 0 && (
-          <>
-            <div className="quick-select">
-              <button className="btn small" onClick={() => setPickedStudents(pickedStudents.size === myStudents.length ? new Set() : new Set(myStudents.map((s) => s.id)))}>
-                {pickedStudents.size === myStudents.length ? '取消全選' : '全部學生'}
-              </button>
-              {myGroups.map((g) => (
-                <button key={g.id} className="btn small" onClick={() => selectGroup(g.id)}>{g.name}</button>
-              ))}
-            </div>
-            <div className="pick-grid students">
-              {myStudents.map((s) => (
-                <label key={s.id} className={`pick ${pickedStudents.has(s.id) ? 'on' : ''}`}>
-                  <input type="checkbox" checked={pickedStudents.has(s.id)} onChange={() => setPickedStudents(toggleSet(pickedStudents, s.id))} />
-                  {s.display_name} <span className="muted small">{s.username}</span>
-                </label>
-              ))}
-            </div>
-          </>
-        )}
-
-        <div className="assign-foot">
-          <label className="muted small">截止時間（選填）<input type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} /></label>
-          <button className="btn primary" onClick={create} disabled={busy}>{busy ? '指派中…' : '確認指派'}</button>
         </div>
+
+        <div className="form-row">
+          <label className="field-label">2. 指派對象</label>
+          <div>
+            {!myGroups.length && !myStudents.length && <p className="muted">還沒有群組或學生，請先到「學生與群組」建立。</p>}
+            {myGroups.length > 0 && (
+              <div className="check-grid">
+                {myGroups.map((g) => (
+                  <label key={g.id} className="check">
+                    <input type="checkbox" checked={pickedGroups.has(g.id)} onChange={() => toggle(pickedGroups, g.id, setPickedGroups)} />
+                    👥 {g.name}（{members.filter((m) => m.group_id === g.id).length} 人）
+                  </label>
+                ))}
+              </div>
+            )}
+            {myStudents.length > 0 && (
+              <details>
+                <summary className="muted">或個別選擇學生（{pickedStudents.size} 位已選）</summary>
+                <div className="check-grid">
+                  {myStudents.map((s) => (
+                    <label key={s.id} className="check">
+                      <input type="checkbox" checked={pickedStudents.has(s.id)} onChange={() => toggle(pickedStudents, s.id, setPickedStudents)} />
+                      {s.display_name} <span className="muted">{s.username}</span>
+                    </label>
+                  ))}
+                </div>
+              </details>
+            )}
+          </div>
+        </div>
+
+        <div className="form-row">
+          <label className="field-label">3. 其他（選填）</label>
+          <div className="inline-form">
+            <input placeholder="指派名稱，例：第一週作業" value={title} onChange={(e) => setTitle(e.target.value)} />
+            <label className="muted">截止時間 <input type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} /></label>
+          </div>
+        </div>
+        <button className="btn primary" onClick={create} disabled={busy}>{busy ? '指派中…' : '確認指派'}</button>
       </section>
 
-      <h3>已指派</h3>
-      {!myAssignments.length && <p className="muted">還沒有指派。</p>}
-      {myAssignments.map((a) => (
-        <AssignmentRow key={a.id} a={a} label={label(a)} count={recipientCount(a)} onDelete={() => remove(a)} />
-      ))}
-    </div>
-  )
-}
-
-function AssignmentRow({ a, label, count, onDelete }: { a: Assignment; label: string; count: number; onDelete: () => void }) {
-  const [open, setOpen] = useState(false)
-  const [rows, setRows] = useState<ProgressRow[] | null>(null)
-  const [err, setErr] = useState<string | null>(null)
-
-  const toggle = async () => {
-    const next = !open
-    setOpen(next)
-    if (next) {
-      const { data, error } = await supabase.rpc('assignment_progress', { p_assignment_id: a.id })
-      if (error) setErr(errText(error))
-      else setRows(data as ProgressRow[])
-    }
-  }
-  const done = rows?.filter((r) => r.total > 0 && r.completed === r.total).length
-
-  return (
-    <div className="card assignment-card">
-      <div className="assignment-head">
-        <button className="link-btn strong" onClick={toggle}>{open ? '▾' : '▸'} {label}</button>
-        <span className="muted small">
-          {count} 位學生 · {fmtDate(a.created_at, false)}
-          {a.due_at && <> · <span className={isOverdue(a.due_at) ? 'bad-text' : ''}>截止 {fmtDate(a.due_at)}</span></>}
-        </span>
-        <button className="link-btn danger small" onClick={onDelete}>刪除</button>
-      </div>
-      {open && (
-        <div className="progress-table">
-          {err && <p className="error">{err}</p>}
-          {rows && !rows.length && <p className="muted">這個指派目前沒有學生。</p>}
-          {rows && rows.length > 0 && (
-            <>
-              <p className="small">全部完成：<strong>{done}</strong> / {rows.length} 人</p>
+      {/* ── 學生進度 ── */}
+      <section className="card">
+        <h3>學生進度</h3>
+        <div className="inline-form">
+          <select value={viewStudent} onChange={(e) => setViewStudent(e.target.value)}>
+            <option value="">選擇學生…</option>
+            {myStudents.map((s) => <option key={s.id} value={s.id}>{s.display_name}（{s.username}）</option>)}
+          </select>
+          <select value={viewUnit} onChange={(e) => setViewUnit(e.target.value)} disabled={!viewStudent}>
+            <option value="">全部單元</option>
+            {units.map((u) => <option key={u.id} value={u.id}>{u.code} {u.title}</option>)}
+          </select>
+          <button className="btn small" onClick={load}>重新整理</button>
+        </div>
+        {!viewStudent && <p className="muted">選擇一位學生，查看他每個單元、每一題的完成狀態。</p>}
+        {view && !view.length && <p className="muted">{viewUnit ? '這個單元沒有指派給這位學生。' : '這位學生還沒有被指派題目。'}</p>}
+        {view?.map(({ unit, qs }) => {
+          const done = qs.filter((x) => x.status === 'completed').length
+          return (
+            <div key={unit.id} className="student-unit">
+              <div className="student-unit-head">
+                <span className="unit-code">{unit.code}</span>
+                <strong>{unit.title}</strong>
+                <span className="bar"><span className="bar-fill" style={{ width: `${(done / qs.length) * 100}%` }} /></span>
+                <span className="muted small">{done} / {qs.length}</span>
+              </div>
               <table className="data-table">
                 <tbody>
-                  {rows.map((r) => (
-                    <tr key={r.student_id}>
-                      <td>{r.display_name} <span className="muted small">{r.username}</span></td>
-                      <td>
-                        <span className="bar"><span className="bar-fill" style={{ width: `${r.total ? (r.completed / r.total) * 100 : 0}%` }} /></span>
-                        {r.completed} / {r.total}
-                      </td>
-                      <td className="muted small">{r.last_activity ? fmtDate(r.last_activity) : '尚未開始'}</td>
+                  {qs.map(({ q, status, due }) => (
+                    <tr key={q.id}>
+                      <td className="w-code"><code>{q.code}</code></td>
+                      <td>{q.title}</td>
+                      <td className="muted small">{due && status !== 'completed' ? <span className={isOverdue(due) ? 'bad-text' : ''}>截止 {fmtDate(due)}</span> : ''}</td>
+                      <td className="right"><StatusBadge status={status} /></td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-            </>
-          )}
-        </div>
-      )}
+            </div>
+          )
+        })}
+      </section>
+
+      {/* ── 指派紀錄（收合，供刪除） ── */}
+      <details className="card history">
+        <summary><strong>指派紀錄</strong> <span className="muted small">（{myAssignments.length} 筆，可在這裡刪除）</span></summary>
+        {!myAssignments.length && <p className="muted">還沒有指派。</p>}
+        <table className="data-table">
+          <tbody>
+            {myAssignments.map((a) => (
+              <tr key={a.id}>
+                <td>
+                  <div>{a.title ? <><strong>{a.title}</strong> · </> : null}{targetLabel(a)}</div>
+                  <div className="muted small">
+                    對象：{recipientLabel(a) || '（無）'} · {fmtDate(a.created_at, false)}
+                    {a.due_at && <> · 截止 {fmtDate(a.due_at)}</>}
+                  </div>
+                </td>
+                <td className="right"><button className="link-btn danger small" onClick={() => remove(a)}>刪除</button></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
     </div>
   )
 }

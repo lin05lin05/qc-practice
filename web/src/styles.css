@@ -260,3 +260,10 @@ label.pick { flex-direction: row; align-items: center; gap: 6px; }
 .assignment-head { gap: 12px; }
 .assignment-head .muted { margin-left: auto; }
 .unit-card .bar { flex: none; }
+.student-unit { margin-top: 16px; }
+.student-unit-head { display: flex; align-items: center; gap: 10px; padding-bottom: 4px; }
+.student-unit-head .bar { margin-left: auto; }
+.data-table .w-code { width: 70px; }
+.data-table .right { text-align: right; }
+details.history summary { cursor: pointer; }
+details.history[open] summary { margin-bottom: 8px; }
