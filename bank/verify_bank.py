@@ -38,12 +38,15 @@ def main(module_name, out_path):
         compare = q.get("compare", "normalized")
         cases = []
         order = 0
-        for kind, items in (("sample", q["samples"]), ("hidden", [(h, None) for h in q["hidden"]])):
+        hidden_items = [(h, None) if isinstance(h, str) else (h[0], None, h[1]) for h in q["hidden"]]
+        check_files = q.get("check_files", [])  # 每筆測資都要檢查的輸出檔（例如 write.txt）
+        for kind, items in (("sample", q["samples"]), ("hidden", hidden_items)):
             for item in items:
                 stdin, expected = item[0], item[1]
-                fb = item[2] if len(item) > 2 else q.get("files_before", {})
+                fb = item[2] if len(item) > 2 and item[2] is not None else q.get("files_before", {})
                 fa_expected = item[3] if len(item) > 3 else None
-                res = run_with_timeout(q["solution"], stdin, io_mode, fb, list((fa_expected or {}).keys()))
+                fa_names = list((fa_expected or {}).keys()) or check_files
+                res = run_with_timeout(q["solution"], stdin, io_mode, fb, fa_names)
                 if res["error_type"]:
                     problems.append(f"{q['code']} {kind}#{order}: 參考解答出錯 {res['error_type']}\n{res['stderr']}")
                     continue
@@ -60,7 +63,7 @@ def main(module_name, out_path):
                     "is_sample": kind == "sample",
                     "compare": compare,
                     "files_before": fb or None,
-                    "files_after": fa_expected or (res["files"] if res["files"] else None),
+                    "files_after": ({n: res["files"].get(n) for n in fa_names} if fa_names else None),
                     "sort_order": order,
                 })
                 order += 1

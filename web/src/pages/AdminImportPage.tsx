@@ -6,6 +6,7 @@ import type { BankFile } from '../lib/types'
 const BUILTIN = [
   { file: 'units_1_3.json', label: '第 1～3 類（30 題）' },
   { file: 'units_4_6.json', label: '第 4～6 類（30 題）' },
+  { file: 'units_7_9.json', label: '第 7～9 類（30 題）' },
 ]
 
 interface Preview {

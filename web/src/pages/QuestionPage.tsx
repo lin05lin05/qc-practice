@@ -295,7 +295,13 @@ export default function QuestionPage() {
             <div className="io-label">輸入</div>
             <pre className="io">{c.input || '（無）'}</pre>
             <div className="io-label">輸出</div>
-            <pre className="io">{c.expected_output}</pre>
+            <pre className="io">{c.expected_output || '（沒有螢幕輸出）'}</pre>
+            {c.files_after && Object.entries(c.files_after).map(([name, content]) => (
+              <div key={name}>
+                <div className="io-label">執行後檔案 {name} 的內容</div>
+                <pre className="io">{content}</pre>
+              </div>
+            ))}
           </div>
         ))}
 

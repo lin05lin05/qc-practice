@@ -149,7 +149,7 @@ with sync_playwright() as p:
     check("PY309 用空白取代 Tab 也能通過（忽略空白比對）", True)
 
     # 互動式題目：用參考解答跑 PY609、PY610
-    for code in ("PY609", "PY610"):
+    for code in ("PY609", "PY610", "PY708"):
         page.goto(f"http://localhost:4173/#/q/{code}")
         page.wait_for_selector("text=Python 已就緒", timeout=60000)
         check(f"{code} 顯示互動式輸入說明", page.locator("text=互動式輸入").count() >= 1)
@@ -159,6 +159,18 @@ with sync_playwright() as p:
         page.wait_for_selector(".pass-line", timeout=20000)
         check(f"{code} 參考解答通過（提示字＋輸入回顯）", True)
     page.screenshot(path=f"{SHOTS}/05_interactive.png")
+
+    # 第 9 類檔案題：範例顯示檔案內容，參考解答以「全部測資（含隱藏）」通過
+    for code in ("PY901", "PY905", "PY910"):
+        page.goto(f"http://localhost:4173/#/q/{code}")
+        page.wait_for_selector("text=Python 已就緒", timeout=60000)
+        page.click("text=參考解答（老師專用）")
+        page.click("text=載入到編輯器試跑")
+        page.click("text=✔ 全部測資（含隱藏）")
+        page.wait_for_selector(".pass-line", timeout=30000)
+        check(f"{code} 檔案題參考解答通過全部測資", "全部測資通過" in page.inner_text(".pass-line"))
+    check("PY910 範例顯示 read.dat 內容", page.locator("text=檔案 read.dat").count() >= 1)
+    page.screenshot(path=f"{SHOTS}/06_file.png")
 
     # 匯入頁
     page.goto("http://localhost:4173/#/admin/import")

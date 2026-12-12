@@ -1,0 +1,6 @@
+Python is a popular programming language that was originally created by Guido van Rossum and released in 1991.
+Developers widely use Python for website development, data analysis, artificial intelligence, scientific computing and automation.
+Python programs are truly readable because indentation, instead of curly braces, defines every block of statements.
+Many beginners choose Python as their first language since the syntax is simple and the community is very helpful.
+The TQC certification examines basic skills including variables, loops, functions, lists, sets, strings and file handling.
+Practice often every day and so you will gradually become a confident programmer capable of solving practical problems.
