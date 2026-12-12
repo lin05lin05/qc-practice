@@ -15,6 +15,8 @@ import ReviewListPage from './pages/ReviewListPage'
 import ReviewPage from './pages/ReviewPage'
 import StatsPage from './pages/StatsPage'
 import AdminOverviewPage from './pages/AdminOverviewPage'
+import AdminReportsPage from './pages/AdminReportsPage'
+import AdminQuestionEditPage from './pages/AdminQuestionEditPage'
 
 function RequireAuth({ roles, children }: { roles?: Role[]; children: ReactNode }) {
   const { session, profile, profileError, loading, signOut } = useAuth()
@@ -110,6 +112,22 @@ export default function App() {
               }
             />
             <Route path="/q/:code" element={<QuestionRoute />} />
+            <Route
+              path="/admin/reports"
+              element={
+                <RequireAuth roles={['admin']}>
+                  <AdminReportsPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/admin/q/:code"
+              element={
+                <RequireAuth roles={['admin']}>
+                  <AdminQuestionEditPage />
+                </RequireAuth>
+              }
+            />
             <Route
               path="/admin/import"
               element={

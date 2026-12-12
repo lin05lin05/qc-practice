@@ -83,7 +83,7 @@ with sync_playwright() as p:
     page.fill("input[placeholder^='密碼']", "teach123")
     page.click("button:text-is('建立')")
     page.wait_for_selector("text=已建立老師帳號 teacher01")
-    check("管理員建立老師帳號", page.locator("td:has-text('王老師')").count() == 1)
+    check("管理員建立老師帳號（帳密清單也列出）", page.locator(".cred-panel td:has-text('王老師')").count() == 1 and page.locator("td:has-text('王老師')").count() == 2)
     logout()
 
     # ── 老師 ──
@@ -316,23 +316,66 @@ with sync_playwright() as p:
 
     page.goto(SITE + "#/users")
     page.wait_for_selector("text=學生帳號")
-    prompt_answer["v"] = "newpass9"
     page.locator("tr:has-text('林小華') >> text=重設密碼").click()
     page.wait_for_selector("text=已重設 s002 的密碼")
-    check("老師重設學生密碼", True)
+    pw = page.inner_text(".cred-panel tr:has-text('s002') code.pw").strip()
+    check(f"重設密碼自動產生 6 碼新密碼並列在帳密清單（{pw}）", len(pw) == 6)
+    page.check("tr:has-text('陳小明') td.w-check input")
+    page.check("tr:has-text('黃小美') td.w-check input")
+    page.click("text=幫已選的 2 位重設密碼")
+    page.wait_for_selector("text=已重設 2 位的密碼", timeout=15000)
+    check("多選重設：清單共 3 筆", page.locator(".cred-panel tbody tr").count() == 3)
+    pw3 = page.inner_text(".cred-panel tr:has-text('s003') code.pw").strip()
+    with page.expect_download(timeout=30000) as dl:
+        page.click("text=⬇ 下載 Excel")
+    cpath = f"{SHOTS}/creds.xlsx"
+    dl.value.save_as(cpath)
+    import openpyxl
+    cw = openpyxl.load_workbook(cpath).active
+    cvals = [[str(x) for x in r] for r in cw.iter_rows(values_only=True)]
+    check("帳密 Excel 含 s002 與新密碼", any("s002" in r and pw in r for r in cvals))
+    with page.expect_popup(timeout=10000) as pop:
+        page.click("text=🖨 列印帳號卡")
+    pp = pop.value
+    pp.wait_for_load_state()
+    check("列印帳號卡視窗有 3 張卡片", pp.locator(".grid > .card").count() == 3)
+    pp.screenshot(path=f"{SHOTS}/p6_cards.png", full_page=True)
+    pp.close()
+    page.screenshot(path=f"{SHOTS}/p6_creds.png", full_page=True)
+    logout()
+    login("s002", pw)
+    check("學生用新密碼登入成功", True)
+    page.goto(SITE + "#/q/PY101")
+    page.wait_for_selector(".cm-content", timeout=15000)
+    page.click(".report-fab")
+    page.wait_for_selector("text=回報問題給管理員")
+    check("回報視窗自動帶入題號 PY101", page.locator(".modal code:text-is('PY101')").count() == 1)
+    page.fill(".modal textarea", "範例輸出好像少了一行")
+    page.screenshot(path=f"{SHOTS}/p6_report.png")
+    page.click("text=送出回報")
+    page.wait_for_selector("text=已送出", timeout=10000)
+    check("學生送出回報", True)
+    page.click(".modal .seg >> text=我的回報")
+    page.wait_for_selector(".report-item", timeout=10000)
+    check("我的回報顯示待處理", page.locator(".report-item >> text=待處理").count() == 1)
+    page.click(".modal-backdrop", position={"x": 5, "y": 5})
+    logout()
+    login("teacher01", "teach123")
+    page.goto(SITE + "#/users")
+    page.wait_for_selector("text=學生帳號")
     page.locator("tr:has-text('林小華') >> text=刪除").click()
     page.wait_for_selector("text=已刪除 s002")
     check("老師刪除學生", page.locator("td:has-text('林小華')").count() == 0)
     logout()
 
-    login("s003", "stud03")
+    login("s003", pw3)
     check("學生帳號可正常再次登入", True)
     logout()
 
     # ── 管理員總覽 ──
     login("admin", "adminpw")
     page.wait_for_selector("text=各位老師", timeout=15000)
-    check("管理員首頁是總覽，選單只有總覽／題庫／帳號管理／匯入題庫",
+    check("管理員首頁是總覽，選單是總覽／題庫／問題回報／帳號管理／匯入題庫",
           page.locator("nav >> text=總覽").count() == 1 and page.locator("nav >> text=批改").count() == 0 and page.locator("nav >> text=指派").count() == 0)
     check("總覽列出王老師", page.locator("tr:has-text('王老師')").count() == 1)
     page.screenshot(path=f"{SHOTS}/p5_01_admin_all.png", full_page=True)
@@ -345,6 +388,36 @@ with sync_playwright() as p:
     page.wait_for_selector("td:has-text('個群組')", timeout=10000)
     page.screenshot(path=f"{SHOTS}/p5_03_admin_users.png", full_page=True)
     check("管理員帳號頁：老師列顯示班級摘要，學生帳號收合", page.locator("td:has-text('個群組')").count() == 1 and page.locator("details.history").count() == 1)
+
+    # ── 管理員處理回報、修改題目 ──
+    page.goto(SITE + "#/")
+    page.wait_for_selector("nav .nav-badge", timeout=10000)
+    check("選單「問題回報」有待處理數字 1", page.inner_text("nav .nav-badge").strip() == "1")
+    page.goto(SITE + "#/admin/reports")
+    page.wait_for_selector("text=範例輸出好像少了一行", timeout=10000)
+    check("回報列在管理員頁（回報者帳號已刪除仍保留）", page.locator(".report-card").count() == 1)
+    page.screenshot(path=f"{SHOTS}/p6_admin_reports.png", full_page=True)
+    page.click(".report-card .report-item-head")
+    page.fill(".report-card textarea", "已修正，謝謝！")
+    page.click("text=回覆並標記已解決")
+    page.wait_for_selector("text=沒有待處理的回報", timeout=10000)
+    check("管理員回覆並標記已解決", True)
+    page.goto(SITE + "#/admin/q/PY101")
+    page.wait_for_selector("text=用參考解答檢查", timeout=15000)
+    title = page.locator(".edit-form input >> nth=0")
+    title.fill(title.input_value() + "（已修正）")
+    page.click("text=用參考解答檢查")
+    page.wait_for_selector("text=全部測資都和參考解答的輸出一致", timeout=90000)
+    check("題目編輯器：參考解答通過全部測資", True)
+    page.screenshot(path=f"{SHOTS}/p6_edit.png", full_page=True)
+    page.click(".save-bar button")
+    try:
+        page.wait_for_selector("text=已儲存", timeout=10000)
+    except Exception:
+        print("DEBUG save:", [t for t in page.locator(".error").all_inner_texts()], backend.calls[-6:]); raise
+    page.goto(SITE + "#/q/PY101")
+    page.wait_for_selector("h2:has-text('（已修正）')", timeout=10000)
+    check("修改後題目頁顯示新標題", True)
 
     check("過程中沒有 JavaScript 錯誤", not errors)
     if errors:

@@ -261,6 +261,7 @@ export default function QuestionPage() {
         <h2>
           <span className="q-code">{question.code}</span> {question.title}
         </h2>
+        {profile?.role === 'admin' && <Link className="btn small edit-link" to={`/admin/q/${question.code}`}>✏️ 修改這題</Link>}
         {!isStaff && review && (
           <div className={`comment-box ${review.review === 'needs_revision' ? 'needs' : 'approved'}`}>
             <strong>{review.review === 'needs_revision' ? '老師批改：需修改' : '老師批改：通過 ✓'}</strong>

@@ -156,11 +156,25 @@ class MockBackend:
             body = json.loads(req.post_data or "[]")
             items = body if isinstance(body, list) else [body]
             rows = []
+            prefer = req.headers.get("prefer") or ""
+            conflict = ""
+            if "resolution=merge-duplicates" in prefer:
+                keys = qs.get("on_conflict", [None])[0]
+                if not keys:
+                    keys = ",".join(r[0] for r in self.conn.execute(
+                        "select a.attname from pg_index i join pg_attribute a on a.attrelid = i.indrelid and a.attnum = any(i.indkey) "
+                        "where i.indrelid = %s::regclass and i.indisprimary", (table,)).fetchall())
+                conflict = keys
             for it in items:
                 cols = list(it.keys())
                 assert all(IDENT.match(c) for c in cols)
+                tail = ""
+                if conflict:
+                    kc = [k.strip() for k in conflict.split(",")]
+                    upd = [c for c in cols if c not in kc]
+                    tail = f" on conflict ({', '.join(kc)}) do update set " + ", ".join(f'"{c}" = excluded."{c}"' for c in upd)
                 cur = self.conn.execute(
-                    f"insert into {table} ({', '.join(cols)}) values ({', '.join(['%s'] * len(cols))}) returning {sel}",
+                    f"insert into {table} ({', '.join(cols)}) values ({', '.join(['%s'] * len(cols))}){tail} returning {sel}",
                     [self._val(it[c]) for c in cols])
                 rows += self._rows(cur)
             if "return=representation" not in (req.headers.get("prefer") or ""):

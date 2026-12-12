@@ -187,6 +187,22 @@ check("其他老師的統計看不到別班學生", all(str(k[0]) != str(s1) for
 as_user(str(s1))
 expect_error("學生不能查看統計", "select * from submission_stats()", contains="只有老師")
 
+# ── 問題回報 ──
+as_user(str(s1))
+conn.execute("insert into reports (reporter_id, question_id, category, message) values (%s, %s, '測資或答案', '範例輸出好像少一個空格')", (s1, qid101))
+expect_error("不能冒用別人名義回報", "insert into reports (reporter_id, category, message) values (%s, '其他', 'x')", t1, contains="row-level security")
+expect_error("回報時不能自己填管理員回覆", "insert into reports (reporter_id, category, message, admin_reply) values (%s, '其他', 'x', '已修正')", s1, contains="row-level security")
+as_user(str(s3))
+check("學生看不到別人的回報", q("select count(*) from reports")[0][0] == 0)
+as_user(str(t1))
+check("老師也看不到學生的回報（只有管理員看得到）", q("select count(*) from reports")[0][0] == 0)
+conn.execute("update reports set status='resolved'")
+as_user(admin)
+check("管理員看得到全部回報，老師改不了狀態", q("select status from reports")[0][0] == "open")
+conn.execute("update reports set status='resolved', admin_reply='已修正範例輸出', handled_by=%s", (admin,))
+as_user(str(s1))
+check("回報者看到管理員回覆與處理狀態", q("select status, admin_reply from reports")[0] == ("resolved", "已修正範例輸出"))
+
 as_user(str(t1))
 conn.execute("select admin_delete_user(%s)", (s2,))
 conn.execute("reset role")

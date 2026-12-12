@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import type { Question, Unit } from '../lib/types'
@@ -7,6 +7,7 @@ import type { Question, Unit } from '../lib/types'
 // 題庫瀏覽：老師／管理員看到全部；學生只會看到被指派的題目（由資料庫權限過濾）
 export default function BankPage() {
   const { profile } = useAuth()
+  const nav = useNavigate()
   const [units, setUnits] = useState<Unit[]>([])
   const [questions, setQuestions] = useState<Question[]>([])
   const [open, setOpen] = useState<Record<string, boolean>>({})
@@ -68,8 +69,11 @@ export default function BankPage() {
                   <li key={q.id}>
                     <Link to={`/q/${q.code}`}>
                       <span className="q-code">{q.code}</span>
-                      <span>{q.title}</span>
+                      <span className="grow">{q.title}</span>
                       {q.io_mode === 'interactive' && <span className="tag">互動式輸入</span>}
+                      {profile?.role === 'admin' && (
+                        <span className="edit-mini" onClick={(e) => { e.preventDefault(); nav(`/admin/q/${q.code}`) }} title="修改題目">✏️</span>
+                      )}
                     </Link>
                   </li>
                 ))}
