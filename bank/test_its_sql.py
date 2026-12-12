@@ -158,12 +158,12 @@ a1 = q("insert into its_assignments (teacher_id, exam_id, title) values (%s, %s,
 conn.execute("insert into its_assignment_recipients (assignment_id, group_id) values (%s, %s)", (a1, g1))
 sec22 = q("select id from its_sections where code = '2-2'")[0][0]
 a2 = q("insert into its_assignments (teacher_id, section_id) values (%s, %s) returning id", t1, sec22)[0][0]
-conn.execute("insert into its_assignment_recipients (assignment_id, student_id) values (%s, %s)", (a2, s1))
-check("老師建立 ITS 指派（群組＋個別學生）", q("select count(*) from its_assignment_recipients")[0][0] == 18)
+expect_error("同一小節不能重複指派給同一位學生", "insert into its_assignment_recipients (assignment_id, student_id) values (%s, %s)", a2, s1, contains="不能重複指派")
+check("老師建立 ITS 指派（群組）", q("select count(*) from its_assignment_recipients")[0][0] == 17)
 expect_error("老師不能指派給別班學生", "insert into its_assignment_recipients (assignment_id, student_id) values (%s, %s)", a2, s2, contains="row-level")
 expect_error("老師不能用別人的名義建立指派", "insert into its_assignments (teacher_id, section_id) values (%s, %s)", t2, sec22, contains="row-level")
 as_user(s1)
-check("學生看得到指派給自己的項目（15 小節＋M1＋新增 2 項）", q("select count(*) from its_assignments")[0][0] == 18)
+check("學生看得到指派給自己的項目（15 小節＋M1＋新增 1 項；重複的 2-2 被擋下，該筆指派沒有對象）", q("select count(*) from its_assignments")[0][0] == 17)
 expect_error("學生不能建立指派", "insert into its_assignments (teacher_id, section_id) values (%s, %s)", s1, sec22, contains="row-level")
 as_user(s2)
 check("別的學生看不到", q("select count(*) from its_assignments")[0][0] == 0)
