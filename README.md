@@ -1,1 +1,92 @@
-# qc-practice
+# TQC 程式練習與指派追蹤平台
+
+學生在瀏覽器裡寫 Python、執行並比對測資；老師指派題目、追蹤進度、查看學生的程式碼。
+
+- 前端：Vite + React + TypeScript，部署在 GitHub Pages
+- 資料庫／登入：Supabase（免費方案即可）
+- 執行程式：Pyodide（瀏覽器內的真正 Python），在背景 Worker 執行，無窮迴圈 5 秒自動中止
+
+## 目前進度：Phase 1
+
+| 功能 | 狀態 |
+|---|---|
+| 資料表、權限（RLS）、題庫匯入函式 | ✅ |
+| 帳號登入、角色（學生／老師／管理員） | ✅ |
+| 題目頁：編輯器、自訂輸入執行、範例測資比對、逐行 diff | ✅ |
+| 分開式／互動式輸入、虛擬檔案（第 9 類用） | ✅ |
+| 管理員匯入題庫（預覽後匯入） | ✅ |
+| 題庫：第 1～6 類 60 題（226 筆測資，含隱藏測資） | ✅ |
+| 建立老師／學生帳號、指派、提交、進度 | Phase 2 |
+| 老師審閱、重新驗證、評語 | Phase 3 |
+| 第 7～9 類題庫、統計、匯出 | 陸續加入 / Phase 4 |
+
+---
+
+## 第一次設定（約 15 分鐘）
+
+### 1. 建立 Supabase 專案
+1. 到 [supabase.com](https://supabase.com) 建立新專案（Free plan）。
+2. **Authentication → Sign In / Providers → Email**：
+   - 關閉 **Confirm email**（帳號不需要收信驗證）
+   - 關閉 **Allow new users to sign up**（只能由管理員／老師建立帳號）
+3. **SQL Editor**：把 `supabase/migrations/001_schema.sql` 整段貼上執行。
+4. 建立管理員：照 `supabase/migrations/002_bootstrap_admin.sql` 檔案開頭的兩個步驟做。
+
+### 2. 本機試跑（可略過）
+```bash
+cd web
+cp .env.example .env.local   # 填入 Project Settings → API 的 URL 與 anon public key
+npm install
+npm run dev
+```
+
+### 3. 部署到 GitHub Pages
+1. 在 GitHub 建立 repo，把整個資料夾推上去（`main` 分支）。
+2. repo 的 **Settings → Secrets and variables → Actions → New repository secret**，新增兩個：
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+3. **Settings → Pages → Build and deployment → Source** 選 **GitHub Actions**。
+4. 到 **Actions** 分頁確認 “Deploy to GitHub Pages” 跑完，網址會顯示在那裡。
+
+> anon key 本來就是公開在前端的金鑰，資料安全靠資料庫的 RLS 權限保護；**service_role key 絕對不要放進前端或 GitHub**。
+
+### 4. 匯入題庫
+用 `admin` 登入 → 上方「匯入題庫」→ 依序載入「第 1～3 類」「第 4～6 類」→ 各自確認匯入。
+
+---
+
+## 資料夾結構
+
+```
+supabase/migrations/   資料表與權限（依序在 SQL Editor 執行）
+web/                   前端網站
+  src/runner/          Pyodide 執行器（runner.py、Worker、比對邏輯）
+  src/pages/           登入、題庫、題目頁、匯入頁
+  public/bank/         內建題庫 JSON
+  scripts/             test-runner.mjs（執行器測試）、e2e_mock.py（瀏覽器端對端測試）
+bank/                  題庫原始資料與驗證工具
+  units_1_3.py         第 1～3 類：題目、轉錄的測資、修正後的參考解答
+  units_4_6.py         第 4～6 類
+  verify_bank.py       用參考解答重跑，確認與截圖輸出一致後產生 JSON
+  tqc_runner.py        與 web/src/runner/runner.py 相同的執行核心
+```
+
+## 比對規則
+
+| 模式 | 說明 | 使用時機 |
+|---|---|---|
+| `normalized`（預設） | 忽略每行行尾空白、結尾多餘空行；其餘逐字比對 | 絕大多數題目 |
+| `strict` | 完全逐字比對 | 需要嚴格檢查空白時 |
+| `tokens` | 忽略所有空白與 Tab 的數量，只比內容與順序 | 參考輸出含 Tab、學生難以從畫面看出的題目（如 PY309） |
+
+**輸入模式**：`separate`（一般題，input() 的提示字照印、輸入值不回顯）與 `interactive`（模擬終端機畫面，提示字＋輸入值都算輸出，例如第 7 類的字典題）。
+
+## 維護題庫
+
+題目以平台資料庫為準。新增或修改一批題目：
+```bash
+cd bank
+python3 verify_bank.py units_1_3 ../web/public/bank/units_1_3.json
+python3 verify_bank.py units_4_6 ../web/public/bank/units_4_6.json
+```
+驗證全部通過才會產生 JSON，再到「匯入題庫」上傳即可。
