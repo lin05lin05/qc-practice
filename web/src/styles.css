@@ -218,7 +218,7 @@ details summary { cursor: pointer; margin-top: 6px; }
 .progress-table { margin-top: 10px; }
 .bar { height: 6px; background: #eef0f3; border-radius: 99px; overflow: hidden; width: 80px; display: inline-block; margin-right: 8px; vertical-align: middle; }
 .bar.wide { width: 100%; display: block; margin: 8px 0; height: 8px; }
-.bar-fill { height: 100%; background: var(--ok); border-radius: 99px; }
+.bar-fill { display: block; height: 100%; background: var(--ok); border-radius: 99px; }
 
 .tasks-head { display: flex; justify-content: space-between; align-items: baseline; }
 .summary .big-num { font-size: 1.6rem; color: var(--ok); }
@@ -295,3 +295,15 @@ tr.clickable:hover td { background: #fafbfc; }
 .seg button { border: none; background: #fff; padding: 6px 12px; font: inherit; font-size: 0.88rem; cursor: pointer; color: var(--muted); }
 .seg button.on { background: var(--primary); color: #fff; }
 @media (max-width: 860px) { .review-grid { grid-template-columns: 1fr; } }
+
+/* ───────── Phase 4 統計 ───────── */
+.stat-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+.stat-cards .card { margin: 0; }
+.stat { text-align: center; padding: 14px; }
+.stat-num { font-size: 1.7rem; font-weight: 700; }
+.clickable-card { cursor: pointer; }
+.clickable-card:hover { border-color: var(--primary); }
+.stuck-list { margin: 0; padding-left: 22px; line-height: 2; }
+.data-table .num { text-align: right; white-space: nowrap; }
+.stats-table td:first-child { max-width: 260px; }
+@media (max-width: 860px) { .stat-cards { grid-template-columns: repeat(2, 1fr); } }

@@ -274,6 +274,35 @@ with sync_playwright() as p:
     login("teacher01", "teach123")
 
     # 重設密碼 / 刪除（prompt 用預設值會是空字串 → 先改用 handler）
+    # ── Phase 4：統計與匯出 ──
+    page.goto(SITE + "#/stats")
+    page.wait_for_selector("text=各題統計", timeout=15000)
+    cards = page.inner_text(".stat-cards")
+    check("統計總覽：3 位學生、11 題有指派", "3\n位學生" in cards and "11\n題有指派" in cards)
+    check("最多人卡住的題目包含 PY102", "PY102" in page.inner_text("section.card:has-text('最多人卡住')"))
+    page.select_option(".inline-form select >> nth=1", label="PY2 第2類：選擇結構")
+    page.wait_for_function("document.querySelectorAll('.stats-table tbody tr').length === 1", timeout=10000)
+    check("篩選單元後只剩 PY201", page.locator(".stats-table tbody tr").count() == 1)
+    page.select_option(".inline-form select >> nth=1", label="全部單元")
+    page.screenshot(path=f"{SHOTS}/p4_01_stats.png", full_page=True)
+    with page.expect_download(timeout=30000) as dl:
+        page.click("text=⬇ 匯出 Excel")
+    path = f"{SHOTS}/export.xlsx"
+    dl.value.save_as(path)
+    import openpyxl
+    wb = openpyxl.load_workbook(path)
+    check(f"Excel 有 4 個工作表 {wb.sheetnames}", wb.sheetnames == ["進度總表", "批改紀錄", "題目統計", "學生統計"])
+    ws = wb["進度總表"]
+    hdr = [c.value for c in ws[1]]
+    rows = {r[1]: r for r in ws.iter_rows(min_row=2, values_only=True) if r[0]}
+    py101 = hdr.index("PY101")
+    check("進度總表：陳小明 PY101 為「老師已確認」", rows["陳小明"][py101] == "老師已確認")
+    check("進度總表：林小華 PY201 沒指派留空", rows["林小華"][hdr.index("PY201")] in (None, ""))
+    rev = [r for r in wb["批改紀錄"].iter_rows(min_row=2, values_only=True) if r[1] == "陳小明" and r[3] == "PY101"][0]
+    check("批改紀錄含評語「很好」與提交次數 3", rev[10] == "很好" and rev[6] == 3)
+    qs = {r[1]: r for r in wb["題目統計"].iter_rows(min_row=2, values_only=True)}
+    check("題目統計：PY101 指派 3 人、完成 1 人", qs["PY101"][3] == 3 and qs["PY101"][4] == 1)
+
     page.goto(SITE + "#/users")
     page.wait_for_selector("text=學生帳號")
     prompt_answer["v"] = "newpass9"

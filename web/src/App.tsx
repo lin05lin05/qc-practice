@@ -13,6 +13,7 @@ import UsersPage from './pages/UsersPage'
 import AssignPage from './pages/AssignPage'
 import ReviewListPage from './pages/ReviewListPage'
 import ReviewPage from './pages/ReviewPage'
+import StatsPage from './pages/StatsPage'
 
 function RequireAuth({ roles, children }: { roles?: Role[]; children: ReactNode }) {
   const { session, profile, profileError, loading, signOut } = useAuth()
@@ -85,6 +86,14 @@ export default function App() {
               element={
                 <RequireAuth roles={['teacher', 'admin']}>
                   <ReviewPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/stats"
+              element={
+                <RequireAuth roles={['teacher', 'admin']}>
+                  <StatsPage />
                 </RequireAuth>
               }
             />

@@ -177,6 +177,16 @@ conn.execute("select review_question(%s, %s, 'approved', '很好')", (s1, qid101
 check("老師批改「通過」", q("select review, status from question_progress where student_id=%s and question_id=%s", s1, qid101)[0] == ("approved", "completed"))
 expect_error("沒作答的題目不能批改", "select review_question(%s, (select id from questions where code='PY110'), 'approved')", s1, contains="還沒有作答")
 
+# ── Phase 4：統計 ──
+as_user(str(t1))
+st = {(str(r[0]), str(r[1])): r for r in q("select * from submission_stats()")}
+row = st.get((str(s1), str(qid101)))
+check(f"統計：s001 在 PY101 的提交次數與首次是否通過（{row[2] if row else None} 次）", row and row[2] >= 4 and row[3] is False and row[4] is True)
+as_user(str(t2))
+check("其他老師的統計看不到別班學生", all(str(k[0]) != str(s1) for k in [(r[0],) for r in q("select * from submission_stats()")]))
+as_user(str(s1))
+expect_error("學生不能查看統計", "select * from submission_stats()", contains="只有老師")
+
 as_user(str(t1))
 conn.execute("select admin_delete_user(%s)", (s2,))
 conn.execute("reset role")
