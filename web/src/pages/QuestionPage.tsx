@@ -12,6 +12,7 @@ import { detectHardcode, type HardcodeCheck } from '../runner/hardcode'
 import DiffView from '../components/DiffView'
 import StatusBadge from '../components/StatusBadge'
 import HintPanel from '../components/HintPanel'
+import type { QuestionHint } from '../lib/types'
 import Mascot from '../components/Mascot'
 
 const STARTER = '# 在這裡撰寫你的程式\n'
@@ -235,6 +236,14 @@ export default function QuestionPage() {
       }
     : null
 
+  // 提示：資料庫有就用資料庫的；沒有（例如還沒按「補上提示」）就用網站內建的提示檔
+  const [fallbackHints, setFallbackHints] = useState<Record<string, QuestionHint[]> | null>(null)
+  useEffect(() => {
+    if (!question || (question.hints && question.hints.length) || fallbackHints) return
+    fetch('./bank/hints.json').then((r) => (r.ok ? r.json() : {})).then(setFallbackHints).catch(() => setFallbackHints({}))
+  }, [question, fallbackHints])
+  const hints = question?.hints && question.hints.length ? question.hints : fallbackHints?.[question?.code ?? ''] ?? null
+
   const descriptionParas = useMemo(() => (question?.description_md ?? '').split('\n'), [question])
 
   if (notFound)
@@ -293,18 +302,17 @@ export default function QuestionPage() {
             )}
           </dl>
         )}
-        {question.hints && question.hints.length > 0 && (
-          <HintPanel key={`${question.id}-${hintsUsed}`} questionId={question.id} hints={question.hints} initial={isStaff ? 0 : hintsUsed} record={!isStaff} />
+        {hints && hints.length > 0 && (
+          <HintPanel key={`${question.id}-${hintsUsed}`} questionId={question.id} hints={hints} initial={isStaff ? 0 : hintsUsed} record={!isStaff} />
         )}
         {question.io_mode === 'interactive' && (
           <p className="info-box">
             這題是<strong>互動式輸入</strong>：預期輸出包含提示文字，以及你輸入的值（就像在終端機上看到的畫面）。
           </p>
         )}
-        <h3>範例測資</h3>
         {cases.map((c, i) => (
           <div key={c.id} className="sample">
-            <div className="sample-title">範例 {i + 1}</div>
+            <h3 className="sample-title">範例測資{cases.length > 1 ? ` ${i + 1}` : ''}</h3>
             {c.files_before && Object.entries(c.files_before).map(([name, content]) => (
               <div key={name}>
                 <div className="io-label">檔案 {name}</div>

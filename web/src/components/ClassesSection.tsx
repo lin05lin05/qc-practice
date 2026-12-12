@@ -11,14 +11,14 @@ interface Props {
   teacherId: string
   onChanged: () => void
   onMessage: (ok: boolean, text: string) => void
-  onExport: (c: Credential[]) => void
+  onShowClass: (groupId: string) => void
 }
 
 const PREFIX_RE = /^[a-z][a-z0-9_]{1,19}$/
 const pad = (n: number, w: number) => String(n).padStart(w, '0')
 
 // 班級：一次建立整班帳號（帳號 = 班級代號 + 座號，密碼全班統一），一鍵輸出網址與帳密
-export default function ClassesSection({ classes, members, students, teacherId, onChanged, onMessage, onExport }: Props) {
+export default function ClassesSection({ classes, members, students, teacherId, onChanged, onMessage, onShowClass }: Props) {
   const [secrets, setSecrets] = useState<Map<string, string>>(new Map())
   const [showPw, setShowPw] = useState<Set<string>>(new Set())
   const [busy, setBusy] = useState<string | null>(null)
@@ -30,6 +30,7 @@ export default function ClassesSection({ classes, members, students, teacherId, 
   const [count, setCount] = useState(30)
   const [names, setNames] = useState('')
   const [password, setPassword] = useState(genPassword())
+  const [mode, setMode] = useState<'class' | 'one'>('class')
 
   const loadSecrets = async () => {
     const { data } = await supabase.from('class_secrets').select('group_id, password')
@@ -50,11 +51,14 @@ export default function ClassesSection({ classes, members, students, teacherId, 
       const username = `${g.account_prefix}${pad(no, width)}`
       const display = list[i] || `${g.name} ${pad(no, 2)}號`
       setBusy(`建立帳號中… ${i + 1} / ${list.length}`)
-      const { error } = await supabase.rpc('admin_create_user', {
+      const { data: sid, error } = await supabase.rpc('admin_create_user', {
         p_username: username, p_password: pw, p_display_name: display, p_role: 'student', p_group_id: g.id,
       })
       if (error) errors.push(`${username}：${errText(error)}`)
-      else made.push({ username, name: display, password: pw, role: 'student', group: g.name })
+      else {
+        await supabase.from('student_secrets').upsert({ student_id: sid as string, password: pw })
+        made.push({ username, name: display, password: pw, role: 'student', group: g.name })
+      }
     }
     return { made, errors }
   }
@@ -82,7 +86,7 @@ export default function ClassesSection({ classes, members, students, teacherId, 
     const list = nameList.length ? nameList : Array.from({ length: n }, () => '')
     const { made, errors } = await createAccounts({ id: (g as Group).id, name: name.trim(), account_prefix: p }, password, 1, list)
     setBusy(null)
-    onExport(made)
+    onShowClass((g as Group).id)
     onMessage(!errors.length, errors.length ? `建立了 ${made.length} 個帳號，${errors.length} 個失敗：${errors.slice(0, 3).join('；')}` : `已建立班級「${name.trim()}」與 ${made.length} 個帳號（${made[0]?.username}～${made[made.length - 1]?.username}）`)
     setName('')
     setPrefix('')
@@ -103,7 +107,7 @@ export default function ClassesSection({ classes, members, students, teacherId, 
     const start = (nums.length ? Math.max(...nums) : 0) + 1
     const { made, errors } = await createAccounts({ id: g.id, name: g.name, account_prefix: g.account_prefix }, pw, start, list)
     setBusy(null)
-    onExport(made)
+    onShowClass(g.id)
     onMessage(!errors.length, errors.length ? errors.slice(0, 3).join('；') : `已新增 ${made.length} 位學生`)
     onChanged()
   }
@@ -113,7 +117,7 @@ export default function ClassesSection({ classes, members, students, teacherId, 
     const list = studentsOf(g.id)
     if (!list.length) return onMessage(false, '這個班級還沒有學生')
     if (!pw) return onMessage(false, '這個班級還沒有設定統一密碼，請先按「設定統一密碼」')
-    onExport(list.map((s) => ({ username: s.username, name: s.display_name, password: pw, role: 'student', group: g.name })))
+    onShowClass(g.id)
     if (await copyText(classMessage(g.name, pw, list.map((s) => ({ username: s.username, name: s.display_name }))))) {
       setCopied(g.id)
       setTimeout(() => setCopied(null), 2500)
@@ -135,9 +139,11 @@ export default function ClassesSection({ classes, members, students, teacherId, 
     for (const s of studentsOf(g.id)) {
       const r = await supabase.rpc('admin_reset_password', { p_user_id: s.id, p_password: pw })
       if (r.error) fail++
+      else await supabase.from('student_secrets').upsert({ student_id: s.id, password: pw, updated_at: new Date().toISOString() })
     }
     setBusy(null)
     await loadSecrets()
+    onChanged()
     onMessage(!fail, fail ? `${fail} 位學生的密碼更新失敗` : `「${g.name}」全班密碼已改成新的統一密碼`)
   }
 
@@ -160,7 +166,14 @@ export default function ClassesSection({ classes, members, students, teacherId, 
   return (
     <>
       <section className="card">
-        <h3>🏫 建立班級</h3>
+        <div className="tasks-head">
+          <h3 style={{ margin: 0 }}>🏫 建立班級／學生帳號</h3>
+          <div className="seg">
+            <button type="button" className={mode === 'class' ? 'on' : ''} onClick={() => setMode('class')}>建立整班</button>
+            <button type="button" className={mode === 'one' ? 'on' : ''} onClick={() => setMode('one')}>新增一位學生</button>
+          </div>
+        </div>
+        {mode === 'one' ? <OneStudent classes={classes} secrets={secrets} onDone={(gid, t) => { onMessage(true, t); if (gid) onShowClass(gid); onChanged() }} onError={(t) => onMessage(false, t)} /> : (
         <form className="class-form" onSubmit={create}>
           <label className="field">班級名稱<input value={name} onChange={(e) => setName(e.target.value)} placeholder="例：七年一班" /></label>
           <label className="field">帳號開頭（英文＋數字）<input value={prefix} onChange={(e) => setPrefix(e.target.value)} placeholder="例：c701" /></label>
@@ -175,6 +188,7 @@ export default function ClassesSection({ classes, members, students, teacherId, 
           <p className="muted small wide">會建立 <b>{nCount}</b> 個帳號：<code>{previewUser}</code>、<code>{previewUser.replace(/01$/, '02')}</code>…，密碼都是 <code>{password}</code>。</p>
           <button className="btn primary" disabled={!!busy}>{busy ?? '建立班級與帳號'}</button>
         </form>
+        )}
       </section>
 
       <section className="card">
@@ -205,5 +219,50 @@ export default function ClassesSection({ classes, members, students, teacherId, 
         </div>
       </section>
     </>
+  )
+}
+
+// 新增一位學生：可放進班級（預設用班級統一密碼），也可以不放班級
+function OneStudent({ classes, secrets, onDone, onError }: {
+  classes: Group[]; secrets: Map<string, string>; onDone: (gid: string | null, t: string) => void; onError: (t: string) => void
+}) {
+  const [username, setUsername] = useState('')
+  const [name, setName] = useState('')
+  const [groupId, setGroupId] = useState(classes[0]?.id ?? '')
+  const [password, setPassword] = useState(secrets.get(classes[0]?.id ?? '') ?? genPassword())
+  const [busy, setBusy] = useState(false)
+  const pickClass = (gid: string) => {
+    setGroupId(gid)
+    if (secrets.get(gid)) setPassword(secrets.get(gid)!)
+  }
+  const submit = async (e: FormEvent) => {
+    e.preventDefault()
+    setBusy(true)
+    const { data: sid, error } = await supabase.rpc('admin_create_user', {
+      p_username: username, p_password: password, p_display_name: name, p_role: 'student', p_group_id: groupId || null,
+    })
+    if (!error) await supabase.from('student_secrets').upsert({ student_id: sid as string, password })
+    setBusy(false)
+    if (error) return onError(errText(error))
+    onDone(groupId || null, `已新增學生 ${username.trim().toLowerCase()}`)
+    setUsername('')
+    setName('')
+  }
+  return (
+    <form className="class-form" onSubmit={submit}>
+      <label className="field">帳號<input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="例：c70131" required /></label>
+      <label className="field">姓名<input value={name} onChange={(e) => setName(e.target.value)} placeholder="例：王小明" required /></label>
+      <label className="field">班級
+        <select value={groupId} onChange={(e) => pickClass(e.target.value)}>
+          <option value="">不放進班級</option>
+          {classes.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+        </select>
+      </label>
+      <label className="field">密碼
+        <span className="pw-field"><input value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
+          <button type="button" className="btn small" onClick={() => setPassword(genPassword())} title="重新產生">🎲</button></span>
+      </label>
+      <button className="btn primary" disabled={busy}>{busy ? '建立中…' : '新增學生'}</button>
+    </form>
   )
 }

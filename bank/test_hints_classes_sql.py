@@ -68,5 +68,30 @@ q("select use_hint(%s, 2)", py201)
 check("沒指派的題目不記錄", q("select count(*) from question_progress where question_id = %s", py201)[0][0] == 0)
 as_user(t1)
 check("老師看得到學生用了幾個提示", q("select hints_used from question_progress where student_id = %s and question_id = %s", s1, py101) == [(2,)])
+# ── 013 學生密碼清單、修改帳號 ──
+as_user(t1)
+conn.execute("insert into student_secrets (student_id, password) values (%s, 'class123') on conflict (student_id) do update set password = excluded.password", (s1,))
+check("老師可以記錄並讀取自己學生的密碼", q("select password from student_secrets where student_id = %s", s1) == [("class123",)])
+q("select admin_update_username(%s, 'c70199')", s1)
+conn.execute("reset role")
+check("修改帳號：profiles 與登入 email 一起更新", q("select username from profiles where id = %s", s1) == [("c70199",)]
+      and q("select email from auth.users where id = %s", s1) == [("c70199@tqc.local",)]
+      and q("select identity_data->>'email' from auth.identities where user_id = %s", s1) == [("c70199@tqc.local",)])
+as_user(t1)
+try:
+    q("select admin_update_username(%s, 'tea2')", s1)
+    check("帳號重複不能改", False)
+except psycopg.Error as e:
+    check("帳號重複不能改", "已經有人使用" in str(e))
+as_user(t2)
+check("別的老師讀不到學生密碼", q("select count(*) from student_secrets")[0][0] == 0)
+try:
+    q("select admin_update_username(%s, 'hacked')", s1)
+    check("別的老師不能改帳號", False)
+except psycopg.Error:
+    check("別的老師不能改帳號", True)
+as_user(s1)
+check("學生讀不到密碼表（連自己的也讀不到）", q("select count(*) from student_secrets")[0][0] == 0)
+
 print(f"\n{sum(ok)}/{len(ok)} 通過")
 sys.exit(0 if all(ok) else 1)

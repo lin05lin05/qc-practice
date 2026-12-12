@@ -1,0 +1,1082 @@
+{
+ "PY101": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 會用到的函式／方法：字串的 `.format()` 做格式化輸出\n• 輸出：`print()` 輸出結果；`{:>5s}` 代表寬度 5、靠右；`{:<5s}` 代表寬度 5、靠左",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 8 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "a = input()\nb = input()\nc = input()\nd = input()\nprint('|{:____} {:____}|'.format(a, b))\nprint('|{:____} {:____}|'.format(c, d))\nprint('|{:____} {:____}|'.format(a, b))\nprint('|{:____} {:____}|'.format(c, d))\n"
+  }
+ ],
+ "PY102": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`float()` 把字串轉成浮點數\n• 流程控制與語法：`%` 格式化字串\n• 會用到的函式／方法：字串的 `.format()` 做格式化輸出\n• 輸出：`print()` 輸出結果；`{:<7.2f}` 代表寬度 7、靠左、小數 2 位；`%7.2f` 代表寬度 7、靠右、小數 2 位",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "a = float(input())\nb = float(input())\nc = float(input())\nd = float(input())\nprint(\"|%7.2f %7.2f|\" % (a, b))\nprint(\"|%7.2f %7.2f|\" % (c, d))\nprint(\"|{:____} {:____}|\".format(a, b))\nprint(\"|{:____} {:____}|\".format(c, d))\n"
+  }
+ ],
+ "PY103": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 會用到的函式／方法：字串的 `.format()` 做格式化輸出\n• 輸出：`print()` 輸出結果；`{:>10s}` 代表寬度 10、靠右；`{:<10s}` 代表寬度 10、靠左",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 8 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "a = input()\nb = input()\nc = input()\nd = input()\nprint('|{:____} {:____}|'.format(a, b))\nprint('|{:____} {:____}|'.format(c, d))\nprint('|{:____} {:____}|'.format(a, b))\nprint('|{:____} {:____}|'.format(c, d))\n"
+  }
+ ],
+ "PY104": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`eval()` 把字串當成運算式計算\n• 流程控制與語法：匯入模組 `math`；`%` 格式化字串\n• 輸出：`print()` 輸出結果；`%.2f` 代表小數 2 位",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "import math\n\nr = eval(input())\nprint(____)\nprint(____)\nprint(____)\n"
+  }
+ ],
+ "PY105": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`eval()` 把字串當成運算式計算\n• 流程控制與語法：`%` 格式化字串\n• 輸出：`print()` 輸出結果；`%.2f` 代表小數 2 位",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "h = eval(input())\nw = eval(input())\nprint(____)\nprint(____)\nprint(____)\nprint(____)\n"
+  }
+ ],
+ "PY106": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`float()` 把字串轉成浮點數\n• 流程控制與語法：`%` 格式化字串\n• 輸出：`print()` 輸出結果；`%.1f` 代表小數 1 位",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "x = float(input())\ny = float(input())\nz = float(input())\ns = ____\nprint(\"Speed = %.1f\" % s)\n"
+  }
+ ],
+ "PY107": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`eval()` 把字串當成運算式計算\n• 流程控制與語法：`%` 格式化字串\n• 會用到的函式／方法：`sum()` 加總；`len()` 取得長度（個數）\n• 輸出：`print()` 輸出結果；`%.1f` 代表小數 1 位",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "l = ____\nl[0] = eval(input())\nl[1] = eval(input())\nl[2] = eval(input())\nl[3] = eval(input())\nl[4] = eval(input())\nprint(l[0], l[1], l[2], l[3], l[4])\nprint('Sum = %.1f' % sum(l))\nprint('Average = %.1f' % (sum(l) / len(l)))\n"
+  }
+ ],
+ "PY108": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`eval()` 把字串當成運算式計算\n• 流程控制與語法：f-string `f\"...{變數}...\"` 格式化輸出；`%` 格式化字串\n• 輸出：`print()` 輸出結果；`%.4f` 代表小數 4 位",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "x1 = eval(input())\ny1 = eval(input())\nx2 = eval(input())\ny2 = eval(input())\nprint(____)\nprint(____)\nprint(____)\n"
+  }
+ ],
+ "PY109": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`eval()` 把字串當成運算式計算\n• 流程控制與語法：匯入模組 `math`；`%` 格式化字串\n• 輸出：`print()` 輸出結果；`%.4f` 代表小數 4 位",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "import math\n\ns = eval(input())\nprint(____)\n"
+  }
+ ],
+ "PY110": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`eval()` 把字串當成運算式計算\n• 流程控制與語法：匯入模組 `math`；`%` 格式化字串\n• 輸出：`print()` 輸出結果；`%.4f` 代表小數 4 位",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "import math\n\nn = eval(input())\ns = eval(input())\nprint(____)\n"
+  }
+ ],
+ "PY201": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`if / elif / else` 依條件判斷；f-string `f\"...{變數}...\"` 格式化輸出\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "n = int(input())\nif ____:\n    print(f'{n} is an even number.')\nelse:\n    print(f'{n} is not an even number.')\n"
+  }
+ ],
+ "PY202": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`if / elif / else` 依條件判斷；f-string `f\"...{變數}...\"` 格式化輸出\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "x = int(input())\nif ____:\n    print(f'{x} is a multiple of 3.')\nelif ____:\n    print(f'{x} is a multiple of 5.')\nelif ____:\n    print(f'{x} is a multiple of 3 and 5.')\nelse:\n    print(f'{x} is not a multiple of 3 or 5.')\n"
+  }
+ ],
+ "PY203": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`if / elif / else` 依條件判斷；f-string `f\"...{變數}...\"` 格式化輸出\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "n = int(input())\nif ____:\n    print(f'{n} is a leap year.')\nelse:\n    print(f'{n} is not a leap year.')\n"
+  }
+ ],
+ "PY204": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`eval()` 把字串當成運算式計算\n• 流程控制與語法：`if / elif / else` 依條件判斷\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 6 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "a = eval(input())\nb = eval(input())\nc = input()\nif ____:\n    print(a + b)\nelif ____:\n    print(a - b)\nelif ____:\n    print(a * b)\nelif ____:\n    print(a / b)\nelif ____:\n    print(a // b)\nelif ____:\n    print(a % b)\n"
+  }
+ ],
+ "PY205": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：`if / elif / else` 依條件判斷；f-string `f\"...{變數}...\"` 格式化輸出\n• 會用到的函式／方法：`.isdigit()` 判斷是否全為數字；`.isalpha()` 判斷是否全為字母\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "n = input()\nif ____:\n    print(f'{n} is a number.')\nelif ____:\n    print(f'{n} is an alphabet.')\nelse:\n    print(f'{n} is a symbol.')\n"
+  }
+ ],
+ "PY206": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`if / elif / else` 依條件判斷\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "n = int(input())\nif ____:\n    print('A')\nelif ____:\n    print('B')\nelif ____:\n    print('C')\nelse:\n    print('F')\n"
+  }
+ ],
+ "PY207": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`if / elif / else` 依條件判斷\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "n = int(input())\nif ____:\n    print(n * 0.7)\nelif ____:\n    print(n * 0.8)\nelif ____:\n    print(n * 0.9)\nelif ____:\n    print(n * 0.95)\n"
+  }
+ ],
+ "PY208": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`eval()` 把字串當成運算式計算\n• 流程控制與語法：`if / elif / else` 依條件判斷\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 7 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "n = eval(input())\nif ____:\n    print(n)\nelif ____:\n    print('A')\nelif ____:\n    print('B')\nelif ____:\n    print('C')\nelif ____:\n    print('D')\nelif ____:\n    print('E')\nelif ____:\n    print('F')\n"
+  }
+ ],
+ "PY209": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`eval()` 把字串當成運算式計算\n• 流程控制與語法：`if / elif / else` 依條件判斷\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "x = eval(input())\ny = eval(input())\nd = ____\nif ____:\n    print('Inside')\nelse:\n    print('Outside')\n"
+  }
+ ],
+ "PY210": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`if / elif / else` 依條件判斷\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "a = int(input())\nb = int(input())\nc = int(input())\nif ____:\n    print(a + b + c)\nelse:\n    print('Invalid')\n"
+  }
+ ],
+ "PY301": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "a = int(input())\nb = int(input())\ntotal = 0\nfor i in ____:\n    total += ____\nprint(total)\n"
+  }
+ ],
+ "PY302": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理；`if / elif / else` 依條件判斷\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "a = int(input())\nb = int(input())\ntotal = 0\nfor i in ____:\n    if ____:\n        total += ____\nprint(total)\n"
+  }
+ ],
+ "PY303": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理；`%` 格式化字串\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈\n• 輸出：`print()` 輸出結果；`%4d` 代表寬度 4、靠右",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "a = int(input())\nfor i in ____:\n    for j in ____:\n        print(\"%4d\" % (i * j), end='')\n    print()\n"
+  }
+ ],
+ "PY304": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理；`if / elif / else` 依條件判斷\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "n = int(input())\ntotal = 0\nfor i in ____:\n    if ____:\n        total += ____\nprint(total)\n"
+  }
+ ],
+ "PY305": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`if / elif / else` 依條件判斷；`while` 迴圈重複執行，記得設定結束條件\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "# 解一：用迴圈取餘數\na = int(input())\nif ____:\n    print(0)\nwhile ____:\n    print(a % 10, end=\"\")\n    a = ____\nprint()\n\n# 解二：用字串反轉\n# a = input()\n# print(a[::-1])\n"
+  }
+ ],
+ "PY306": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "n = int(input())\nresult = 1\nfor i in ____:\n    result *= ____\nprint(result)\n"
+  }
+ ],
+ "PY307": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈；字串的 `.format()` 做格式化輸出\n• 輸出：`print()` 輸出結果；`{:<4}` 代表寬度 4、靠左",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "n = int(input())\nfor i in ____:\n    for j in ____:\n        print('{} * {} = {:____}'.format(j, i, j * i), end='')\n    print()\n"
+  }
+ ],
+ "PY308": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈；`str()` 轉成字串\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "n = int(input())\nfor _ in ____:\n    num = input()\n    total = 0\n    for ch in num:\n        total += ____\n    print(\"Sum of all digits of \" + num + \" is \" + str(total))\n"
+  }
+ ],
+ "PY309": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`eval()` 把字串當成運算式計算\n• 流程控制與語法：`for` 迴圈逐一處理；`%` 格式化字串\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈\n• 輸出：`print()` 輸出結果；`%3d` 代表寬度 3、靠右；`%.2f` 代表小數 2 位",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "total = eval(input())\ny = eval(input())\nm = eval(input())\nprint('%s \\t  %s' % ('Month', 'Amount'))\nfor i in ____:\n    total += ____\n    print('%3d \\t %.2f' % (i, total))\n"
+  }
+ ],
+ "PY310": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理；`%` 格式化字串\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈\n• 輸出：`print()` 輸出結果；`%.4f` 代表小數 4 位",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "n = int(input())\ntotal = 0\nfor i in ____:\n    total += ____\nprint('%.4f' % total)\n"
+  }
+ ],
+ "PY401": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`eval()` 把字串當成運算式計算\n• 流程控制與語法：`for` 迴圈逐一處理\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈；`min()` 找最小值；`.append()` 把元素加到串列尾端\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "num = ____\nfor i in ____:\n    num.append(eval(input()))\nprint(min(num))\n"
+  }
+ ],
+ "PY402": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`eval()` 把字串當成運算式計算\n• 流程控制與語法：`while` 迴圈重複執行，記得設定結束條件；`if / elif / else` 依條件判斷；`break` 提早跳出迴圈\n• 會用到的函式／方法：`min()` 找最小值；`.append()` 把元素加到串列尾端\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "n = ____\nwhile ____:\n    value = eval(input())\n    if ____:\n        break\n    n.append(value)\nprint(min(n))\n"
+  }
+ ],
+ "PY403": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理；`if / elif / else` 依條件判斷\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈；字串的 `.format()` 做格式化輸出\n• 輸出：`print()` 輸出結果；`{:<4d}` 代表寬度 4、靠左",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 6 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "a = int(input())\nb = int(input())\ntotal = 0\ncount = 0\nfor i in ____:\n    if ____:\n        count += ____\n        print(\"{:____}\".format(i), end=\"\")\n        if ____:\n            print()\n        total += ____\nprint()\nprint(count)\nprint(total)\n"
+  }
+ ],
+ "PY404": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：切片 `[開始:結束:間隔]` 取出一段\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "n = input()\nprint(____)\n"
+  }
+ ],
+ "PY405": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`while` 迴圈重複執行，記得設定結束條件；`if / elif / else` 依條件判斷；`break` 提早跳出迴圈\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 7 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "while ____:\n    n = int(input())\n    if ____:\n        break\n    if ____:\n        print('E')\n    elif ____:\n        print('D')\n    elif ____:\n        print('C')\n    elif ____:\n        print('B')\n    elif ____:\n        print('A')\n"
+  }
+ ],
+ "PY406": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`float()` 把字串轉成浮點數\n• 流程控制與語法：`while` 迴圈重複執行，記得設定結束條件；`if / elif / else` 依條件判斷；`break` 提早跳出迴圈；f-string `f\"...{變數}...\"` 格式化輸出\n• 輸出：`print()` 輸出結果；`{:.2f}` 代表小數 2 位",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 7 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "while ____:\n    h = float(input())\n    if ____:\n        break\n    w = float(input())\n    bmi = ____\n    print(f'BMI: {bmi:____}')\n    if ____:\n        print(\"State: under weight\")\n    elif ____:\n        print(\"State: normal\")\n    elif ____:\n        print(\"State: over weight\")\n    else:\n        print(\"State: fat\")\n"
+  }
+ ],
+ "PY407": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`while` 迴圈重複執行，記得設定結束條件；`if / elif / else` 依條件判斷；`%` 格式化字串\n• 輸出：`print()` 輸出結果；`%d` 代表整數",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "year = int(input())\nwhile ____:\n    if ____:\n        print('%d is a leap year.' % year)\n    else:\n        print('%d is not a leap year.' % year)\n    year = int(input())\n"
+  }
+ ],
+ "PY408": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理；`if / elif / else` 依條件判斷；f-string `f\"...{變數}...\"` 格式化輸出\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "even = odd = 0\nfor _ in ____:\n    if ____:\n        even += ____\n    else:\n        odd += ____\nprint(f'Even numbers: {even}')\nprint(f'Odd numbers: {odd}')\n"
+  }
+ ],
+ "PY409": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理；`if / elif / else` 依條件判斷；`%` 格式化字串\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈\n• 輸出：`print()` 輸出結果；`%d` 代表整數",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 8 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "count1 = 0\ncount2 = 0\nnull = 0\nfor i in ____:\n    vote = int(input())\n    if ____:\n        count1 += ____\n    elif ____:\n        count2 += ____\n    else:\n        null += ____\n    print(\"Total votes of No.1: Nami =  %d\" % count1)\n    print(\"Total votes of No.2: Chopper =  %d\" % count2)\n    print(\"Total null votes =  %d\" % null)\nif ____:\n    print(\"=> No.1 Nami won the election.\")\nelif ____:\n    print(\"=> No.2 Chopper won the election.\")\nelse:\n    print(\"=> No one won the election.\")\n"
+  }
+ ],
+ "PY410": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "n = int(input())\nfor i in ____:\n    print(' ' * (i - 1) + '*' * (1 + 2 * (n - i)))\n"
+  }
+ ],
+ "PY501": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：`def` 自訂函式，並用 `return` 回傳結果\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "def compute():\n    department = input()\n    student_id = input()\n    name = input()\n    print(____)\n    print(____)\n    print(____)\n\ncompute()\n"
+  }
+ ],
+ "PY502": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`def` 自訂函式，並用 `return` 回傳結果\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "def compute(x, y):\n    return ____\n\nx = int(input())\ny = int(input())\nprint(compute(x, y))\n"
+  }
+ ],
+ "PY503": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`def` 自訂函式，並用 `return` 回傳結果；`for` 迴圈逐一處理\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "def compute(a, b):\n    ans = 0\n    for i in ____:\n        ans += ____\n    return ____\n\nx = int(input())\ny = int(input())\nprint(compute(x, y))\n"
+  }
+ ],
+ "PY504": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`def` 自訂函式，並用 `return` 回傳結果\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "def compute(a, b):\n    return ____\n\nx = int(input())\ny = int(input())\nprint(compute(x, y))\n"
+  }
+ ],
+ "PY505": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`def` 自訂函式，並用 `return` 回傳結果；`for` 迴圈逐一處理；`%` 格式化字串\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "def compute(a, x, y):\n    for i in ____:\n        for j in ____:\n            print('%c ' % a, end='')\n        print()\n\na = input()\nx = int(input())\ny = int(input())\ncompute(a, x, y)\n"
+  }
+ ],
+ "PY506": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`def` 自訂函式，並用 `return` 回傳結果；`if / elif / else` 依條件判斷\n• 會用到的函式／方法：字串的 `.format()` 做格式化輸出\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 5 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "def compute(a, b, c):\n    d = ____\n    if ____:\n        print(\"Your equation has no root.\")\n    elif ____:\n        print(-b / (2 * a))\n    else:\n        x1 = ____\n        x2 = ____\n        print('{}, {}'.format(x1, x2))\n\na = int(input())\nb = int(input())\nc = int(input())\ncompute(a, b, c)\n"
+  }
+ ],
+ "PY507": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`def` 自訂函式，並用 `return` 回傳結果；`if / elif / else` 依條件判斷；`for` 迴圈逐一處理\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 7 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "def compute(x):\n    if ____:\n        return ____\n    for i in ____:\n        if ____:\n            return ____\n    return ____\n\nx = int(input())\nif ____:\n    print('Prime')\nelse:\n    print('Not Prime')\n"
+  }
+ ],
+ "PY508": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`eval()` 把字串當成運算式計算\n• 流程控制與語法：`def` 自訂函式，並用 `return` 回傳結果；`while` 迴圈重複執行，記得設定結束條件\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "def compute(x, y):\n    while ____:\n        x, y = ____\n    return ____\n\nx, y = eval(input())\nprint(compute(x, y))\n"
+  }
+ ],
+ "PY509": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`eval()` 把字串當成運算式計算\n• 流程控制與語法：匯入模組 `math`；`def` 自訂函式，並用 `return` 回傳結果；f-string `f\"...{變數}...\"` 格式化輸出\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "import math\n\ndef compute(x, y):\n    return ____\n\nx, y = eval(input())\nm, n = eval(input())\nq = ____\np = ____\ng = ____\nprint(f'{x}/{y} + {m}/{n} = {p // g}/{q // g}')\n"
+  }
+ ],
+ "PY510": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`def` 自訂函式，並用 `return` 回傳結果；`for` 迴圈逐一處理\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "def compute(n):\n    pre, curr = ____\n    print(0, 1, end=' ')\n    for i in ____:\n        pre, curr = ____\n        print(curr, end=' ')\n    print()\n\nnum = int(input())\ncompute(num)\n"
+  }
+ ],
+ "PY601": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理；`if / elif / else` 依條件判斷；切片 `[開始:結束:間隔]` 取出一段\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈；`sum()` 加總；`.append()` 把元素加到串列尾端；字串的 `.format()` 做格式化輸出\n• 輸出：`print()` 輸出結果；`{:>3d}` 代表寬度 3、靠右",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 5 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "nums = ____\nfor i in ____:\n    nums.append(int(input()))\nfor i in ____:\n    print('{:____}'.format(nums[i]), end='')\n    if ____:\n        print()\nprint(sum(nums[0::2]))\n"
+  }
+ ],
+ "PY602": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "face = ____\ntotal = 0\nfor i in ____:\n    card = input()\n    total += ____\nprint(total)\n"
+  }
+ ],
+ "PY603": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈；`.sort()` 把串列原地排序；`.append()` 把元素加到串列尾端\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "m = ____\nfor i in ____:\n    m.append(int(input()))\nm.sort(reverse=True)\nprint(m[0], m[1], m[2])\n"
+  }
+ ],
+ "PY604": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈；`max()` 找最大值；`.append()` 把元素加到串列尾端；`.count()` 計算出現次數\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "nums = ____\nfor i in ____:\n    nums.append(int(input()))\nmode = ____\nprint(mode)\nprint(nums.count(mode))\n"
+  }
+ ],
+ "PY605": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`eval()` 把字串當成運算式計算\n• 流程控制與語法：`for` 迴圈逐一處理；`%` 格式化字串\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈；`min()` 找最小值；`sum()` 加總；`max()` 找最大值；`.append()` 把元素加到串列尾端\n• 輸出：`print()` 輸出結果；`%.2f` 代表小數 2 位",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "n = ____\nfor i in ____:\n    n.append(eval(input()))\ns = ____\nprint(s)\nprint(\"%.2f\" % (s / 8))\n"
+  }
+ ],
+ "PY606": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`def` 自訂函式，並用 `return` 回傳結果；`for` 迴圈逐一處理；串列生成式 `[運算 for 變數 in 序列]`；`%` 格式化字串\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈\n• 輸出：`print()` 輸出結果；`%4d` 代表寬度 4、靠右",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "def compute(lst):\n    for row in lst:\n        for v in row:\n            print(\"%4d\" % v, end='')\n        print()\n\nrows = int(input())\ncols = int(input())\nlst = ____\ncompute(lst)\n"
+  }
+ ],
+ "PY607": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理；串列生成式 `[運算 for 變數 in 序列]`；`%` 格式化字串\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈；`sum()` 加總；`.append()` 把元素加到串列尾端；字串的 `.format()` 做格式化輸出\n• 輸出：`print()` 輸出結果；`%d` 代表整數；`%.2f` 代表小數 2 位",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "names = ____\nscores = ____\nfor i in ____:\n    print(\"The {} student:\".format(names[i]))\n    scores.append([int(input()) for j in range(5)])\nfor i in ____:\n    print(\"Student %d\" % (i + 1))\n    print(\"#Sum %d\" % sum(scores[i]))\n    print(\"#Average %.2f\" % (sum(scores[i]) / 5))\n"
+  }
+ ],
+ "PY608": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈；`max()` 找最大值；`min()` 找最小值；`.index()` 找出元素的位置；`.append()` 把元素加到串列尾端；字串的 `.format()` 做格式化輸出\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 6 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "n = ____\nfor i in ____:\n    n.append(int(input()))\nbig = ____\nbi = ____\nsmall = ____\nsi = ____\nprint(\"Index of the largest number {} is: ({}, {})\".format(big, bi // 3, bi % 3))\nprint(\"Index of the smallest number {} is: ({}, {})\".format(small, si // 3, si % 3))\n"
+  }
+ ],
+ "PY609": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理；`%` 格式化字串\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈\n• 輸出：`print()` 輸出結果；`%d` 代表整數",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 12 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "L1 = ____\nL2 = ____\nprint('Enter matrix 1:')\nfor i in ____:\n    for j in ____:\n        L1[i][j] = int(input('[%d, %d]: ' % (i + 1, j + 1)))\nprint('Enter matrix 2:')\nfor i in ____:\n    for j in ____:\n        L2[i][j] = int(input('[%d, %d]: ' % (i + 1, j + 1)))\nprint('Matrix 1:')\nfor i in ____:\n    for j in ____:\n        print(L1[i][j], end=' ')\n    print()\nprint('Matrix 2:')\nfor i in ____:\n    for j in ____:\n        print(L2[i][j], end=' ')\n    print()\nprint('Sum of 2 matrices:')\nfor i in ____:\n    for j in ____:\n        print(L1[i][j] + L2[i][j], end=' ')\n    print()\n"
+  }
+ ],
+ "PY610": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`eval()` 把字串當成運算式計算\n• 流程控制與語法：`for` 迴圈逐一處理；`%` 格式化字串\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈；`max()` 找最大值；`min()` 找最小值；`sum()` 加總；`len()` 取得長度（個數）；`.append()` 把元素加到串列尾端\n• 輸出：`print()` 輸出結果；`%d` 代表整數；`%.2f` 代表小數 2 位",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "temps = ____\nfor w in ____:\n    print(\"Week %d:\" % w)\n    for d in ____:\n        temps.append(eval(input(\"Day %d:\" % d)))\nprint(\"Average: %.2f\" % (sum(temps) / len(temps)))\nprint(\"Highest:\", max(temps))\nprint(\"Lowest:\", min(temps))\n"
+  }
+ ],
+ "PY701": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`while` 迴圈重複執行，記得設定結束條件\n• 會用到的函式／方法：`tuple()` 建立 tuple；`len()` 取得長度（個數）；`max()` 找最大值；`min()` 找最小值；`sum()` 加總；`.append()` 把元素加到串列尾端\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "nums = ____\nn = int(input())\nwhile ____:\n    nums.append(n)\n    n = int(input())\nt = ____\nprint(t)\nprint('Length:', len(t))\nprint('Max:', max(t))\nprint('Min:', min(t))\nprint('Sum:', sum(t))\n"
+  }
+ ],
+ "PY702": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`while` 迴圈重複執行，記得設定結束條件；`if / elif / else` 依條件判斷；`break` 提早跳出迴圈\n• 會用到的函式／方法：`list()` 建立串列；`.sort()` 把串列原地排序\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 10 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "t1 = ____\nprint('Create tuple1:')\nwhile ____:\n    n = int(input())\n    if ____:\n        break\n    t1 += ____\nt2 = ____\nprint('Create tuple2:')\nwhile ____:\n    n = int(input())\n    if ____:\n        break\n    t2 += ____\nt1 += ____\nprint('Combined tuple before sorting:', t1)\nlst = ____\nlst.sort()\nprint('Combined list after sorting:', lst)\n"
+  }
+ ],
+ "PY703": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：`while` 迴圈重複執行，記得設定結束條件；切片 `[開始:結束:間隔]` 取出一段\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "t = ____\ns = input()\nwhile ____:\n    t += ____\n    s = input()\nprint(t)\nprint(t[0:3])\nprint(t[-3:])\n"
+  }
+ ],
+ "PY704": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`while` 迴圈重複執行，記得設定結束條件\n• 會用到的函式／方法：`set()` 建立集合（自動去除重複）；`len()` 取得長度（個數）；`max()` 找最大值；`min()` 找最小值；`sum()` 加總；集合的 `.add()` 加入元素\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "s = ____\nn = int(input())\nwhile ____:\n    s.add(n)\n    n = int(input())\nprint('Length:', len(s))\nprint('Max:', max(s))\nprint('Min:', min(s))\nprint('Sum:', sum(s))\n"
+  }
+ ],
+ "PY705": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理\n• 會用到的函式／方法：`set()` 建立集合（自動去除重複）；`range()` 產生一串數字，常搭配 for 迴圈；集合的 `.add()` 加入元素；集合的 `.issubset()` 判斷子集合；集合的 `.issuperset()` 判斷超集合\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 6 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "set1 = ____\nset2 = ____\nset3 = ____\nprint('Input to set1:')\nfor i in ____:\n    set1.add(int(input()))\nprint('Input to set2:')\nfor i in ____:\n    set2.add(int(input()))\nprint('Input to set3:')\nfor i in ____:\n    set3.add(int(input()))\nprint('set2 is subset of set1:', set2.issubset(set1))\nprint('set3 is superset of set1:', set3.issuperset(set1))\n"
+  }
+ ],
+ "PY706": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理；串列生成式 `[運算 for 變數 in 序列]`\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈；`set()` 建立集合（自動去除重複）；`len()` 取得長度（個數）；`.lower()` 轉成小寫\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "k = int(input())\nfor i in ____:\n    sentence = input().lower()\n    letters = ____\n    print(len(letters) == 26)\n"
+  }
+ ],
+ "PY707": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：`while` 迴圈重複執行，記得設定結束條件\n• 會用到的函式／方法：`set()` 建立集合（自動去除重複）；`sorted()` 排序後回傳新串列；集合的 `.add()` 加入元素\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "x = ____\ny = ____\nprint(\"Enter group X's subjects:\")\ns = input()\nwhile ____:\n    x.add(s)\n    s = input()\nprint(\"Enter group Y's subjects:\")\ns = input()\nwhile ____:\n    y.add(s)\n    s = input()\nprint(sorted(x | y))\nprint(sorted(x & y))\nprint(sorted(y - x))\nprint(sorted(x ^ y))\n"
+  }
+ ],
+ "PY708": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：`while` 迴圈重複執行，記得設定結束條件；`for` 迴圈逐一處理；`if / elif / else` 依條件判斷；`break` 提早跳出迴圈\n• 會用到的函式／方法：`sorted()` 排序後回傳新串列；字典的 `.keys()` 取得所有鍵\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 6 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "d = ____\nprint('Create dict1:')\nwhile ____:\n    key = input('Key: ')\n    if ____:\n        break\n    d[key] = input('Value: ')\nprint('Create dict2:')\nwhile ____:\n    key = input('Key: ')\n    if ____:\n        break\n    d[key] = input('Value: ')\nfor k in ____:\n    print(k + ': ' + d[k])\n"
+  }
+ ],
+ "PY709": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：`while` 迴圈重複執行，記得設定結束條件；`for` 迴圈逐一處理；`if / elif / else` 依條件判斷；`break` 提早跳出迴圈\n• 會用到的函式／方法：`sorted()` 排序後回傳新串列；字典的 `.keys()` 取得所有鍵\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "color_dict = ____\nwhile ____:\n    key = input('Key: ')\n    if ____:\n        break\n    color_dict[key] = input('Value: ')\nfor k in ____:\n    print(k + ': ' + color_dict[k])\n"
+  }
+ ],
+ "PY710": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：`while` 迴圈重複執行，記得設定結束條件；`if / elif / else` 依條件判斷；`break` 提早跳出迴圈\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "d = ____\nwhile ____:\n    key = input('Key: ')\n    if ____:\n        break\n    d[key] = input('Value: ')\nsearch = input('Search key: ')\nprint(search in d)\n"
+  }
+ ],
+ "PY801": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：`for` 迴圈逐一處理\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈；`len()` 取得長度（個數）；`str()` 轉成字串\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "s = input()\nfor i in ____:\n    print(\"Index of '\" + s[i] + \"': \" + str(i))\n"
+  }
+ ],
+ "PY802": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：`for` 迴圈逐一處理\n• 會用到的函式／方法：`ord()` 取得字元的編碼；`str()` 轉成字串\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "s = input()\ntotal = 0\nfor ch in s:\n    total += ____\n    print(\"ASCII code for '\" + ch + \"' is \" + str(ord(ch)))\nprint(total)\n"
+  }
+ ],
+ "PY803": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 會用到的函式／方法：`.split()` 把字串切開成串列\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "words = input().split()\nprint(____)\n"
+  }
+ ],
+ "PY804": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 會用到的函式／方法：`.upper()` 轉成大寫；`.title()` 每個單字首字母大寫\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "s = input()\nprint(____)\nprint(____)\n"
+  }
+ ],
+ "PY805": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 會用到的函式／方法：字串的 `.format()` 做格式化輸出\n• 輸出：`print()` 輸出結果；`{:<10s}` 代表寬度 10、靠左；`{:^10s}` 代表寬度 10、置中；`{:>10s}` 代表寬度 10、靠右",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "s = input()\nprint('|{:____}|'.format(s))\nprint('|{:____}|'.format(s))\nprint('|{:____}|'.format(s))\n"
+  }
+ ],
+ "PY806": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：`def` 自訂函式，並用 `return` 回傳結果；f-string `f\"...{變數}...\"` 格式化輸出\n• 會用到的函式／方法：`.count()` 計算出現次數\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "def compute(s, ch):\n    return ____\n\ns = input()\nch = input()\nprint(f'{ch} occurs {compute(s, ch)} time(s)')\n"
+  }
+ ],
+ "PY807": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：f-string `f\"...{變數}...\"` 格式化輸出\n• 會用到的函式／方法：`list()` 建立串列；`sum()` 加總；`map()` 對每個元素套用同一個函式；`len()` 取得長度（個數）；`.split()` 把字串切開成串列\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "nums = list(map(int, input().split()))\ntotal = ____\nprint(f'Total = {total}')\nprint(f'Average = {total / len(nums)}')\n"
+  }
+ ],
+ "PY808": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：`if / elif / else` 依條件判斷；串列生成式 `[運算 for 變數 in 序列]`\n• 會用到的函式／方法：`len()` 取得長度（個數）；`.split()` 把字串切開成串列；`.isdigit()` 判斷是否全為數字\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "s = input()\nparts = ____\nif ____:\n    print('Valid SSN')\nelse:\n    print('Invalid SSN')\n"
+  }
+ ],
+ "PY809": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：`if / elif / else` 依條件判斷；串列生成式 `[運算 for 變數 in 序列]`\n• 會用到的函式／方法：`len()` 取得長度（個數）\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "p = input()\nhas_upper = ____\nif ____:\n    print('Valid password')\nelse:\n    print('Invalid password')\n"
+  }
+ ],
+ "PY810": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`for` 迴圈逐一處理\n• 會用到的函式／方法：`range()` 產生一串數字，常搭配 for 迴圈；`list()` 建立串列；`map()` 對每個元素套用同一個函式；`max()` 找最大值；`min()` 找最小值；字串的 `.format()` 做格式化輸出；`.split()` 把字串切開成串列\n• 輸出：`print()` 輸出結果；`{:.2f}` 代表小數 2 位",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "k = int(input())\nfor i in ____:\n    data = list(map(float, input().split()))\n    print('{:____}'.format(max(data) - min(data)))\n"
+  }
+ ],
+ "PY901": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：`for` 迴圈逐一處理\n• 會用到的函式／方法：`open()` 開啟檔案；`range()` 產生一串數字，常搭配 for 迴圈；`.close()` 關閉檔案；`.write()` 寫入檔案",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "f = ____\nfor i in ____:\n    f.write(input() + '\\n')\nf.close()\n"
+  }
+ ],
+ "PY902": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 流程控制與語法：`for` 迴圈逐一處理\n• 會用到的函式／方法：`open()` 開啟檔案；`.split()` 把字串切開成串列；`.close()` 關閉檔案；`.read()` 讀取整個檔案\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "f = ____\nnums = ____\nf.close()\ntotal = 0\nfor x in nums:\n    total += ____\nprint(total)\n"
+  }
+ ],
+ "PY903": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：`with open(...) as f:` 開啟檔案，結束時自動關閉；`for` 迴圈逐一處理\n• 會用到的函式／方法：`open()` 開啟檔案；`range()` 產生一串數字，常搭配 for 迴圈；`.seek()` 移動檔案讀取位置；`.write()` 寫入檔案；`.read()` 讀取整個檔案\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "with open('data.txt', 'a+', encoding='utf-8') as file:\n    for i in ____:\n        file.write('\\n' + input())\n    print('Append completed!')\n    print('Content of \"data.txt\":')\n    file.seek(0)\n    print(file.read())\n"
+  }
+ ],
+ "PY904": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 流程控制與語法：`for` 迴圈逐一處理；`if / elif / else` 依條件判斷\n• 會用到的函式／方法：`open()` 開啟檔案；`sum()` 加總；`len()` 取得長度（個數）；`.readlines()` 讀取所有行成為串列；`.close()` 關閉檔案；`.split()` 把字串切開成串列；`.append()` 把元素加到串列尾端；字串的 `.format()` 做格式化輸出\n• 輸出：`print()` 輸出結果；`{:.2f}` 代表小數 2 位",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 14 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "heights = ____\nweights = ____\nmax_h = max_w = 0\nf = ____\nfor line in ____:\n    print(line)\n    name, h, w = ____\n    h, w = ____\n    heights.append(h)\n    weights.append(w)\n    if ____:\n        max_h, h_name = ____\n    if ____:\n        max_w, w_name = ____\nf.close()\nprint('Average height: {:____}'.format(sum(heights) / len(heights)))\nprint('Average weight: {:____}'.format(sum(weights) / len(weights)))\nprint('The tallest is {} with {:____}cm'.format(h_name, max_h))\nprint('The heaviest is {} with {:____}kg'.format(w_name, max_w))\n"
+  }
+ ],
+ "PY905": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：`with open(...) as f:` 開啟檔案，結束時自動關閉\n• 會用到的函式／方法：`open()` 開啟檔案；`.read()` 讀取整個檔案；`.replace()` 取代文字；`.seek()` 移動檔案讀取位置；`.write()` 寫入檔案\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "fname = input()\ns = input()\nwith open(fname, 'r+', encoding='utf-8') as file:\n    data = ____\n    print('=== Before the deletion')\n    print(data)\n    print('=== After the deletion')\n    data = ____\n    print(data)\n    file.seek(0)\n    file.write(data)\n    file.truncate()\n"
+  }
+ ],
+ "PY906": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 會用到的函式／方法：`open()` 開啟檔案；`.read()` 讀取整個檔案；`.close()` 關閉檔案；`.replace()` 取代文字\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "fname = input()\ns1 = input()\ns2 = input()\nf = ____\ncontent = ____\nf.close()\nprint('=== Before the replacement')\nprint(content)\nprint('=== After the replacement')\nprint(content.replace(s1, s2))\n"
+  }
+ ],
+ "PY907": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：`with open(...) as f:` 開啟檔案，結束時自動關閉；`for` 迴圈逐一處理；`%` 格式化字串；串列生成式 `[運算 for 變數 in 序列]`\n• 會用到的函式／方法：`open()` 開啟檔案；`len()` 取得長度（個數）；`sum()` 加總；`.split()` 把字串切開成串列\n• 輸出：`print()` 輸出結果；`%d` 代表整數",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "fname = input()\nlines = words = chars = 0\nwith open(fname, 'r') as file:\n    for line in file:\n        lines += ____\n        words += ____\n        chars += ____\nprint('%d line(s)' % lines)\nprint('%d word(s)' % words)\nprint('%d character(s)' % chars)\n"
+  }
+ ],
+ "PY908": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）、`int()` 把字串轉成整數\n• 流程控制與語法：`with open(...) as f:` 開啟檔案，結束時自動關閉；`for` 迴圈逐一處理；`if / elif / else` 依條件判斷\n• 會用到的函式／方法：`sorted()` 排序後回傳新串列；`open()` 開啟檔案；`set()` 建立集合（自動去除重複）；`.split()` 把字串切開成串列；`.count()` 計算出現次數；`.read()` 讀取整個檔案\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "fname = input()\nnum = int(input())\nwith open(fname, 'r') as f:\n    words = ____\nfor w in ____:\n    if ____:\n        print(w)\n"
+  }
+ ],
+ "PY909": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 讀入資料：`input()` 讀入一行資料（讀進來是字串）\n• 流程控制與語法：`with open(...) as f:` 開啟檔案，結束時自動關閉；`for` 迴圈逐一處理\n• 會用到的函式／方法：`open()` 開啟檔案；`range()` 產生一串數字，常搭配 for 迴圈；`.write()` 寫入檔案\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "with open('data.dat', 'w', encoding='utf-8') as fp:\n    for i in ____:\n        fp.write(input() + '\\n')\nprint('The content of \"data.dat\":')\nwith open('data.dat', 'r', encoding='utf-8') as fp:\n    for line in fp:\n        print(line)\n"
+  }
+ ],
+ "PY910": [
+  {
+   "title": "提示一：需要用到哪些程式",
+   "body": "• 流程控制與語法：`with open(...) as f:` 開啟檔案，結束時自動關閉；`for` 迴圈逐一處理；`if / elif / else` 依條件判斷\n• 會用到的函式／方法：`open()` 開啟檔案；`.readlines()` 讀取所有行成為串列；字串的 `.format()` 做格式化輸出；`.split()` 把字串切開成串列\n• 輸出：`print()` 輸出結果",
+   "code": null
+  },
+  {
+   "title": "提示二：挖空的程式骨架",
+   "body": "把 ____ 換成正確的內容（共 6 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+   "code": "males = females = 0\nwith open('read.dat', 'r', encoding='utf-8') as f:\n    for line in ____:\n        print(line)\n        cols = ____\n        if ____:\n            males += ____\n        elif ____:\n            females += ____\nprint('Number of males: {}'.format(males))\nprint('Number of females: {}'.format(females))\n"
+  }
+ ]
+}

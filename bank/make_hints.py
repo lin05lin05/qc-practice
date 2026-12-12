@@ -278,6 +278,14 @@ def main(paths):
                 weak.append(q["code"])
         json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"✓ {p}：{len(data['questions'])} 題加上提示" + (f"（空格較少：{', '.join(weak)}）" if weak else ""))
+        # 另存一份只有提示的檔案（不含解答），資料庫沒有提示時前端會用它
+        import os
+        hp = os.path.join(os.path.dirname(p), "hints.json")
+        allh = json.load(open(hp, encoding="utf-8")) if os.path.exists(hp) else {}
+        for q in data["questions"]:
+            if q.get("hints"):
+                allh[q["code"]] = q["hints"]
+        json.dump(dict(sorted(allh.items())), open(hp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

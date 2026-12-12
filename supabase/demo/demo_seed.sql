@@ -3,7 +3,7 @@
 -- 以及幾筆作答紀錄，讓你可以馬上測試每一個頁面。
 --
 -- 使用前：
---   1. 已執行 001～012 所有 migrations
+--   1. 已執行 001～013 所有 migrations
 --   2. 已用管理員在「匯入題庫」匯入 TQC 第 1～3 類，以及 ITS 觀念題
 -- 使用方式：在 Supabase → SQL Editor 整段貼上、按 Run（可重複執行，會先清掉舊的示範資料）
 -- 清除示範資料：執行 demo_cleanup.sql
@@ -58,6 +58,7 @@ begin
   for i in 1..5 loop
     v_id := admin_create_user('demo' || lpad(i::text, 2, '0'), v_pw, v_names[i], 'student', v_group);
     v_sid := v_sid || v_id;
+    insert into student_secrets (student_id, password) values (v_id, v_pw);
   end loop;
 
   -- ── TQC 指派：第 1 類給全班、第 2 類給全班（有截止日）──

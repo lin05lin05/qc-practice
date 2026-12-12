@@ -6,6 +6,7 @@ import type { Group, GroupMember, Role, StudentProfile } from '../lib/types'
 import { copyText, credMessage, genPassword, type Credential } from '../lib/credentials'
 import CredentialsPanel from '../components/CredentialsPanel'
 import ClassesSection from '../components/ClassesSection'
+import StudentAccounts from '../components/StudentAccounts'
 
 // 帳號與班級管理
 // 管理員：老師帳號、所有學生、所有班級
@@ -22,10 +23,8 @@ export default function UsersPage() {
   const addCreds = (list: Credential[]) =>
     setCreds((prev) => [...prev.filter((p) => !list.some((x) => x.username === p.username)), ...list])
 
-  const [secrets, setSecrets] = useState<Map<string, string>>(new Map())
+  const [classFilter, setClassFilter] = useState('')
   const load = useCallback(async () => {
-    supabase.from('class_secrets').select('group_id, password').then(({ data }) =>
-      setSecrets(new Map(((data as { group_id: string; password: string }[]) ?? []).map((r) => [r.group_id, r.password]))))
     const [u, g, m] = await Promise.all([
       supabase.from('profiles').select('id, username, display_name, role, created_by, created_at').order('username'),
       supabase.from('groups').select('*').order('created_at'),
@@ -63,12 +62,6 @@ export default function UsersPage() {
   const flash = (ok: boolean, text: string) => setMsg({ ok, text })
 
   // 重設密碼：自動產生新密碼，結果放進「本次產生的帳號密碼」可匯出
-  // 學生所在班級的統一密碼（沒有就回傳 null）
-  const passwordOf = (u: StudentProfile) => {
-    const gid = members.find((m) => m.student_id === u.id && secrets.has(m.group_id))?.group_id
-    return gid ? secrets.get(gid) ?? null : null
-  }
-
   const resetMany = async (list: StudentProfile[]) => {
     const done: Credential[] = []
     let failed = ''
@@ -108,7 +101,7 @@ export default function UsersPage() {
     <div className="page">
       <h2>👥 {isAdmin ? '帳號管理' : '班級與學生帳號'}</h2>
       {msg && <p className={msg.ok ? 'success' : 'error'}>{msg.text}</p>}
-      <CredentialsPanel creds={creds} onClear={() => setCreds([])} />
+      {isAdmin && <CredentialsPanel creds={creds} onClear={() => setCreds([])} />}
 
       {isAdmin && (
         <section className="card">
@@ -134,8 +127,8 @@ export default function UsersPage() {
       {isAdmin ? (
         <>
         <details className="card history">
-          <summary><strong>學生帳號（{students.length}）</strong> <span className="muted small">平常由老師管理；需要時可在這裡重設密碼或刪除</span></summary>
-          <UserTable users={students} groupsOf={groupsOf} onReset={resetPassword} onResetMany={resetMany} onDelete={deleteUser} onRename={renameUser} passwordOf={passwordOf} />
+          <summary><strong>學生帳號（{students.length}）</strong> <span className="muted small">平常由老師管理；需要時可在這裡修改或刪除</span></summary>
+          <StudentAccounts students={students} groups={groups} members={members} classFilter={classFilter} onClassFilter={setClassFilter} onChanged={load} onMessage={flash} />
         </details>
         <DangerZone onDone={(t) => { flash(true, t); setCreds([]); load() }} onError={(t) => flash(false, t)} />
         </>
@@ -148,17 +141,9 @@ export default function UsersPage() {
         teacherId={profile!.id}
         onChanged={load}
         onMessage={flash}
-        onExport={(c) => setCreds(c)}
+        onShowClass={(gid) => setClassFilter(gid)}
       />
-
-      <section className="card">
-        <h3>學生帳號（{students.length}）</h3>
-        <details className="extra-create">
-          <summary className="muted">個別新增一位學生</summary>
-          <CreateUserForm role="student" groups={myGroups} onCreated={addCreds} onDone={(t) => { flash(true, t); load() }} onError={(t) => flash(false, t)} />
-        </details>
-        <UserTable groupHeader="班級" users={students} groupsOf={groupsOf} onReset={resetPassword} onResetMany={resetMany} onDelete={deleteUser} onRename={renameUser} passwordOf={passwordOf} />
-      </section>
+      <StudentAccounts students={students} groups={myGroups} members={members} classFilter={classFilter} onClassFilter={setClassFilter} onChanged={load} onMessage={flash} />
       </>
       )}
     </div>
