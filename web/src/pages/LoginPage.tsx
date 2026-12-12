@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
+import Mascot from '../components/Mascot'
 
 export default function LoginPage() {
   const { session, signIn } = useAuth()
@@ -21,6 +22,7 @@ export default function LoginPage() {
   return (
     <div className="login-wrap">
       <form className="card login-card" onSubmit={submit}>
+        <Mascot size={110} mood={error ? 'think' : 'normal'} className="login-mascot" />
         <div className="logo big">TQC</div>
         <h1>程式練習平台</h1>
         <label>

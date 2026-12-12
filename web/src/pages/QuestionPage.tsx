@@ -11,6 +11,7 @@ import { outputsMatch } from '../runner/compare'
 import { detectHardcode, type HardcodeCheck } from '../runner/hardcode'
 import DiffView from '../components/DiffView'
 import StatusBadge from '../components/StatusBadge'
+import Mascot from '../components/Mascot'
 
 const STARTER = '# 在這裡撰寫你的程式\n'
 const draftKey = (uid: string, code: string) => `tqc-draft:${uid}:${code}`
@@ -245,13 +246,13 @@ export default function QuestionPage() {
     <div className="q-page">
       {thumb && (
         <div className="thumbs-pop" aria-hidden="true">
-          <span className="thumb">👍</span>
+          <span className="thumb"><Mascot size={130} mood="happy" /><span className="thumb-emoji">👍</span></span>
           <span className="thumb-text">答對了！全部測資通過</span>
         </div>
       )}
       {/* ── 左：題目 ── */}
       <aside className="q-left">
-        <Link to="/" className="back">← {isStaff ? '回題庫' : '回我的任務'}</Link>
+        <Link to={profile?.role === 'admin' ? '/bank' : '/'} className="back">← {isStaff ? '回題庫' : '回我的任務'}</Link>
         <div className="q-meta">
           <span className="unit-code">{unit?.code}</span>
           <span className="muted">{unit?.title}</span>

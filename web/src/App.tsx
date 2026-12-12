@@ -14,6 +14,7 @@ import AssignPage from './pages/AssignPage'
 import ReviewListPage from './pages/ReviewListPage'
 import ReviewPage from './pages/ReviewPage'
 import StatsPage from './pages/StatsPage'
+import AdminOverviewPage from './pages/AdminOverviewPage'
 
 function RequireAuth({ roles, children }: { roles?: Role[]; children: ReactNode }) {
   const { session, profile, profileError, loading, signOut } = useAuth()
@@ -40,7 +41,9 @@ function QuestionRoute() {
 // 首頁依角色不同：學生看自己的任務，老師／管理員看題庫
 function Home() {
   const { profile } = useAuth()
-  return profile?.role === 'student' ? <TasksPage /> : <BankPage />
+  if (profile?.role === 'student') return <TasksPage />
+  if (profile?.role === 'admin') return <AdminOverviewPage />
+  return <BankPage />
 }
 
 export default function App() {
@@ -65,6 +68,7 @@ export default function App() {
             }
           >
             <Route path="/" element={<Home />} />
+            <Route path="/bank" element={<BankPage />} />
             <Route
               path="/assign"
               element={

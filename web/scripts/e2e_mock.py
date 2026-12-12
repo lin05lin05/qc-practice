@@ -83,6 +83,8 @@ with sync_playwright() as p:
     page.fill("input[autocomplete=username]", "admin")
     page.fill("input[type=password]", "secret")
     page.click("button.btn.primary")
+    page.wait_for_selector("text=登出")
+    page.goto("http://localhost:4173/#/bank")
     page.wait_for_selector("text=第1類：基本程式設計")
     page.click("text=第1類：基本程式設計")
     check("題庫列表顯示單元與題目", page.locator("text=整數格式化輸出").count() == 1)

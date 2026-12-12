@@ -5,6 +5,7 @@ import { useAuth } from '../lib/auth'
 import { fmtDate } from '../lib/format'
 import type { Group, GroupMember, Question, QuestionProgress, StudentProfile } from '../lib/types'
 import StatusBadge from '../components/StatusBadge'
+import Mascot from '../components/Mascot'
 
 type Filter = 'pending' | 'needs_revision' | 'approved'
 
@@ -67,7 +68,10 @@ export default function ReviewListPage() {
       </div>
       <section className="card">
         {!shown.length && (
-          <p className="muted">{filter === 'pending' ? '目前沒有待批改的題目。學生提交並通過全部測資後，會出現在這裡。' : '沒有資料。'}</p>
+          <div className="empty-state">
+            <Mascot size={72} mood="happy" />
+            <p className="muted">{filter === 'pending' ? '目前沒有待批改的題目。學生提交並通過全部測資後，會出現在這裡。' : '沒有資料。'}</p>
+          </div>
         )}
         {shown.length > 0 && (
           <table className="data-table">

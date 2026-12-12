@@ -54,8 +54,11 @@ with sync_playwright() as p:
         page.wait_for_selector("text=登出", timeout=15000)
 
     def logout():
-        page.click("text=登出")
-        page.wait_for_selector("text=程式練習平台", timeout=10000)
+        page.click("button:text-is('登出')")
+        try:
+            page.wait_for_selector("form.login-card", timeout=10000)
+        except Exception:
+            print("DEBUG logout:", page.url, errors[-3:], page.inner_text("body")[:300]); raise
 
     def set_code(src):
         page.click(".cm-content")
@@ -324,6 +327,24 @@ with sync_playwright() as p:
 
     login("s003", "stud03")
     check("學生帳號可正常再次登入", True)
+    logout()
+
+    # ── 管理員總覽 ──
+    login("admin", "adminpw")
+    page.wait_for_selector("text=各位老師", timeout=15000)
+    check("管理員首頁是總覽，選單只有總覽／題庫／帳號管理／匯入題庫",
+          page.locator("nav >> text=總覽").count() == 1 and page.locator("nav >> text=批改").count() == 0 and page.locator("nav >> text=指派").count() == 0)
+    check("總覽列出王老師", page.locator("tr:has-text('王老師')").count() == 1)
+    page.screenshot(path=f"{SHOTS}/p5_01_admin_all.png", full_page=True)
+    page.click("tr:has-text('王老師')")
+    page.wait_for_selector("text=王老師 的班級", timeout=10000)
+    check("選老師後看到群組摘要（三年一班）", page.locator("td:has-text('三年一班')").count() == 1)
+    check("各單元完成率出現 PY1", page.locator("section.card:has-text('各單元完成率') >> text=PY1").count() == 1)
+    page.screenshot(path=f"{SHOTS}/p5_02_admin_teacher.png", full_page=True)
+    page.goto(SITE + "#/users")
+    page.wait_for_selector("td:has-text('個群組')", timeout=10000)
+    page.screenshot(path=f"{SHOTS}/p5_03_admin_users.png", full_page=True)
+    check("管理員帳號頁：老師列顯示班級摘要，學生帳號收合", page.locator("td:has-text('個群組')").count() == 1 and page.locator("details.history").count() == 1)
 
     check("過程中沒有 JavaScript 錯誤", not errors)
     if errors:

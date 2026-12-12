@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase'
 import { errText, fmtDate, isOverdue } from '../lib/format'
 import type { ProgressStatus, ReviewStatus, TaskRow } from '../lib/types'
 import StatusBadge from '../components/StatusBadge'
+import Mascot from '../components/Mascot'
 
 interface TaskQuestion {
   id: string
@@ -58,7 +59,13 @@ export default function TasksPage() {
 
   if (error) return <div className="center-msg error">{error}</div>
   if (!rows) return <div className="center-msg">載入中…</div>
-  if (!rows.length) return <div className="center-msg">老師還沒有指派題目給你。</div>
+  if (!rows.length)
+    return (
+      <div className="center-msg">
+        <Mascot size={110} mood="think" />
+        <p>老師還沒有指派題目給你，晚點再來看看～</p>
+      </div>
+    )
 
   const all = units.flatMap((u) => u.questions)
   const done = all.filter((q) => q.status === 'completed').length
@@ -71,6 +78,9 @@ export default function TasksPage() {
         <span className="muted">已完成 <strong className="ok-text">{done}</strong> / {all.length} 題</span>
       </div>
       {needFix > 0 && <p className="comment-box needs">老師退回了 {needFix} 題要你修改，點進去可以看到評語。</p>}
+      {all.length > 0 && done === all.length && (
+        <div className="all-done-banner"><Mascot size={64} mood="happy" /><span>全部完成了，好厲害！</span></div>
+      )}
 
       {units.map((u) => {
         const uDone = u.questions.filter((q) => q.status === 'completed').length

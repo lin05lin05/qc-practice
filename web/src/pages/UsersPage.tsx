@@ -62,8 +62,8 @@ export default function UsersPage() {
   const deleteUser = async (u: StudentProfile) => {
     if (!confirm(`確定要刪除 ${u.display_name}（${u.username}）？\n他的提交紀錄與進度會一起刪除，無法復原。`)) return
     const { error } = await supabase.rpc('admin_delete_user', { p_user_id: u.id })
+    await load()
     flash(!error, error ? errText(error) : `已刪除 ${u.username}`)
-    load()
   }
 
   const renameUser = async (u: StudentProfile) => {
@@ -76,17 +76,36 @@ export default function UsersPage() {
 
   return (
     <div className="page">
-      <h2>👥 {isAdmin ? '帳號與群組' : '學生與群組'}</h2>
+      <h2>👥 {isAdmin ? '帳號管理' : '學生與群組'}</h2>
       {msg && <p className={msg.ok ? 'success' : 'error'}>{msg.text}</p>}
 
       {isAdmin && (
         <section className="card">
           <h3>老師帳號（{teachers.length}）</h3>
           <CreateUserForm role="teacher" groups={[]} onDone={(t) => { flash(true, t); load() }} onError={(t) => flash(false, t)} />
-          <UserTable users={teachers} groupsOf={() => []} onReset={resetPassword} onDelete={deleteUser} onRename={renameUser} />
+          <UserTable
+            users={teachers}
+            groupsOf={(tid) => {
+              const gs = groups.filter((g) => g.teacher_id === tid)
+              const gids = new Set(gs.map((g) => g.id))
+              const n = students.filter((s) => s.created_by === tid || members.some((m) => m.student_id === s.id && gids.has(m.group_id))).length
+              return [`${gs.length} 個群組、${n} 位學生`]
+            }}
+            groupHeader="班級"
+            onReset={resetPassword}
+            onDelete={deleteUser}
+            onRename={renameUser}
+          />
         </section>
       )}
 
+      {isAdmin ? (
+        <details className="card history">
+          <summary><strong>學生帳號（{students.length}）</strong> <span className="muted small">平常由老師管理；需要時可在這裡重設密碼或刪除</span></summary>
+          <UserTable users={students} groupsOf={groupsOf} onReset={resetPassword} onDelete={deleteUser} onRename={renameUser} />
+        </details>
+      ) : (
+      <>
       <GroupsSection
         groups={myGroups}
         members={members}
@@ -103,6 +122,8 @@ export default function UsersPage() {
         <BulkCreate groups={myGroups} onDone={load} />
         <UserTable users={students} groupsOf={groupsOf} onReset={resetPassword} onDelete={deleteUser} onRename={renameUser} />
       </section>
+      </>
+      )}
     </div>
   )
 }
@@ -213,10 +234,11 @@ function BulkCreate({ groups, onDone }: { groups: Group[]; onDone: () => void })
 }
 
 function UserTable({
-  users, groupsOf, onReset, onDelete, onRename,
+  users, groupsOf, onReset, onDelete, onRename, groupHeader = '群組',
 }: {
   users: StudentProfile[]
   groupsOf: (id: string) => (string | undefined)[]
+  groupHeader?: string
   onReset: (u: StudentProfile) => void
   onDelete: (u: StudentProfile) => void
   onRename: (u: StudentProfile) => void
@@ -229,7 +251,7 @@ function UserTable({
       {users.length > 8 && <input className="filter" placeholder="搜尋帳號或姓名" value={filter} onChange={(e) => setFilter(e.target.value)} />}
       <table className="data-table">
         <thead>
-          <tr><th>帳號</th><th>姓名</th><th>群組</th><th>建立時間</th><th></th></tr>
+          <tr><th>帳號</th><th>姓名</th><th>{groupHeader}</th><th>建立時間</th><th></th></tr>
         </thead>
         <tbody>
           {shown.map((u) => (
