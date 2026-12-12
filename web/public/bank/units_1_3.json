@@ -68,8 +68,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 8 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "a = input()\nb = input()\nc = input()\nd = input()\nprint('|{:____} {:____}|'.format(a, b))\nprint('|{:____} {:____}|'.format(c, d))\nprint('|{:____} {:____}|'.format(a, b))\nprint('|{:____} {:____}|'.format(c, d))\n"
+     "body": "把 ____ 換成正確的內容（共 12 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "a = input()\nb = input()\nc = input()\nd = input()\nprint('|{:____} {:____}|'.format(____))\nprint('|{:____} {:____}|'.format(____))\nprint('|{:____} {:____}|'.format(____))\nprint('|{:____} {:____}|'.format(____))\n"
     }
    ]
   },
@@ -123,8 +123,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "a = float(input())\nb = float(input())\nc = float(input())\nd = float(input())\nprint(\"|%7.2f %7.2f|\" % (a, b))\nprint(\"|%7.2f %7.2f|\" % (c, d))\nprint(\"|{:____} {:____}|\".format(a, b))\nprint(\"|{:____} {:____}|\".format(c, d))\n"
+     "body": "把 ____ 換成正確的內容（共 12 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "a = ____(input())\nb = ____(input())\nc = ____(input())\nd = ____(input())\nprint(\"|%7.2f %7.2f|\" % ____)\nprint(\"|%7.2f %7.2f|\" % ____)\nprint(\"|{:____} {:____}|\".format(____))\nprint(\"|{:____} {:____}|\".format(____))\n"
     }
    ]
   },
@@ -178,8 +178,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 8 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "a = input()\nb = input()\nc = input()\nd = input()\nprint('|{:____} {:____}|'.format(a, b))\nprint('|{:____} {:____}|'.format(c, d))\nprint('|{:____} {:____}|'.format(a, b))\nprint('|{:____} {:____}|'.format(c, d))\n"
+     "body": "把 ____ 換成正確的內容（共 12 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "a = input()\nb = input()\nc = input()\nd = input()\nprint('|{:____} {:____}|'.format(____))\nprint('|{:____} {:____}|'.format(____))\nprint('|{:____} {:____}|'.format(____))\nprint('|{:____} {:____}|'.format(____))\n"
     }
    ]
   },
@@ -242,8 +242,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "import math\n\nr = eval(input())\nprint(____)\nprint(____)\nprint(____)\n"
+     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "import math\n\nr = ____(input())\nprint(\"Radius = %.2f\" % ____)\nprint(\"Perimeter = %.2f\" % ____)\nprint(\"Area = %.2f\" % ____)\n"
     }
    ]
   },
@@ -297,8 +297,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "h = eval(input())\nw = eval(input())\nprint(____)\nprint(____)\nprint(____)\nprint(____)\n"
+     "body": "把 ____ 換成正確的內容（共 6 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "h = ____(input())\nw = ____(input())\nprint('Height = %.2f' % ____)\nprint('Width = %.2f' % ____)\nprint('Perimeter = %.2f' % ____)\nprint('Area = %.2f' % ____)\n"
     }
    ]
   },
@@ -352,8 +352,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "x = float(input())\ny = float(input())\nz = float(input())\ns = ____\nprint(\"Speed = %.1f\" % s)\n"
+     "body": "把 ____ 換成正確的內容（共 5 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "x = ____(input())\ny = ____(input())\nz = ____(input())\ns = ____\nprint(\"Speed = %.1f\" % ____)\n"
     }
    ]
   },
@@ -407,8 +407,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "l = ____\nl[0] = eval(input())\nl[1] = eval(input())\nl[2] = eval(input())\nl[3] = eval(input())\nl[4] = eval(input())\nprint(l[0], l[1], l[2], l[3], l[4])\nprint('Sum = %.1f' % sum(l))\nprint('Average = %.1f' % (sum(l) / len(l)))\n"
+     "body": "把 ____ 換成正確的內容（共 9 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "l = ____\nl[0] = ____(input())\nl[1] = ____(input())\nl[2] = ____(input())\nl[3] = ____(input())\nl[4] = ____(input())\nprint(____)\nprint('Sum = %.1f' % ____)\nprint('Average = %.1f' % ____)\n"
     }
    ]
   },
@@ -462,8 +462,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "x1 = eval(input())\ny1 = eval(input())\nx2 = eval(input())\ny2 = eval(input())\nprint(____)\nprint(____)\nprint(____)\n"
+     "body": "把 ____ 換成正確的內容（共 9 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "x1 = ____(input())\ny1 = ____(input())\nx2 = ____(input())\ny2 = ____(input())\nprint(f'( {____} , {____} )')\nprint(f'( {____} , {____} )')\nprint('Distance = %.4f' % ____)\n"
     }
    ]
   },
@@ -517,8 +517,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "import math\n\ns = eval(input())\nprint(____)\n"
+     "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "import math\n\ns = ____(input())\nprint('Area = %.4f' % ____)\n"
     }
    ]
   },
@@ -572,8 +572,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "import math\n\nn = eval(input())\ns = eval(input())\nprint(____)\n"
+     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "import math\n\nn = ____(input())\ns = ____(input())\nprint('Area = %.4f' % ____)\n"
     }
    ]
   },
@@ -636,8 +636,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "n = int(input())\nif ____:\n    print(f'{n} is an even number.')\nelse:\n    print(f'{n} is not an even number.')\n"
+     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "n = ____(input())\nif ____:\n    print(f'{____} is an even number.')\nelse:\n    print(f'{____} is not an even number.')\n"
     }
    ]
   },
@@ -727,8 +727,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "x = int(input())\nif ____:\n    print(f'{x} is a multiple of 3.')\nelif ____:\n    print(f'{x} is a multiple of 5.')\nelif ____:\n    print(f'{x} is a multiple of 3 and 5.')\nelse:\n    print(f'{x} is not a multiple of 3 or 5.')\n"
+     "body": "把 ____ 換成正確的內容（共 8 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "x = ____(input())\nif ____:\n    print(f'{____} is a multiple of 3.')\nelif ____:\n    print(f'{____} is a multiple of 5.')\nelif ____:\n    print(f'{____} is a multiple of 3 and 5.')\nelse:\n    print(f'{____} is not a multiple of 3 or 5.')\n"
     }
    ]
   },
@@ -800,8 +800,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "n = int(input())\nif ____:\n    print(f'{n} is a leap year.')\nelse:\n    print(f'{n} is not a leap year.')\n"
+     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "n = ____(input())\nif ____:\n    print(f'{____} is a leap year.')\nelse:\n    print(f'{____} is not a leap year.')\n"
     }
    ]
   },
@@ -873,8 +873,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 6 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "a = eval(input())\nb = eval(input())\nc = input()\nif ____:\n    print(a + b)\nelif ____:\n    print(a - b)\nelif ____:\n    print(a * b)\nelif ____:\n    print(a / b)\nelif ____:\n    print(a // b)\nelif ____:\n    print(a % b)\n"
+     "body": "把 ____ 換成正確的內容（共 14 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "a = ____(input())\nb = ____(input())\nc = input()\nif ____:\n    print(____)\nelif ____:\n    print(____)\nelif ____:\n    print(____)\nelif ____:\n    print(____)\nelif ____:\n    print(____)\nelif ____:\n    print(____)\n"
     }
    ]
   },
@@ -955,8 +955,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "n = input()\nif ____:\n    print(f'{n} is a number.')\nelif ____:\n    print(f'{n} is an alphabet.')\nelse:\n    print(f'{n} is a symbol.')\n"
+     "body": "把 ____ 換成正確的內容（共 5 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "n = input()\nif ____:\n    print(f'{____} is a number.')\nelif ____:\n    print(f'{____} is an alphabet.')\nelse:\n    print(f'{____} is a symbol.')\n"
     }
    ]
   },
@@ -1037,8 +1037,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "n = int(input())\nif ____:\n    print('A')\nelif ____:\n    print('B')\nelif ____:\n    print('C')\nelse:\n    print('F')\n"
+     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "n = ____(input())\nif ____:\n    print('A')\nelif ____:\n    print('B')\nelif ____:\n    print('C')\nelse:\n    print('F')\n"
     }
    ]
   },
@@ -1110,8 +1110,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "n = int(input())\nif ____:\n    print(n * 0.7)\nelif ____:\n    print(n * 0.8)\nelif ____:\n    print(n * 0.9)\nelif ____:\n    print(n * 0.95)\n"
+     "body": "把 ____ 換成正確的內容（共 9 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "n = ____(input())\nif ____:\n    print(____)\nelif ____:\n    print(____)\nelif ____:\n    print(____)\nelif ____:\n    print(____)\n"
     }
    ]
   },
@@ -1183,8 +1183,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 7 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "n = eval(input())\nif ____:\n    print(n)\nelif ____:\n    print('A')\nelif ____:\n    print('B')\nelif ____:\n    print('C')\nelif ____:\n    print('D')\nelif ____:\n    print('E')\nelif ____:\n    print('F')\n"
+     "body": "把 ____ 換成正確的內容（共 9 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "n = ____(input())\nif ____:\n    print(____)\nelif ____:\n    print('A')\nelif ____:\n    print('B')\nelif ____:\n    print('C')\nelif ____:\n    print('D')\nelif ____:\n    print('E')\nelif ____:\n    print('F')\n"
     }
    ]
   },
@@ -1256,8 +1256,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "x = eval(input())\ny = eval(input())\nd = ____\nif ____:\n    print('Inside')\nelse:\n    print('Outside')\n"
+     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "x = ____(input())\ny = ____(input())\nd = ____\nif ____:\n    print('Inside')\nelse:\n    print('Outside')\n"
     }
    ]
   },
@@ -1338,8 +1338,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "a = int(input())\nb = int(input())\nc = int(input())\nif ____:\n    print(a + b + c)\nelse:\n    print('Invalid')\n"
+     "body": "把 ____ 換成正確的內容（共 5 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "a = ____(input())\nb = ____(input())\nc = ____(input())\nif ____:\n    print(____)\nelse:\n    print('Invalid')\n"
     }
    ]
   },
@@ -1393,8 +1393,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "a = int(input())\nb = int(input())\ntotal = 0\nfor i in ____:\n    total += ____\nprint(total)\n"
+     "body": "把 ____ 換成正確的內容（共 5 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "a = ____(input())\nb = ____(input())\ntotal = 0\nfor i in ____:\n    total += ____\nprint(____)\n"
     }
    ]
   },
@@ -1457,8 +1457,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "a = int(input())\nb = int(input())\ntotal = 0\nfor i in ____:\n    if ____:\n        total += ____\nprint(total)\n"
+     "body": "把 ____ 換成正確的內容（共 6 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "a = ____(input())\nb = ____(input())\ntotal = 0\nfor i in ____:\n    if ____:\n        total += ____\nprint(____)\n"
     }
    ]
   },
@@ -1512,8 +1512,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "a = int(input())\nfor i in ____:\n    for j in ____:\n        print(\"%4d\" % (i * j), end='')\n    print()\n"
+     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "a = ____(input())\nfor i in ____:\n    for j in ____:\n        print(\"%4d\" % (i * j), end='')\n    print()\n"
     }
    ]
   },
@@ -1576,8 +1576,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "n = int(input())\ntotal = 0\nfor i in ____:\n    if ____:\n        total += ____\nprint(total)\n"
+     "body": "把 ____ 換成正確的內容（共 5 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "n = ____(input())\ntotal = 0\nfor i in ____:\n    if ____:\n        total += ____\nprint(____)\n"
     }
    ]
   },
@@ -1640,8 +1640,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "# 解一：用迴圈取餘數\na = int(input())\nif ____:\n    print(0)\nwhile ____:\n    print(a % 10, end=\"\")\n    a = ____\nprint()\n\n# 解二：用字串反轉\n# a = input()\n# print(a[::-1])\n"
+     "body": "把 ____ 換成正確的內容（共 5 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "# 解一：用迴圈取餘數\na = ____(input())\nif ____:\n    print(____)\nwhile ____:\n    print(a % 10, end=\"\")\n    a = ____\nprint()\n\n# 解二：用字串反轉\n# a = input()\n# print(a[::-1])\n"
     }
    ]
   },
@@ -1704,8 +1704,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "n = int(input())\nresult = 1\nfor i in ____:\n    result *= ____\nprint(result)\n"
+     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "n = ____(input())\nresult = 1\nfor i in ____:\n    result *= ____\nprint(____)\n"
     }
    ]
   },
@@ -1759,8 +1759,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "n = int(input())\nfor i in ____:\n    for j in ____:\n        print('{} * {} = {:____}'.format(j, i, j * i), end='')\n    print()\n"
+     "body": "把 ____ 換成正確的內容（共 5 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "n = ____(input())\nfor i in ____:\n    for j in ____:\n        print('{} * {} = {:____}'.format(____), end='')\n    print()\n"
     }
    ]
   },
@@ -1814,8 +1814,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "n = int(input())\nfor _ in ____:\n    num = input()\n    total = 0\n    for ch in num:\n        total += ____\n    print(\"Sum of all digits of \" + num + \" is \" + str(total))\n"
+     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "n = ____(input())\nfor _ in ____:\n    num = input()\n    total = 0\n    for ch in num:\n        total += ____\n    print(\"Sum of all digits of \" + num + \" is \" + str(total))\n"
     }
    ]
   },
@@ -1869,8 +1869,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "total = eval(input())\ny = eval(input())\nm = eval(input())\nprint('%s \\t  %s' % ('Month', 'Amount'))\nfor i in ____:\n    total += ____\n    print('%3d \\t %.2f' % (i, total))\n"
+     "body": "把 ____ 換成正確的內容（共 6 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "total = ____(input())\ny = ____(input())\nm = ____(input())\nprint('%s \\t  %s' % ('Month', 'Amount'))\nfor i in ____:\n    total += ____\n    print('%3d \\t %.2f' % ____)\n"
     }
    ]
   },
@@ -1924,8 +1924,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "n = int(input())\ntotal = 0\nfor i in ____:\n    total += ____\nprint('%.4f' % total)\n"
+     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "n = ____(input())\ntotal = 0\nfor i in ____:\n    total += ____\nprint('%.4f' % ____)\n"
     }
    ]
   }

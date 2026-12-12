@@ -10,6 +10,7 @@ import QuestionPage from './pages/QuestionPage'
 import AdminImportPage from './pages/AdminImportPage'
 import TasksPage from './pages/TasksPage'
 import StudentHomePage from './pages/StudentHomePage'
+import MyReportsPage from './pages/MyReportsPage'
 import UsersPage from './pages/UsersPage'
 import AssignPage from './pages/AssignPage'
 import ReviewPage from './pages/ReviewPage'
@@ -126,6 +127,7 @@ export default function App() {
               }
             />
             <Route path="/tqc" element={<RequireAuth roles={['student']}><TasksPage /></RequireAuth>} />
+            <Route path="/reports" element={<RequireAuth roles={['student', 'teacher']}><MyReportsPage /></RequireAuth>} />
             <Route path="/q/:code" element={<QuestionRoute />} />
             <Route path="/its" element={<ItsHomePage />} />
             <Route path="/its/s/:code" element={<ItsQuizRoute />} />

@@ -77,8 +77,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "num = ____\nfor i in ____:\n    num.append(eval(input()))\nprint(min(num))\n"
+     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "num = ____\nfor i in ____:\n    num.append(____(input()))\nprint(____)\n"
     }
    ]
   },
@@ -141,8 +141,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "n = ____\nwhile ____:\n    value = eval(input())\n    if ____:\n        break\n    n.append(value)\nprint(min(n))\n"
+     "body": "把 ____ 換成正確的內容（共 5 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "n = ____\nwhile ____:\n    value = ____(input())\n    if ____:\n        break\n    n.append(value)\nprint(____)\n"
     }
    ]
   },
@@ -205,8 +205,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 6 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "a = int(input())\nb = int(input())\ntotal = 0\ncount = 0\nfor i in ____:\n    if ____:\n        count += ____\n        print(\"{:____}\".format(i), end=\"\")\n        if ____:\n            print()\n        total += ____\nprint()\nprint(count)\nprint(total)\n"
+     "body": "把 ____ 換成正確的內容（共 11 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "a = ____(input())\nb = ____(input())\ntotal = 0\ncount = 0\nfor i in ____:\n    if ____:\n        count += ____\n        print(\"{:____}\".format(____), end=\"\")\n        if ____:\n            print()\n        total += ____\nprint()\nprint(____)\nprint(____)\n"
     }
    ]
   },
@@ -333,8 +333,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 7 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "while ____:\n    n = int(input())\n    if ____:\n        break\n    if ____:\n        print('E')\n    elif ____:\n        print('D')\n    elif ____:\n        print('C')\n    elif ____:\n        print('B')\n    elif ____:\n        print('A')\n"
+     "body": "把 ____ 換成正確的內容（共 8 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "while ____:\n    n = ____(input())\n    if ____:\n        break\n    if ____:\n        print('E')\n    elif ____:\n        print('D')\n    elif ____:\n        print('C')\n    elif ____:\n        print('B')\n    elif ____:\n        print('A')\n"
     }
    ]
   },
@@ -388,8 +388,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 7 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "while ____:\n    h = float(input())\n    if ____:\n        break\n    w = float(input())\n    bmi = ____\n    print(f'BMI: {bmi:____}')\n    if ____:\n        print(\"State: under weight\")\n    elif ____:\n        print(\"State: normal\")\n    elif ____:\n        print(\"State: over weight\")\n    else:\n        print(\"State: fat\")\n"
+     "body": "把 ____ 換成正確的內容（共 10 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "while ____:\n    h = ____(input())\n    if ____:\n        break\n    w = ____(input())\n    bmi = ____\n    print(f'BMI: {____:____}')\n    if ____:\n        print(\"State: under weight\")\n    elif ____:\n        print(\"State: normal\")\n    elif ____:\n        print(\"State: over weight\")\n    else:\n        print(\"State: fat\")\n"
     }
    ]
   },
@@ -443,8 +443,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "year = int(input())\nwhile ____:\n    if ____:\n        print('%d is a leap year.' % year)\n    else:\n        print('%d is not a leap year.' % year)\n    year = int(input())\n"
+     "body": "把 ____ 換成正確的內容（共 6 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "year = ____(input())\nwhile ____:\n    if ____:\n        print('%d is a leap year.' % ____)\n    else:\n        print('%d is not a leap year.' % ____)\n    year = ____(input())\n"
     }
    ]
   },
@@ -498,8 +498,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "even = odd = 0\nfor _ in ____:\n    if ____:\n        even += ____\n    else:\n        odd += ____\nprint(f'Even numbers: {even}')\nprint(f'Odd numbers: {odd}')\n"
+     "body": "把 ____ 換成正確的內容（共 6 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "even = odd = 0\nfor _ in ____:\n    if ____:\n        even += ____\n    else:\n        odd += ____\nprint(f'Even numbers: {____}')\nprint(f'Odd numbers: {____}')\n"
     }
    ]
   },
@@ -562,8 +562,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 8 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "count1 = 0\ncount2 = 0\nnull = 0\nfor i in ____:\n    vote = int(input())\n    if ____:\n        count1 += ____\n    elif ____:\n        count2 += ____\n    else:\n        null += ____\n    print(\"Total votes of No.1: Nami =  %d\" % count1)\n    print(\"Total votes of No.2: Chopper =  %d\" % count2)\n    print(\"Total null votes =  %d\" % null)\nif ____:\n    print(\"=> No.1 Nami won the election.\")\nelif ____:\n    print(\"=> No.2 Chopper won the election.\")\nelse:\n    print(\"=> No one won the election.\")\n"
+     "body": "把 ____ 換成正確的內容（共 12 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "count1 = 0\ncount2 = 0\nnull = 0\nfor i in ____:\n    vote = ____(input())\n    if ____:\n        count1 += ____\n    elif ____:\n        count2 += ____\n    else:\n        null += ____\n    print(\"Total votes of No.1: Nami =  %d\" % ____)\n    print(\"Total votes of No.2: Chopper =  %d\" % ____)\n    print(\"Total null votes =  %d\" % ____)\nif ____:\n    print(\"=> No.1 Nami won the election.\")\nelif ____:\n    print(\"=> No.2 Chopper won the election.\")\nelse:\n    print(\"=> No one won the election.\")\n"
     }
    ]
   },
@@ -617,8 +617,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "n = int(input())\nfor i in ____:\n    print(' ' * (i - 1) + '*' * (1 + 2 * (n - i)))\n"
+     "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "n = ____(input())\nfor i in ____:\n    print(' ' * (i - 1) + '*' * (1 + 2 * (n - i)))\n"
     }
    ]
   },
@@ -736,8 +736,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "def compute(x, y):\n    return ____\n\nx = int(input())\ny = int(input())\nprint(compute(x, y))\n"
+     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "def compute(x, y):\n    return ____\n\nx = ____(input())\ny = ____(input())\nprint(____)\n"
     }
    ]
   },
@@ -800,8 +800,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "def compute(a, b):\n    ans = 0\n    for i in ____:\n        ans += ____\n    return ____\n\nx = int(input())\ny = int(input())\nprint(compute(x, y))\n"
+     "body": "把 ____ 換成正確的內容（共 6 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "def compute(a, b):\n    ans = 0\n    for i in ____:\n        ans += ____\n    return ____\n\nx = ____(input())\ny = ____(input())\nprint(____)\n"
     }
    ]
   },
@@ -864,8 +864,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "def compute(a, b):\n    return ____\n\nx = int(input())\ny = int(input())\nprint(compute(x, y))\n"
+     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "def compute(a, b):\n    return ____\n\nx = ____(input())\ny = ____(input())\nprint(____)\n"
     }
    ]
   },
@@ -919,8 +919,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "def compute(a, x, y):\n    for i in ____:\n        for j in ____:\n            print('%c ' % a, end='')\n        print()\n\na = input()\nx = int(input())\ny = int(input())\ncompute(a, x, y)\n"
+     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "def compute(a, x, y):\n    for i in ____:\n        for j in ____:\n            print('%c ' % a, end='')\n        print()\n\na = input()\nx = ____(input())\ny = ____(input())\ncompute(a, x, y)\n"
     }
    ]
   },
@@ -992,8 +992,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 5 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "def compute(a, b, c):\n    d = ____\n    if ____:\n        print(\"Your equation has no root.\")\n    elif ____:\n        print(-b / (2 * a))\n    else:\n        x1 = ____\n        x2 = ____\n        print('{}, {}'.format(x1, x2))\n\na = int(input())\nb = int(input())\nc = int(input())\ncompute(a, b, c)\n"
+     "body": "把 ____ 換成正確的內容（共 10 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "def compute(a, b, c):\n    d = ____\n    if ____:\n        print(\"Your equation has no root.\")\n    elif ____:\n        print(____)\n    else:\n        x1 = ____\n        x2 = ____\n        print('{}, {}'.format(____))\n\na = ____(input())\nb = ____(input())\nc = ____(input())\ncompute(a, b, c)\n"
     }
    ]
   },
@@ -1074,8 +1074,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 7 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "def compute(x):\n    if ____:\n        return ____\n    for i in ____:\n        if ____:\n            return ____\n    return ____\n\nx = int(input())\nif ____:\n    print('Prime')\nelse:\n    print('Not Prime')\n"
+     "body": "把 ____ 換成正確的內容（共 8 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "def compute(x):\n    if ____:\n        return ____\n    for i in ____:\n        if ____:\n            return ____\n    return ____\n\nx = ____(input())\nif ____:\n    print('Prime')\nelse:\n    print('Not Prime')\n"
     }
    ]
   },
@@ -1138,8 +1138,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "def compute(x, y):\n    while ____:\n        x, y = ____\n    return ____\n\nx, y = eval(input())\nprint(compute(x, y))\n"
+     "body": "把 ____ 換成正確的內容（共 5 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "def compute(x, y):\n    while ____:\n        x, y = ____\n    return ____\n\nx, y = ____(input())\nprint(____)\n"
     }
    ]
   },
@@ -1202,8 +1202,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "import math\n\ndef compute(x, y):\n    return ____\n\nx, y = eval(input())\nm, n = eval(input())\nq = ____\np = ____\ng = ____\nprint(f'{x}/{y} + {m}/{n} = {p // g}/{q // g}')\n"
+     "body": "把 ____ 換成正確的內容（共 12 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "import math\n\ndef compute(x, y):\n    return ____\n\nx, y = ____(input())\nm, n = ____(input())\nq = ____\np = ____\ng = ____\nprint(f'{____}/{____} + {____}/{____} = {____}/{____}')\n"
     }
    ]
   },
@@ -1266,8 +1266,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "def compute(n):\n    pre, curr = ____\n    print(0, 1, end=' ')\n    for i in ____:\n        pre, curr = ____\n        print(curr, end=' ')\n    print()\n\nnum = int(input())\ncompute(num)\n"
+     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "def compute(n):\n    pre, curr = ____\n    print(0, 1, end=' ')\n    for i in ____:\n        pre, curr = ____\n        print(curr, end=' ')\n    print()\n\nnum = ____(input())\ncompute(num)\n"
     }
    ]
   },
@@ -1321,8 +1321,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 5 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "nums = ____\nfor i in ____:\n    nums.append(int(input()))\nfor i in ____:\n    print('{:____}'.format(nums[i]), end='')\n    if ____:\n        print()\nprint(sum(nums[0::2]))\n"
+     "body": "把 ____ 換成正確的內容（共 8 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "nums = ____\nfor i in ____:\n    nums.append(____(input()))\nfor i in ____:\n    print('{:____}'.format(____), end='')\n    if ____:\n        print()\nprint(____)\n"
     }
    ]
   },
@@ -1385,8 +1385,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "face = ____\ntotal = 0\nfor i in ____:\n    card = input()\n    total += ____\nprint(total)\n"
+     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "face = ____\ntotal = 0\nfor i in ____:\n    card = input()\n    total += ____\nprint(____)\n"
     }
    ]
   },
@@ -1440,8 +1440,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 2 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "m = ____\nfor i in ____:\n    m.append(int(input()))\nm.sort(reverse=True)\nprint(m[0], m[1], m[2])\n"
+     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "m = ____\nfor i in ____:\n    m.append(____(input()))\nm.sort(reverse=True)\nprint(____)\n"
     }
    ]
   },
@@ -1495,8 +1495,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "nums = ____\nfor i in ____:\n    nums.append(int(input()))\nmode = ____\nprint(mode)\nprint(nums.count(mode))\n"
+     "body": "把 ____ 換成正確的內容（共 6 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "nums = ____\nfor i in ____:\n    nums.append(____(input()))\nmode = ____\nprint(____)\nprint(____)\n"
     }
    ]
   },
@@ -1550,8 +1550,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "n = ____\nfor i in ____:\n    n.append(eval(input()))\ns = ____\nprint(s)\nprint(\"%.2f\" % (s / 8))\n"
+     "body": "把 ____ 換成正確的內容（共 6 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "n = ____\nfor i in ____:\n    n.append(____(input()))\ns = ____\nprint(____)\nprint(\"%.2f\" % ____)\n"
     }
    ]
   },
@@ -1605,8 +1605,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 1 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "def compute(lst):\n    for row in lst:\n        for v in row:\n            print(\"%4d\" % v, end='')\n        print()\n\nrows = int(input())\ncols = int(input())\nlst = ____\ncompute(lst)\n"
+     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "def compute(lst):\n    for row in lst:\n        for v in row:\n            print(\"%4d\" % v, end='')\n        print()\n\nrows = ____(input())\ncols = ____(input())\nlst = ____\ncompute(lst)\n"
     }
    ]
   },
@@ -1651,8 +1651,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 4 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "names = ____\nscores = ____\nfor i in ____:\n    print(\"The {} student:\".format(names[i]))\n    scores.append([int(input()) for j in range(5)])\nfor i in ____:\n    print(\"Student %d\" % (i + 1))\n    print(\"#Sum %d\" % sum(scores[i]))\n    print(\"#Average %.2f\" % (sum(scores[i]) / 5))\n"
+     "body": "把 ____ 換成正確的內容（共 9 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "names = ____\nscores = ____\nfor i in ____:\n    print(\"The {} student:\".format(____))\n    scores.append([____(input()) for j in range(5)])\nfor i in ____:\n    print(\"Student %d\" % ____)\n    print(\"#Sum %d\" % ____)\n    print(\"#Average %.2f\" % ____)\n"
     }
    ]
   },
@@ -1706,8 +1706,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 6 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "n = ____\nfor i in ____:\n    n.append(int(input()))\nbig = ____\nbi = ____\nsmall = ____\nsi = ____\nprint(\"Index of the largest number {} is: ({}, {})\".format(big, bi // 3, bi % 3))\nprint(\"Index of the smallest number {} is: ({}, {})\".format(small, si // 3, si % 3))\n"
+     "body": "把 ____ 換成正確的內容（共 9 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "n = ____\nfor i in ____:\n    n.append(____(input()))\nbig = ____\nbi = ____\nsmall = ____\nsi = ____\nprint(\"Index of the largest number {} is: ({}, {})\".format(____))\nprint(\"Index of the smallest number {} is: ({}, {})\".format(____))\n"
     }
    ]
   },
@@ -1761,8 +1761,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 12 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "L1 = ____\nL2 = ____\nprint('Enter matrix 1:')\nfor i in ____:\n    for j in ____:\n        L1[i][j] = int(input('[%d, %d]: ' % (i + 1, j + 1)))\nprint('Enter matrix 2:')\nfor i in ____:\n    for j in ____:\n        L2[i][j] = int(input('[%d, %d]: ' % (i + 1, j + 1)))\nprint('Matrix 1:')\nfor i in ____:\n    for j in ____:\n        print(L1[i][j], end=' ')\n    print()\nprint('Matrix 2:')\nfor i in ____:\n    for j in ____:\n        print(L2[i][j], end=' ')\n    print()\nprint('Sum of 2 matrices:')\nfor i in ____:\n    for j in ____:\n        print(L1[i][j] + L2[i][j], end=' ')\n    print()\n"
+     "body": "把 ____ 換成正確的內容（共 14 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "L1 = ____\nL2 = ____\nprint('Enter matrix 1:')\nfor i in ____:\n    for j in ____:\n        L1[i][j] = ____(input('[%d, %d]: ' % (i + 1, j + 1)))\nprint('Enter matrix 2:')\nfor i in ____:\n    for j in ____:\n        L2[i][j] = ____(input('[%d, %d]: ' % (i + 1, j + 1)))\nprint('Matrix 1:')\nfor i in ____:\n    for j in ____:\n        print(L1[i][j], end=' ')\n    print()\nprint('Matrix 2:')\nfor i in ____:\n    for j in ____:\n        print(L2[i][j], end=' ')\n    print()\nprint('Sum of 2 matrices:')\nfor i in ____:\n    for j in ____:\n        print(L1[i][j] + L2[i][j], end=' ')\n    print()\n"
     }
    ]
   },
@@ -1816,8 +1816,8 @@
     },
     {
      "title": "提示二：挖空的程式骨架",
-     "body": "把 ____ 換成正確的內容（共 3 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
-     "code": "temps = ____\nfor w in ____:\n    print(\"Week %d:\" % w)\n    for d in ____:\n        temps.append(eval(input(\"Day %d:\" % d)))\nprint(\"Average: %.2f\" % (sum(temps) / len(temps)))\nprint(\"Highest:\", max(temps))\nprint(\"Lowest:\", min(temps))\n"
+     "body": "把 ____ 換成正確的內容（共 6 個空格）。這只是其中一種寫法，也可以用自己的方式完成。",
+     "code": "temps = ____\nfor w in ____:\n    print(\"Week %d:\" % ____)\n    for d in ____:\n        temps.append(____(input(\"Day %d:\" % d)))\nprint(\"Average: %.2f\" % ____)\nprint(\"Highest:\", max(temps))\nprint(\"Lowest:\", min(temps))\n"
     }
    ]
   }

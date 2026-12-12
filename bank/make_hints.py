@@ -247,6 +247,24 @@ def skeleton(code):
             if new != ln:
                 out[i] = new
                 blanks += 1
+    # 再多挖一些：輸入的型別轉換、split、輸出的變數
+    for i, ln in enumerate(out):
+        new = re.sub(r"\b(int|float|eval)\((input\()", BLANK + r"(\2", ln)
+        new = re.sub(r"\.(split|strip|rstrip|lower|upper|title|swapcase|capitalize)\(", "." + BLANK + "(", new)
+        if "print(" in new:
+            # .format(a, b) → .format(____)
+            new = re.sub(r"\.format\(([^()]*(?:\([^()]*\))?[^()]*)\)", lambda m: ".format(" + (BLANK if m.group(1).strip() else "") + ")", new)
+            # f-string 裡的 {變數} → {____}
+            new = re.sub(r"\{([A-Za-z_][^{}:]*)(:[^{}]*)?\}", lambda m: "{" + BLANK + (m.group(2) or "") + "}", new)
+            # print(變數或運算式) → print(____)
+            m = re.match(r"^(\s*print\()([^'\"].*?)(\)\s*)$", new)
+            if m and BLANK not in m.group(2) and not re.search(r"['\"]", m.group(2)):
+                new = m.group(1) + BLANK + m.group(3)
+            # "..." % 變數 → "..." % ____
+            new = re.sub(r"(['\"]\s*%\s*)([^%'\"]+?)(\)\s*)$", lambda m: m.group(1) + BLANK + m.group(3) if BLANK not in m.group(2) else m.group(0), new)
+        if new != ln:
+            blanks += new.count(BLANK) - ln.count(BLANK)
+            out[i] = new
     if blanks == 0:
         # 還是沒有可挖的：把 print 括號內容挖掉
         for i, ln in enumerate(out):

@@ -14,9 +14,10 @@ interface Group { title?: string; items: Item[] }
 function menu(role: 'student' | 'teacher' | 'admin', openReports: number): Group[] {
   if (role === 'student')
     return [
-      { items: [{ to: '/', label: '🏠 首頁（待完成）', exact: true }] },
+      { items: [{ to: '/', label: '🏠 首頁', exact: true }] },
       { title: 'TQC 實戰工坊', items: [{ to: '/tqc', label: '我的上機任務' }] },
       { title: 'ITS 觀念挑戰題', items: [{ to: '/its', label: '指派與單元練習', exact: true }, { to: '/its/exams', label: '模擬試題' }] },
+      { items: [{ to: '/reports', label: '💬 我的回報' }] },
     ]
   if (role === 'teacher')
     return [
@@ -27,6 +28,7 @@ function menu(role: 'student' | 'teacher' | 'admin', openReports: number): Group
         { to: '/stats?tab=its', label: 'ITS 成績' },
       ] },
       { title: '班級', items: [{ to: '/users', label: '班級與學生帳號' }] },
+      { items: [{ to: '/reports', label: '💬 我的回報' }] },
     ]
   return [
     { items: [{ to: '/', label: '總覽', exact: true }] },

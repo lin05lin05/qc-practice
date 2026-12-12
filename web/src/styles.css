@@ -831,3 +831,6 @@ nav.side.open { transform: none; }
 .danger-btn { background: #fde0d9; color: var(--bad); }
 .cred-panel .inline-form { margin: 6px 0; }
 input::placeholder, textarea::placeholder { color: #c4b5a3; opacity: 1; }
+.q-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.q-chip { font-size: .82rem; padding: 2px 10px; border-radius: 999px; text-decoration: none; color: var(--text); border: 1.5px solid rgba(107, 90, 76, .2); }
+.q-chip:hover { text-decoration: none; transform: translateY(-1px); }

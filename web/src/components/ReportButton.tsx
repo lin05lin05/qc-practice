@@ -110,6 +110,7 @@ export default function ReportButton() {
     })
     setBusy(false)
     if (error) return setMsg({ ok: false, text: errText(error) })
+    window.dispatchEvent(new Event('report-sent'))
     setMessage('')
     setItsCode('')
     setMsg({ ok: true, text: '已送出，管理員會盡快處理，可以在「我的回報」看到回覆。' })
