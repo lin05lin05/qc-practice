@@ -77,11 +77,16 @@ export default function TqcExamPage() {
 
   if (!isStaff) {
     const me = profile!.id
-    const done = qs.filter((q) => res(me, q.id)?.passed).length
+    const submitted = qs.filter((q) => res(me, q.id)).length
+    const finished = qs.length > 0 && submitted === qs.length
     return (
       <div className="page tqc-exam-page">
         {head}
-        <p className="exam-total">目前得分 <strong>{fmtScore(scoreOf(me))}</strong> / {fmtScore(exam.total_score)} 分・{done}/{qs.length} 題全部通過{closed && '（考試已截止，只能查看，不能再提交）'}</p>
+        {finished ? (
+          <p className="exam-total exam-finished">🎉 已完成考試！得分 <strong>{fmtScore(scoreOf(me))}</strong> / {fmtScore(exam.total_score)} 分</p>
+        ) : (
+          <p className="exam-total">已交 {submitted}/{qs.length} 題・目前得分 <strong>{fmtScore(scoreOf(me))}</strong> / {fmtScore(exam.total_score)} 分{closed && '（考試已截止，只能查看，不能再提交）'}</p>
+        )}
         <ol className="tqc-exam-qs">
           {qs.map((q) => {
             const r = res(me, q.id)
@@ -115,10 +120,11 @@ export default function TqcExamPage() {
               <th>學生</th>
               {qs.map((q, i) => <th key={q.id}><Link to={`/tqc/exam/${exam.id}/q/${q.code}`} title={q.title}>{i + 1}. {q.code}</Link><div className="small muted">{fmtScore(points[q.id])} 分</div></th>)}
               <th>得分</th>
+              <th>狀態</th>
             </tr>
           </thead>
           <tbody>
-            {!students.length && <tr><td colSpan={qs.length + 2} className="muted">這份考試還沒有學生。</td></tr>}
+            {!students.length && <tr><td colSpan={qs.length + 3} className="muted">這份考試還沒有學生。</td></tr>}
             {students.map((s) => (
               <tr key={s.id}>
                 <td>{s.display_name} <span className="muted small">{s.username}</span></td>
@@ -136,6 +142,10 @@ export default function TqcExamPage() {
                   )
                 })}
                 <td className="exam-sum"><strong>{fmtScore(scoreOf(s.id))}</strong> / {fmtScore(exam.total_score)}</td>
+                <td className="small">{(() => {
+                  const n = qs.filter((q) => res(s.id, q.id)).length
+                  return n === qs.length && n > 0 ? <span className="good-text">✅ 已完成</span> : n ? <span className="muted">作答中 {n}/{qs.length}</span> : <span className="muted">未開始</span>
+                })()}</td>
               </tr>
             ))}
           </tbody>

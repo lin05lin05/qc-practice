@@ -96,7 +96,7 @@ with sync_playwright() as p:
     check("學生首頁出現還沒完成的考試", "第一次上機考" in page.inner_text(".tqc-exam-home"))
     menu("nav.side a[href='#/tqc/exams']")
     page.wait_for_selector(".tqc-exam-item", timeout=10000)
-    check("學生考試專區列出考試（0/2 題通過、0 / 100 分）", "0/2 題通過" in page.inner_text(".tqc-exam-item") and "0 / 100 分" in page.inner_text(".tqc-exam-item"))
+    check("學生考試專區列出考試（已交 0/2 題、0 / 100 分）", "已交 0/2 題" in page.inner_text(".tqc-exam-item") and "0 / 100 分" in page.inner_text(".tqc-exam-item"))
     page.click(".tqc-exam-item")
     page.wait_for_selector(".tqc-exam-qs li", timeout=10000)
     check("考試頁列出 2 題、都還沒交", page.locator(".tqc-exam-qs li").count() == 2 and page.inner_text(".tqc-exam-qs").count("還沒交") == 2)
@@ -125,7 +125,22 @@ with sync_playwright() as p:
     check("提交記在考試裡、不影響練習進度", n_exam == 1 and n_prog == 0)
     page.click(".back")
     page.wait_for_selector(".tqc-exam-qs li", timeout=10000)
-    check("回到考試頁：目前得分 50 / 100 分", "目前得分 50 / 100 分" in page.inner_text(".exam-total") and "50 / 50 分" in page.inner_text(".tqc-exam-qs"))
+    check("回到考試頁：已交 1/2 題、目前得分 50 / 100 分", "已交 1/2 題" in page.inner_text(".exam-total") and "目前得分 50 / 100 分" in page.inner_text(".exam-total"))
+    # 第 2 題故意交錯的程式：全部交完就算完成考試（沒有截止時間也一樣）
+    page.click(f".tqc-exam-qs a:has-text('{codes[1]}')")
+    page.wait_for_selector(".exam-banner", timeout=15000)
+    set_code("print('不知道')")
+    page.click("button:has-text('⬆ 提交')")
+    page.wait_for_selector(".exam-done", timeout=120000)
+    page.click(".back")
+    page.wait_for_selector(".exam-finished", timeout=10000)
+    check("全部題目交完 → 顯示「已完成考試」（沒全對、沒有截止時間）", "已完成考試" in page.inner_text(".exam-finished") and "50 / 100" in page.inner_text(".exam-finished"))
+    page.goto(SITE + "#/")
+    page.wait_for_selector(".tqc-exam-home", timeout=10000)
+    check("首頁不再列出已完成的考試", "目前沒有要做的考試" in page.inner_text(".tqc-exam-home"))
+    page.goto(SITE + "#/tqc/exams")
+    page.wait_for_selector(".tqc-exam-item", timeout=10000)
+    check("考試專區標示「🎉 已完成考試」", "已完成考試" in page.inner_text(".tqc-exam-item"))
     logout()
 
     # ── 老師看成績 ──
@@ -137,7 +152,8 @@ with sync_playwright() as p:
     page.wait_for_selector(".tqc-exam-matrix tr:has-text('林小華')", timeout=10000)
     check("成績表列出 2 位學生", page.locator(".tqc-exam-matrix tbody tr").count() == 2)
     check("陳小明第 1 題 50 分 ✅、總分 50 / 100；林小華都還沒交",
-          "✅" in page.inner_text(".tqc-exam-matrix tr:has-text('陳小明')") and page.inner_text(".tqc-exam-matrix tr:has-text('陳小明') td:last-child").strip() == "50 / 100"
+          "✅" in page.inner_text(".tqc-exam-matrix tr:has-text('陳小明')") and page.inner_text(".tqc-exam-matrix tr:has-text('陳小明') td.exam-sum").strip() == "50 / 100"
+          and "已完成" in page.inner_text(".tqc-exam-matrix tr:has-text('陳小明')") and "未開始" in page.inner_text(".tqc-exam-matrix tr:has-text('林小華')")
           and page.locator(".tqc-exam-matrix tr:has-text('林小華') .exam-cell.none").count() == 2)
     page.click(".tqc-exam-matrix tr:has-text('陳小明') .cell-btn")
     page.wait_for_selector(".exam-code pre", timeout=10000)
@@ -148,7 +164,7 @@ with sync_playwright() as p:
     page.click(".tqc-exam-table button:has-text('刪除')")
     page.wait_for_selector("text=還沒有考試", timeout=10000)
     c.execute("reset role")
-    check("刪除考試後提交紀錄保留", c.execute("select count(*) from submissions").fetchone()[0] == 1)
+    check("刪除考試後提交紀錄保留", c.execute("select count(*) from submissions").fetchone()[0] == 2)
     check("沒有前端錯誤", not errors)
     if errors:
         print(errors[:3])

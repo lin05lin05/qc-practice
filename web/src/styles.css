@@ -864,3 +864,4 @@ input::placeholder, textarea::placeholder { color: #c4b5a3; opacity: 1; }
 .exam-sum { white-space: nowrap; }
 .exam-score-note { flex-basis: 100%; margin: 0 0 4px; }
 .exam-done { margin-top: 6px; font-weight: 600; }
+.exam-finished { background: #e6f6e6; border-radius: 14px; padding: 10px 14px; }

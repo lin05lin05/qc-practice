@@ -5,6 +5,7 @@ import { errText, fmtDate, isOverdue } from '../lib/format'
 import type { ProgressStatus, ReviewStatus, TaskRow } from '../lib/types'
 import StatusBadge from '../components/StatusBadge'
 import Mascot from '../components/Mascot'
+import { StudentExams } from './TqcExamsPage'
 
 interface TaskQuestion {
   id: string
@@ -61,9 +62,12 @@ export default function TasksPage() {
   if (!rows) return <div className="center-msg">載入中…</div>
   if (!rows.length)
     return (
-      <div className="center-msg">
-        <Mascot size={110} mood="think" />
-        <p>老師還沒有指派題目給你，晚點再來看看～</p>
+      <div className="page narrow">
+        <StudentExams compact />
+        <div className="center-msg">
+          <Mascot size={110} mood="think" />
+          <p>老師還沒有指派練習題給你，晚點再來看看～</p>
+        </div>
       </div>
     )
 
@@ -77,6 +81,7 @@ export default function TasksPage() {
         <h2>🔨 TQC 實戰工坊 <span className="muted small">老師指派的上機題</span></h2>
         <span className="muted">已完成 <strong className="ok-text">{done}</strong> / {all.length} 題</span>
       </div>
+      <StudentExams compact />
       {needFix > 0 && <p className="comment-box needs">老師退回了 {needFix} 題要你修改，點進去可以看到評語。</p>}
       {all.length > 0 && done === all.length && (
         <div className="all-done-banner"><Mascot size={64} mood="happy" /><span>全部完成了，好厲害！</span></div>

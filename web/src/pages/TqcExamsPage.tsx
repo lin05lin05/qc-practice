@@ -35,27 +35,28 @@ export function StudentExams({ compact = false }: { compact?: boolean }) {
   const rows = (exams ?? []).map((e) => {
     const qs = items.filter((i) => i.exam_id === e.id)
     const mine = (qid: string) => subs.filter((p) => p.exam_id === e.id && p.question_id === qid)
-    const done = qs.filter((q) => mine(q.question_id).some((p) => p.io_passed)).length
+    // 每題只能交一次：全部題目都交了就算「完成考試」（不管有沒有截止時間、有沒有全對）
+    const done = qs.filter((q) => mine(q.question_id).length > 0).length
     // 每題得分 = 配分 × 最佳通過檢查點 ÷ 檢查點總數
     const score = qs.reduce((sum, q) => {
       const best = mine(q.question_id).reduce((m, p) => Math.max(m, p.total_count ? p.passed_count / p.total_count : 0), 0)
       return sum + Math.round(Number(q.points) * best * 10) / 10
     }, 0)
-    return { e, total: qs.length, done, score, closed: examClosed(e) }
+    return { e, total: qs.length, done, score, closed: examClosed(e), finished: qs.length > 0 && done === qs.length }
   })
-  const list = compact ? rows.filter((r) => !r.closed && r.done < r.total) : rows
+  const list = compact ? rows.filter((r) => !r.closed && !r.finished) : rows
   if (error) return <section className="card"><h3>📝 TQC 考試</h3><p className="error">讀不到考試：{error}。請管理員確認已執行 015_tqc_exams.sql。</p></section>
   const body = (
     <>
       {!exams && <p className="muted">載入中…</p>}
       {exams && !list.length && <p className="muted">目前沒有考試。</p>}
       <ul className="tqc-exam-list">
-        {list.map(({ e, total, done, score, closed }) => (
+        {list.map(({ e, total, done, score, closed, finished }) => (
           <li key={e.id}>
             <Link to={`/tqc/exam/${e.id}`} className="tqc-exam-item">
               <span className="tqc-exam-title">📝 {e.title}</span>
-              <span className={done === total && total ? 'good-text' : 'muted'}>{done}/{total} 題通過・<strong>{fmtScore(score)}</strong> / {fmtScore(e.total_score)} 分</span>
-              <span className={`small ${closed ? 'bad-text' : 'muted'}`}>{e.due_at ? `${closed ? '已截止' : '截止'} ${fmtDate(e.due_at)}` : '沒有截止時間'}</span>
+              <span className={finished ? 'good-text' : 'muted'}>{finished ? '🎉 已完成考試' : `已交 ${done}/${total} 題`}・<strong>{fmtScore(score)}</strong> / {fmtScore(e.total_score)} 分</span>
+              <span className={`small ${closed && !finished ? 'bad-text' : 'muted'}`}>{finished ? '' : e.due_at ? `${closed ? '已截止' : '截止'} ${fmtDate(e.due_at)}` : '沒有截止時間'}</span>
             </Link>
           </li>
         ))}
