@@ -6,6 +6,7 @@ import { errText, fmtDate, isOverdue } from '../lib/format'
 import type { TaskRow } from '../lib/types'
 import type { ItsAttempt, ItsSection } from '../lib/its'
 import ItsAssignedList from '../components/ItsAssignedList'
+import { StudentExams } from './TqcExamsPage'
 import Mascot from '../components/Mascot'
 
 interface TqcGroup { key: string; title: string; due: string | null; total: number; todo: TaskRow[] }
@@ -89,6 +90,7 @@ export default function StudentHomePage() {
         ))}
       </section>
 
+      <StudentExams compact />
       <ItsAssignedList attempts={its.attempts} sections={its.sections} todoOnly onCount={setItsTodo} />
     </div>
   )

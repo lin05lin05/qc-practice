@@ -15,13 +15,13 @@ function menu(role: 'student' | 'teacher' | 'admin', openReports: number): Group
   if (role === 'student')
     return [
       { items: [{ to: '/', label: '🏠 首頁', exact: true }] },
-      { title: 'TQC 實戰工坊', items: [{ to: '/tqc', label: '我的上機任務' }] },
+      { title: 'TQC 實戰工坊', items: [{ to: '/tqc', label: '我的上機任務', exact: true }, { to: '/tqc/exams', label: '📝 考試專區' }] },
       { title: 'ITS 觀念挑戰題', items: [{ to: '/its', label: '指派與單元練習', exact: true }, { to: '/its/exams', label: '模擬試題' }] },
       { items: [{ to: '/reports', label: '💬 我的回報' }] },
     ]
   if (role === 'teacher')
     return [
-      { title: 'TQC 實戰題', items: [{ to: '/', label: '題庫', exact: true }, { to: '/assign', label: '指派題目' }] },
+      { title: 'TQC 實戰題', items: [{ to: '/', label: '題庫', exact: true }, { to: '/assign', label: '指派題目' }, { to: '/tqc/exams', label: '📝 考試專區' }] },
       { title: 'ITS 觀念題', items: [{ to: '/its', label: '題目預覽', exact: true }, { to: '/its/exams', label: '模擬試題' }, { to: '/its/assign', label: '指派題目' }] },
       { title: '學習紀錄', items: [
         { to: '/stats', label: 'TQC 進度統計', exact: true },
@@ -32,7 +32,7 @@ function menu(role: 'student' | 'teacher' | 'admin', openReports: number): Group
     ]
   return [
     { items: [{ to: '/', label: '總覽', exact: true }] },
-    { title: 'TQC 實戰題', items: [{ to: '/bank', label: '題庫' }] },
+    { title: 'TQC 實戰題', items: [{ to: '/bank', label: '題庫' }, { to: '/tqc/exams', label: '📝 考試專區' }] },
     { title: 'ITS 觀念題', items: [{ to: '/its', label: '題目預覽', exact: true }, { to: '/its/exams', label: '模擬試題' }] },
     { title: '題庫管理', items: [{ to: '/admin/import', label: '匯入題庫' }, { to: '/admin/its', label: '修改 ITS 題目' }] },
     { title: '管理', items: [{ to: '/admin/reports', label: '問題回報', badge: openReports }, { to: '/users', label: '帳號管理' }] },

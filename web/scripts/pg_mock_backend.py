@@ -45,6 +45,8 @@ class MockBackend:
                 args.append(unquote(val))
             elif op == "is" and val == "null":
                 where.append(f'"{k}" is null')
+            elif op == "not" and val == "is.null":
+                where.append(f'"{k}" is not null')
             elif op == "in":
                 items = [x.strip('"') for x in val.strip("()").split(",") if x]
                 where.append(f'"{k}"::text = any(%s)')
@@ -85,8 +87,12 @@ class MockBackend:
             return v.isoformat()
         if v.__class__.__name__ == "UUID":
             return str(v)
+        if v.__class__.__name__ == "Decimal":  # numeric 欄位：PostgREST 回傳成數字
+            return float(v)
         if isinstance(v, list):
             return [MockBackend._json(x) for x in v]
+        if isinstance(v, dict):
+            return {k: MockBackend._json(x) for k, x in v.items()}
         return v
 
     # ---------- main entry (Playwright route handler) ----------

@@ -12,6 +12,7 @@ import { detectHardcode, type HardcodeCheck } from '../runner/hardcode'
 import DiffView from '../components/DiffView'
 import StatusBadge from '../components/StatusBadge'
 import HintPanel from '../components/HintPanel'
+import { fmtScore } from '../lib/tqcExam'
 import type { QuestionHint } from '../lib/types'
 import Mascot from '../components/Mascot'
 
@@ -28,10 +29,21 @@ interface SubmitCase {
   files_after_names: string[]
 }
 
-export default function QuestionPage() {
+// examId：從「考試專區」進來時帶入。考試中沒有提示，提交另外記錄，不影響平常練習的進度
+export default function QuestionPage({ examId }: { examId?: string }) {
   const { code = '' } = useParams()
   const { profile } = useAuth()
   const isStaff = profile?.role !== 'student'
+  const [exam, setExam] = useState<{ title: string; due_at: string | null } | null>(null)
+  const [examPts, setExamPts] = useState<number | null>(null)
+  const [examBest, setExamBest] = useState<number | null>(null)
+  const [examDone, setExamDone] = useState<{ passed: number; total: number } | null>(null) // 考試每題只能交一次
+  useEffect(() => {
+    if (!examId) return
+    supabase.from('tqc_exams').select('title, due_at').eq('id', examId).maybeSingle().then(({ data }) => setExam(data))
+  }, [examId])
+  const examClosed = !!exam?.due_at && new Date(exam.due_at) < new Date()
+  const dKey = (uid: string, c: string) => (examId ? `tqc-exam-draft:${examId}:${uid}:${c}` : draftKey(uid, c))
 
   const [question, setQuestion] = useState<Question | null>(null)
   const [unit, setUnit] = useState<Unit | null>(null)
@@ -89,7 +101,9 @@ export default function QuestionPage() {
         isStaff
           ? supabase.from('question_solutions').select('*').eq('question_id', q.id).maybeSingle()
           : Promise.resolve({ data: null }),
-        supabase.from('question_progress').select('status, draft_code, review, teacher_comment, reviewed_at, hints_used').eq('question_id', q.id).eq('student_id', profile.id).maybeSingle(),
+        examId
+          ? supabase.from('submissions').select('io_passed, code, passed_count, total_count').eq('exam_id', examId).eq('question_id', q.id).eq('student_id', profile.id).order('created_at', { ascending: false })
+          : supabase.from('question_progress').select('status, draft_code, review, teacher_comment, reviewed_at, hints_used').eq('question_id', q.id).eq('student_id', profile.id).maybeSingle(),
       ])
       if (!alive) return
       setUnit(u.data as Unit)
@@ -98,6 +112,22 @@ export default function QuestionPage() {
       setShownCases(tcs)
       setCustomInput(tcs[0]?.input ?? '')
       setSolution((s.data as Solution) ?? null)
+      if (examId) {
+        // 考試：狀態看這份考試裡的提交；程式碼用這份考試的草稿（瀏覽器）或最後一次提交
+        const subs = (p.data as { io_passed: boolean; code: string; passed_count: number; total_count: number }[] | null) ?? []
+        const { data: it } = await supabase.from('tqc_exam_items').select('points').eq('exam_id', examId).eq('question_id', q.id).maybeSingle()
+        const pts = Number(it?.points ?? 0)
+        setExamPts(pts)
+        if (subs.length) {
+          setExamBest(Math.round(pts * Math.max(...subs.map((x) => (x.total_count ? x.passed_count / x.total_count : 0))) * 10) / 10)
+          setExamDone({ passed: subs[0].passed_count, total: subs[0].total_count })
+          replaceSrc(subs[0].code) // 已提交：顯示交出去的程式碼，不能再改
+          return
+        }
+        setProgressStatus(subs.some((x) => x.io_passed) ? 'completed' : subs.length ? 'in_progress' : 'not_started')
+        replaceSrc(localStorage.getItem(dKey(profile.id, code)) ?? subs[0]?.code ?? STARTER)
+        return
+      }
       const prog = p.data as {
         status: ProgressStatus; draft_code: string | null; review: ReviewStatus; teacher_comment: string | null; reviewed_at: string | null; hints_used?: number
       } | null
@@ -116,9 +146,9 @@ export default function QuestionPage() {
   // 草稿：瀏覽器馬上存；學生另外每 3 秒同步到資料庫（換電腦也找得回來）
   useEffect(() => {
     if (!profile || !question) return
-    const t1 = setTimeout(() => localStorage.setItem(draftKey(profile.id, code), src), 500)
+    const t1 = setTimeout(() => localStorage.setItem(dKey(profile.id, code), src), 500)
     let t2: ReturnType<typeof setTimeout> | undefined
-    if (!isStaff && src !== lastSavedDraft.current && src !== STARTER) {
+    if (!isStaff && !examId && src !== lastSavedDraft.current && src !== STARTER) {
       t2 = setTimeout(async () => {
         const { error } = await supabase.rpc('save_draft', { p_question_id: question.id, p_code: src })
         if (!error) {
@@ -176,6 +206,7 @@ export default function QuestionPage() {
   // 學生提交：在瀏覽器跑全部測資（含隱藏測資的輸入），把實際輸出交給資料庫比對
   const submit = async () => {
     if (!question) return
+    if (examId && !confirm('考試每題只能提交一次，提交後就不能再修改。確定要提交嗎？')) return
     setSubmitting(true)
     setSubmitError(null)
     setSubmitResult(null)
@@ -208,9 +239,12 @@ export default function QuestionPage() {
       })
       const { data: res, error: e2 } = await supabase.rpc('submit_attempt', {
         p_question_id: question.id, p_code: src, p_outputs: outputs, p_hardcode_flags: flags.map((f) => f.flag),
+        ...(examId ? { p_exam_id: examId } : {}),
       })
       if (e2) throw e2
-      const r = res as SubmitResult & { status?: ProgressStatus }
+      const r = res as SubmitResult & { status?: ProgressStatus; exam_best_score?: number | null }
+      if (examId && r.exam_best_score != null) setExamBest(Number(r.exam_best_score))
+      if (examId) setExamDone({ passed: r.passed_count, total: r.total_count })
       setSubmitResult({ ...r, flags })
       setProgressStatus(r.status ?? (r.io_passed ? 'completed' : 'in_progress'))
       if (r.io_passed) {
@@ -239,7 +273,7 @@ export default function QuestionPage() {
   // 提示：資料庫有就用資料庫的；沒有（例如還沒按「補上提示」）就用網站內建的提示檔
   const [fallbackHints, setFallbackHints] = useState<Record<string, QuestionHint[]> | null>(null)
   useEffect(() => {
-    if (!question || (question.hints && question.hints.length) || fallbackHints) return
+    if (examId || !question || (question.hints && question.hints.length) || fallbackHints) return
     fetch('./bank/hints.json').then((r) => (r.ok ? r.json() : {})).then(setFallbackHints).catch(() => setFallbackHints({}))
   }, [question, fallbackHints])
   const hints = question?.hints && question.hints.length ? question.hints : fallbackHints?.[question?.code ?? ''] ?? null
@@ -264,7 +298,24 @@ export default function QuestionPage() {
       )}
       {/* ── 左：題目 ── */}
       <aside className="q-left">
-        <Link to={profile?.role === 'admin' ? '/bank' : isStaff ? '/' : '/tqc'} className="back">← {isStaff ? '回題庫' : '回 TQC 實戰工坊'}</Link>
+        {examId ? (
+          <Link to={`/tqc/exam/${examId}`} className="back">← 回考試：{exam?.title ?? ''}</Link>
+        ) : (
+          <Link to={profile?.role === 'admin' ? '/bank' : isStaff ? '/' : '/tqc'} className="back">← {isStaff ? '回題庫' : '回 TQC 實戰工坊'}</Link>
+        )}
+        {examId && (
+          <div className="exam-banner">
+            📝 考試中：這題<strong>沒有提示</strong>。可以先「執行範例測資」自己檢查，確定了再提交。
+            {exam?.due_at && <> 截止：{new Date(exam.due_at).toLocaleString('zh-TW', { hour12: false })}</>}
+            {examPts != null && (
+              <div className="exam-score">
+                這題 <strong>{fmtScore(examPts)}</strong> 分，依通過的檢查點給分。<strong>只能提交一次</strong>，提交後不能再修改。
+                {examDone && <div className="exam-done">✔ 已提交：通過 {examDone.passed}/{examDone.total} 個檢查點，得 <strong className="good-text">{fmtScore(examBest ?? 0)}</strong> 分。</div>}
+              </div>
+            )}
+            {examClosed && <strong className="error">　考試已經截止，不能再提交。</strong>}
+          </div>
+        )}
         <div className="q-meta">
           <span className="unit-code">{unit?.code}</span>
           <span className="muted">{unit?.title}</span>
@@ -274,7 +325,7 @@ export default function QuestionPage() {
           <span className="q-code">{question.code}</span> {question.title}
         </h2>
         {profile?.role === 'admin' && <Link className="btn small edit-link" to={`/admin/q/${question.code}`}>✏️ 修改這題</Link>}
-        {!isStaff && review && (
+        {!isStaff && !examId && review && (
           <div className={`comment-box ${review.review === 'needs_revision' ? 'needs' : 'approved'}`}>
             <strong>{review.review === 'needs_revision' ? '老師批改：需修改' : '老師批改：通過 ✓'}</strong>
             {review.comment && <div>{review.comment}</div>}
@@ -302,7 +353,7 @@ export default function QuestionPage() {
             )}
           </dl>
         )}
-        {hints && hints.length > 0 && (
+        {!examId && hints && hints.length > 0 && (
           <HintPanel key={`${question.id}-${hintsUsed}`} questionId={question.id} hints={hints} initial={isStaff ? 0 : hintsUsed} record={!isStaff} />
         )}
         {question.io_mode === 'interactive' && (
@@ -364,7 +415,7 @@ export default function QuestionPage() {
             {runnerStatus === 'error' && <span className="bad-text">Python 載入失敗，請重新整理頁面</span>}
           </span>
           <div className="actions">
-            <button className="btn" onClick={() => { if (confirm('確定要清空程式碼嗎？')) replaceSrc(STARTER) }}>
+            <button className="btn" disabled={!!examDone} onClick={() => { if (confirm('確定要清空程式碼嗎？')) replaceSrc(STARTER) }}>
               重設
             </button>
             <button className="btn" onClick={runCustom} disabled={busy}>
@@ -378,8 +429,8 @@ export default function QuestionPage() {
                 ✔ 全部測資（含隱藏）
               </button>
             ) : (
-              <button className="btn primary" onClick={submit} disabled={busy}>
-                ⬆ 提交
+              <button className="btn primary" onClick={submit} disabled={busy || examClosed || !!examDone}>
+                {examDone ? '✔ 已提交' : '⬆ 提交'}
               </button>
             )}
           </div>
@@ -390,6 +441,8 @@ export default function QuestionPage() {
             value={src}
             onChange={setSrc}
             extensions={[python()]}
+            editable={!examDone}
+            readOnly={!!examDone}
             height="100%"
             basicSetup={{ tabSize: 4, indentOnInput: true }}
           />

@@ -24,6 +24,8 @@ import ItsHomePage from './pages/ItsHomePage'
 import ItsQuizPage from './pages/ItsQuizPage'
 import ItsAttemptPage from './pages/ItsAttemptPage'
 import ItsAdminPage from './pages/ItsAdminPage'
+import TqcExamsPage from './pages/TqcExamsPage'
+import TqcExamPage from './pages/TqcExamPage'
 
 function RequireAuth({ roles, children }: { roles?: Role[]; children: ReactNode }) {
   const { session, profile, profileError, loading, signOut } = useAuth()
@@ -45,6 +47,11 @@ function RequireAuth({ roles, children }: { roles?: Role[]; children: ReactNode 
 function QuestionRoute() {
   const { code } = useParams()
   return <QuestionPage key={code} />
+}
+
+function TqcExamQuestionRoute() {
+  const { id, code } = useParams()
+  return <QuestionPage key={`${id}-${code}`} examId={id} />
 }
 
 function ItsExamRoute() {
@@ -129,6 +136,9 @@ export default function App() {
             <Route path="/tqc" element={<RequireAuth roles={['student']}><TasksPage /></RequireAuth>} />
             <Route path="/reports" element={<RequireAuth roles={['student', 'teacher']}><MyReportsPage /></RequireAuth>} />
             <Route path="/q/:code" element={<QuestionRoute />} />
+            <Route path="/tqc/exams" element={<TqcExamsPage />} />
+            <Route path="/tqc/exam/:id" element={<TqcExamPage />} />
+            <Route path="/tqc/exam/:id/q/:code" element={<TqcExamQuestionRoute />} />
             <Route path="/its" element={<ItsHomePage />} />
             <Route path="/its/s/:code" element={<ItsQuizRoute />} />
             <Route path="/its/retry" element={<RequireAuth roles={['student']}><ItsQuizPage retry /></RequireAuth>} />
