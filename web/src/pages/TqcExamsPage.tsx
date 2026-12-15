@@ -45,7 +45,6 @@ export function StudentExams({ compact = false }: { compact?: boolean }) {
   })
   const list = compact ? rows.filter((r) => !r.closed && r.done < r.total) : rows
   if (error) return <section className="card"><h3>📝 TQC 考試</h3><p className="error">讀不到考試：{error}。請管理員確認已執行 015_tqc_exams.sql。</p></section>
-  if (compact && exams && !list.length) return null
   const body = (
     <>
       {!exams && <p className="muted">載入中…</p>}
@@ -63,7 +62,13 @@ export function StudentExams({ compact = false }: { compact?: boolean }) {
       </ul>
     </>
   )
-  if (compact) return <section className="card tqc-exam-home"><h3>📝 TQC 考試（{list.length} 份還沒完成）</h3>{body}</section>
+  if (compact)
+    return (
+      <section className="card tqc-exam-home">
+        <h3>📝 TQC 考試{exams && list.length > 0 && `（${list.length} 份還沒完成）`}</h3>
+        {exams && !list.length ? <p className="muted">目前沒有要做的考試。<Link to="/tqc/exams">看全部考試 →</Link></p> : body}
+      </section>
+    )
   return (
     <div className="page">
       <div className="tasks-head"><h2>📝 TQC 考試專區</h2></div>
