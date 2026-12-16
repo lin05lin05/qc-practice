@@ -1,3 +1,4 @@
+import { getLang, translateWorkbook } from '../i18n'
 import mascotSvg from '../../public/mascot.svg?raw'
 // 帳號密碼：產生好記的密碼、匯出 Excel、列印帳號卡、複製訊息
 export interface Credential {
@@ -19,6 +20,8 @@ export function genPassword(len = 6) {
 export const siteUrl = () => `${location.origin}${location.pathname}`
 
 export function credMessage(c: Credential) {
+  if (getLang() === 'ja')
+    return `${c.name} さん、こんにちは！\nあなたの「プログラミング訓練基地」アカウントです：\nURL：${siteUrl()}\nアカウント：${c.username}\nパスワード：${c.password}\nログインすれば練習を始められます！`
   return `${c.name} 你好！\n這是你的「程式訓練基地」帳號：\n網址：${siteUrl()}\n帳號：${c.username}\n密碼：${c.password}\n登入後就可以開始練習囉！`
 }
 
@@ -48,6 +51,7 @@ export async function exportCredExcel(creds: Credential[]) {
   for (const c of creds) ws.addRow([c.role === 'teacher' ? '老師' : '學生', c.name, c.username, c.password, c.group ?? '', siteUrl()])
   ;[8, 14, 14, 12, 14, 50].forEach((w, i) => (ws.getColumn(i + 1).width = w))
   ws.getColumn(4).font = { name: 'Consolas' }
+  translateWorkbook(wb as never)
   const buf = await wb.xlsx.writeBuffer()
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }))
@@ -64,18 +68,22 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&
 export function printCards(creds: Credential[]) {
   const w = window.open('', '_blank')
   if (!w) return false
+  const ja = getLang() === 'ja'
+  const L = ja
+    ? { user: 'ID', pw: 'PW', title: 'プログラミング訓練基地 アカウントカード', tip: '印刷したら点線で切って生徒に配ってください。パスワードが含まれるので、配った後は大切に保管するか処分してください。', lang: 'ja' }
+    : { user: '帳號', pw: '密碼', title: '程式訓練基地 帳號卡', tip: '列印後沿虛線剪開發給學生。這份資料含密碼，發完請妥善保管或銷毀。', lang: 'zh-Hant' }
   const mascot = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(mascotSvg)}`
   const cards = creds.map((c) => `
     <div class="card">
       <img src="${mascot}" alt="" />
       <div class="body">
         <div class="name">${esc(c.name)}${c.group ? `<span class="grp">${esc(c.group)}</span>` : ''}</div>
-        <div class="row"><span>帳號</span><b>${esc(c.username)}</b></div>
-        <div class="row"><span>密碼</span><b>${esc(c.password)}</b></div>
+        <div class="row"><span>${L.user}</span><b>${esc(c.username)}</b></div>
+        <div class="row"><span>${L.pw}</span><b>${esc(c.password)}</b></div>
         <div class="url">${esc(siteUrl())}</div>
       </div>
     </div>`).join('')
-  w.document.write(`<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>程式訓練基地 帳號卡</title>
+  w.document.write(`<!doctype html><html lang="${L.lang}"><head><meta charset="utf-8"><title>${L.title}</title>
     <style>
       @page { size: A4; margin: 12mm; }
       body { font-family: 'LXGW WenKai TC','Noto Sans TC','Microsoft JhengHei',sans-serif; color: #4d4038; margin: 0; }
@@ -91,7 +99,7 @@ export function printCards(creds: Credential[]) {
       .url { font-size: 10px; color: #9b8b7c; word-break: break-all; margin-top: 2px; }
       @media print { .tip { display: none; } }
     </style></head><body>
-    <div class="tip">列印後沿虛線剪開發給學生。這份資料含密碼，發完請妥善保管或銷毀。</div>
+    <div class="tip">${L.tip}</div>
     <div class="grid">${cards}</div>
     <script>window.onload = () => setTimeout(() => window.print(), 300)</script>
     </body></html>`)
@@ -101,6 +109,10 @@ export function printCards(creds: Credential[]) {
 
 // 整班一則訊息：網址＋每位學生帳號＋統一密碼（可直接貼到 LINE 班級）
 export function classMessage(className: string, password: string, list: { username: string; name: string }[]) {
+  if (getLang() === 'ja')
+    return `【${className}】プログラミング訓練基地 アカウント\nURL：${siteUrl()}\nパスワード（クラス共通）：${password}\n\n` +
+      list.map((s) => `${s.username}　${s.name}`).join('\n') +
+      '\n\n自分のアカウントと上のパスワードでログインすれば練習を始められます！'
   return `【${className}】程式訓練基地 帳號\n網址：${siteUrl()}\n密碼（全班相同）：${password}\n\n` +
     list.map((s) => `${s.username}　${s.name}`).join('\n') +
     '\n\n用自己的帳號和上面的密碼登入就可以開始練習囉！'

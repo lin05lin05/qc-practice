@@ -1,3 +1,4 @@
+import { translateWorkbook } from '../i18n'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
@@ -124,6 +125,7 @@ export default function ItsResultsPage() {
         ws2.addRow([fmtDate(a.created_at), st?.username, st?.display_name, attemptWhere(a, sections, exams), ATTEMPT_KIND[a.mode], a.score, a.total, pctText(a.score, a.total)])
       }
       ws2.getRow(1).font = { bold: true }
+      translateWorkbook(wb as never)
       const buf = await wb.xlsx.writeBuffer()
       const url = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }))
       const a = document.createElement('a')

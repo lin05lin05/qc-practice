@@ -1,3 +1,4 @@
+import { LangToggle } from '../i18n'
 import { useState, type FormEvent } from 'react'
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
@@ -21,6 +22,7 @@ export default function LoginPage() {
 
   return (
     <div className="login-wrap">
+      <div className="login-lang"><LangToggle /></div>
       <form className="card login-card" onSubmit={submit}>
         <Mascot size={110} mood={error ? 'think' : 'normal'} className="login-mascot" />
         <h1 className="site-title">程式訓練基地</h1>

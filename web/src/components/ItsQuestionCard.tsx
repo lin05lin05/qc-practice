@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { OPTION_LETTERS, type ItsQuestion } from '../lib/its'
 import { useAuth } from '../lib/auth'
+import { useLang } from '../i18n'
 
 // 題目文字中的 `程式碼` 顯示成行內程式碼
 export function Inline({ text }: { text: string }) {
@@ -33,6 +34,11 @@ interface Props {
 export default function ItsQuestionCard({ q, index, chosen, onChange, answer, explanation, correct, extra }: Props) {
   const showResult = answer !== undefined
   const { profile } = useAuth()
+  const { ja } = useLang()
+  const jq = ja?.its[q.code] // 日文版（切換成日文時）
+  const stem = jq?.stem ?? q.stem
+  const options = jq?.options && jq.options.length === q.options.length ? jq.options : q.options
+  const expl = (jq?.explanation ?? explanation) || ''
   const pick = (i: number) => {
     if (!onChange || showResult) return
     if (q.qtype === 'single') onChange([i])
@@ -50,10 +56,10 @@ export default function ItsQuestionCard({ q, index, chosen, onChange, answer, ex
             onClick={() => window.dispatchEvent(new CustomEvent('open-report', { detail: { itsCode: q.code } }))}>回報這題</button>
         )}
       </div>
-      <p className="its-stem"><Inline text={q.stem} /></p>
+      <p className="its-stem" data-i18n-skip><Inline text={stem} /></p>
       {q.code_snippet && <pre className="io its-code">{q.code_snippet}</pre>}
       <div className="its-options" role={q.qtype === 'single' ? 'radiogroup' : 'group'}>
-        {q.options.map((o, i) => {
+        {options.map((o, i) => {
           const isChosen = chosen.includes(i)
           const isAnswer = showResult && answer!.includes(i)
           const cls = ['its-opt', isChosen ? 'chosen' : '', isAnswer ? 'answer' : '', showResult && isChosen && !isAnswer ? 'wrong-pick' : ''].join(' ')
@@ -67,7 +73,7 @@ export default function ItsQuestionCard({ q, index, chosen, onChange, answer, ex
                 onChange={() => pick(i)}
               />
               <span className="its-letter">{OPTION_LETTERS[i]}</span>
-              <OptionText text={o} />
+              <span data-i18n-skip><OptionText text={o} /></span>
               {isAnswer && <span className="its-tag ok">正解</span>}
               {showResult && isChosen && !isAnswer && <span className="its-tag bad">你的選擇</span>}
             </label>
@@ -78,7 +84,7 @@ export default function ItsQuestionCard({ q, index, chosen, onChange, answer, ex
         <div className="its-explain">
           <strong>💡 解析</strong>
           {!correct && <span className="muted small"> 正確答案：{answer!.map((a) => OPTION_LETTERS[a]).join('、')}{chosen.length ? `；你選了 ${chosen.map((a) => OPTION_LETTERS[a]).join('、')}` : '；沒有作答'}</span>}
-          <p><Inline text={explanation || '（沒有解析）'} /></p>
+          {expl ? <p data-i18n-skip><Inline text={expl} /></p> : <p>（沒有解析）</p>}
         </div>
       )}
     </section>

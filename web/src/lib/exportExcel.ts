@@ -1,3 +1,4 @@
+import { translateWorkbook } from '../i18n'
 // 匯出 Excel（ExcelJS 只在按下匯出時才載入，不影響平常開網頁的速度）
 import type { Question, StudentProfile, Unit } from './types'
 import { CELL_LABEL, type CellState, type ProgressLite, type QuestionStat, type StudentStat, type SubStat } from './stats'
@@ -112,6 +113,8 @@ export async function exportWorkbook(opts: {
     row.getCell(5).numFmt = '0%'
   }
   ;[12, 12, 10, 8, 8, 8, 12, 18].forEach((w, i) => (ws4.getColumn(i + 1).width = w))
+
+  translateWorkbook(wb as never)
 
   const buf = await wb.xlsx.writeBuffer()
   const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })

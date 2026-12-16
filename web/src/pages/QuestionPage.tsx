@@ -13,10 +13,11 @@ import DiffView from '../components/DiffView'
 import StatusBadge from '../components/StatusBadge'
 import HintPanel from '../components/HintPanel'
 import { fmtScore } from '../lib/tqcExam'
+import { getLang, useLang } from '../i18n'
 import type { QuestionHint } from '../lib/types'
 import Mascot from '../components/Mascot'
 
-const STARTER = '# 在這裡撰寫你的程式\n'
+const STARTER = getLang() === 'ja' ? '# ここにプログラムを書いてください\n' : '# 在這裡撰寫你的程式\n'
 const draftKey = (uid: string, code: string) => `tqc-draft:${uid}:${code}`
 
 type Tab = 'custom' | 'tests'
@@ -276,9 +277,12 @@ export default function QuestionPage({ examId }: { examId?: string }) {
     if (examId || !question || (question.hints && question.hints.length) || fallbackHints) return
     fetch('./bank/hints.json').then((r) => (r.ok ? r.json() : {})).then(setFallbackHints).catch(() => setFallbackHints({}))
   }, [question, fallbackHints])
-  const hints = question?.hints && question.hints.length ? question.hints : fallbackHints?.[question?.code ?? ''] ?? null
+  const { ja } = useLang()
+  const jq = question ? ja?.tqc[question.code] : undefined // 日文版題目（切換成日文時）
+  const zhHints = question?.hints && question.hints.length ? question.hints : fallbackHints?.[question?.code ?? ''] ?? null
+  const hints = (question && ja?.hints[question.code]) || zhHints
 
-  const descriptionParas = useMemo(() => (question?.description_md ?? '').split('\n'), [question])
+  const descriptionParas = useMemo(() => (jq?.description_md ?? question?.description_md ?? '').split('\n'), [question, jq])
 
   if (notFound)
     return (
@@ -322,7 +326,7 @@ export default function QuestionPage({ examId }: { examId?: string }) {
           {!isStaff && <StatusBadge status={status} review={review?.review} />}
         </div>
         <h2>
-          <span className="q-code">{question.code}</span> {question.title}
+          <span className="q-code">{question.code}</span> <span data-i18n-skip={jq ? '' : undefined}>{jq?.title ?? question.title}</span>
         </h2>
         {profile?.role === 'admin' && <Link className="btn small edit-link" to={`/admin/q/${question.code}`}>✏️ 修改這題</Link>}
         {!isStaff && !examId && review && (
@@ -332,7 +336,7 @@ export default function QuestionPage({ examId }: { examId?: string }) {
             {review.review === 'needs_revision' && <div className="small muted">修改後重新提交，老師會再批改一次。</div>}
           </div>
         )}
-        <div className="q-desc">
+        <div className="q-desc" data-i18n-skip>
           {descriptionParas.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
@@ -342,13 +346,13 @@ export default function QuestionPage({ examId }: { examId?: string }) {
             {question.input_spec && (
               <>
                 <dt>輸入說明</dt>
-                <dd>{question.input_spec}</dd>
+                <dd data-i18n-skip>{jq?.input_spec ?? question.input_spec}</dd>
               </>
             )}
             {question.output_spec && (
               <>
                 <dt>輸出說明</dt>
-                <dd>{question.output_spec}</dd>
+                <dd data-i18n-skip>{jq?.output_spec ?? question.output_spec}</dd>
               </>
             )}
           </dl>

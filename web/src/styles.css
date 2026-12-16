@@ -865,3 +865,8 @@ input::placeholder, textarea::placeholder { color: #c4b5a3; opacity: 1; }
 .exam-score-note { flex-basis: 100%; margin: 0 0 4px; }
 .exam-done { margin-top: 6px; font-weight: 600; }
 .exam-finished { background: #e6f6e6; border-radius: 14px; padding: 10px 14px; }
+
+/* ── 語言切換 ── */
+.lang-toggle { border: 2px solid var(--line, #e6dccd); background: #fffaf2; border-radius: 999px; padding: 3px 12px; font: inherit; font-size: 0.85rem; cursor: pointer; margin-left: 8px; white-space: nowrap; }
+.lang-toggle:hover { border-color: var(--primary); }
+.login-lang { position: fixed; top: 14px; right: 16px; z-index: 5; }

@@ -1,3 +1,4 @@
+import { LangToggle } from '../i18n'
 import { useEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
@@ -75,6 +76,7 @@ export default function Layout() {
           {profile.display_name}
           <span className={`role-tag role-${profile.role}`}>{ROLE_LABEL[profile.role]}</span>
         </span>
+        <LangToggle />
         <button className="link-btn logout" onClick={signOut}>登出</button>
       </header>
       <div className="shell">
