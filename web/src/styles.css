@@ -870,3 +870,9 @@ input::placeholder, textarea::placeholder { color: #c4b5a3; opacity: 1; }
 .lang-toggle { border: 2px solid var(--line, #e6dccd); background: #fffaf2; border-radius: 999px; padding: 3px 12px; font: inherit; font-size: 0.85rem; cursor: pointer; margin-left: 8px; white-space: nowrap; }
 .lang-toggle:hover { border-color: var(--primary); }
 .login-lang { position: fixed; top: 14px; right: 16px; z-index: 5; }
+.hint-toggle { margin-left: auto; }
+.hint-closed { margin: 14px 0; }
+.hint-title { display: flex; align-items: center; gap: 8px; }
+.hint-title .hint-x { margin-left: auto; font-weight: 400; }
+.hint-card.folded { padding-top: 6px; padding-bottom: 6px; }
+.hint-card.folded .hint-title { margin-bottom: 0; }
