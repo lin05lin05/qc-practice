@@ -192,10 +192,18 @@ with sync_playwright() as p:
     page.click(".hint-btn")
     page.wait_for_function("document.querySelectorAll('.hint-card').length === 2")
     check("提示二：挖空的程式骨架", "____" in page.inner_text(".hint-code") and "a = input()" in page.inner_text(".hint-code") and page.locator(".hint-btn").count() == 0)
-    page.click("text=▾ 收起提示")
-    check("提示可以收起來", page.locator(".hint-card").count() == 0 and page.locator("text=▸ 展開提示").count() == 1)
-    page.click("text=▸ 展開提示")
-    check("收起後可以再展開（兩個提示都還在）", page.locator(".hint-card").count() == 2)
+    page.locator(".hint-card >> nth=0").locator("button:has-text('✕ 關閉')").click()
+    check("每個提示可以各自關閉（提示一收起、提示二還在）", page.locator(".hint-card.folded").count() == 1
+          and "input()" not in page.inner_text(".hint-card >> nth=0") and page.locator(".hint-code").count() == 1)
+    page.locator(".hint-card >> nth=0").locator("button:has-text('▸ 打開')").click()
+    check("關閉的提示可以再打開", page.locator(".hint-card.folded").count() == 0 and "input()" in page.inner_text(".hint-card >> nth=0"))
+    page.click("text=✕ 關閉提示")
+    check("提示區可以關閉", page.locator(".hint-panel").count() == 0 and "已看 2 個" in page.inner_text(".hint-closed"))
+    page.reload()
+    page.wait_for_selector(".hint-closed", timeout=15000)
+    check("重新整理後仍維持關閉", page.locator(".hint-panel").count() == 0)
+    page.click(".hint-closed button")
+    check("再打開時兩個提示都還在", page.locator(".hint-card").count() == 2)
     page.screenshot(path=f"{SHOTS}/p2_03_hints.png")
 
     # 寫死輸出 → 範例過、隱藏不過
